@@ -137,6 +137,27 @@
    "label": "Domácí úkol 5",
    "n": 10,
    "extra": 15
+  },
+  {
+   "id": "hw7",
+   "title": "Quiz 7: The firm and its customers – costs, demand and elasticity",
+   "label": "Domácí úkol 7",
+   "n": 10,
+   "extra": 5
+  },
+  {
+   "id": "hw8",
+   "title": "Quiz 8: Profit maximisation, surplus and competitive markets",
+   "label": "Domácí úkol 8",
+   "n": 10,
+   "extra": 6
+  },
+  {
+   "id": "hw9",
+   "title": "Quiz 9: Supply and demand – market dynamics and taxes",
+   "label": "Domácí úkol 9",
+   "n": 10,
+   "extra": 6
   }
  ]
 }
