@@ -35,6 +35,34 @@
    "label": "Přednáška 5",
    "n": 43,
    "extra": 25
+  },
+  {
+   "id": "l06",
+   "title": "The firm and its employees",
+   "label": "Přednáška 6",
+   "n": 43,
+   "extra": 15
+  },
+  {
+   "id": "l07",
+   "title": "The firm and its customers",
+   "label": "Přednáška 7",
+   "n": 47,
+   "extra": 15
+  },
+  {
+   "id": "l08",
+   "title": "The firm and its customers (continued); Supply and demand",
+   "label": "Přednáška 8",
+   "n": 48,
+   "extra": 15
+  },
+  {
+   "id": "l09",
+   "title": "Supply and demand: markets with many buyers and sellers",
+   "label": "Přednáška 9",
+   "n": 41,
+   "extra": 12
   }
  ],
  "sem": [
