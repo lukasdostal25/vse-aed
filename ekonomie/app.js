@@ -12,6 +12,7 @@ const store = {
 };
 const pad = n => String(n).padStart(2, '0');
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pl = (n, a, b, c) => `${n} ${n === 1 ? a : n >= 2 && n <= 4 ? b : c}`;
 const BAR = () => $('.bar').getBoundingClientRect().height;
 
 const state = {
@@ -501,6 +502,10 @@ async function route() {
     renderHome();
   } else if ((m = h.match(/^#\/(lec|sem|hw)$/))) {
     await renderDeckList(m[1]);
+  } else if (h === '#/f') {
+    await renderFormulaList();
+  } else if ((m = h.match(/^#\/f\/([^/?#]+)/))) {
+    await renderFormulaLec(decodeURIComponent(m[1]), opts);
   } else if (h === '#/t') {
     await renderTrainer();
   } else if ((m = h.match(/^#\/t\/(\w+)(?:\/(\w+))?$/))) {
@@ -720,6 +725,7 @@ async function renderHub() {
     ${card('#/lec', KINDS.lec.icon, 'Přednášky', cnt('lec'))}
     ${card('#/sem', KINDS.sem.icon, 'Cvičení', cnt('sem'))}
     ${card('#/hw', KINDS.hw.icon, 'Domácí úkoly', cnt('hw'))}
+    ${card('#/f', '∑', 'Vzorce a grafy', (p.frm || []).length ? `Ke každé přednášce: vzorce s rozpisem symbolů a grafy s popisem os · ${pl((p.frm || []).reduce((s, x) => s + x.nf, 0), 'vzorec', 'vzorce', 'vzorců')}, ${pl((p.frm || []).reduce((s, x) => s + x.ng, 0), 'graf', 'grafy', 'grafů')}` : 'připravuje se')}
     ${card('#/t', '🎯', 'Trenažér', 'Otázky stejného typu jako v domácích úkolech – trénink na test')}
   </div>`;
   window.scrollTo(0, 0); setProgress();
@@ -742,6 +748,89 @@ async function renderDeckList(kind) {
     ${p.locked ? '<p class="fine">Materiály z VŠE jsou autorské dílo vyučujících, proto jsou zašifrované a otevřou se jen s tvým heslem.</p>' : ''}</div>`;
   window.scrollTo(0, 0); setProgress();
 }
+
+/* ---------- vzorce a grafy: přehled ke každé přednášce (šifrovaný obsah) ---------- */
+let formulaData = null;
+async function loadFormulas() {
+  if (formulaData) return formulaData;
+  const d = await getJSON('data/formulas.json');
+  if (!state.key && !(await askPassword())) return null;
+  formulaData = JSON.parse(await decrypt(state.key, d));
+  return formulaData;
+}
+const fmDone = () => store.get('fmdone', {});
+function fmSym(s) {
+  const math = /[\\_^=<>]/.test(s) || /^[A-Za-zα-ωΑ-Ω]$/.test(s);
+  return math ? `\\(${esc(s)}\\)` : `<b>${esc(s)}</b>`;
+}
+async function renderFormulaList() {
+  state.cur = { type: 'home', tab: 'fm' };
+  $('#bar-title').textContent = 'Vzorce a grafy';
+  const p = await portalInfo(), done = fmDone();
+  const items = (p.frm || []).map(d => {
+    const k = (done[d.id] || []).length, tot = d.nf + d.ng;
+    return `<button class="unit-card" data-go="#/f/${d.id}"><div class="u">${esc(d.label)}</div><div class="t">${esc(d.title)}</div>
+      <div class="hub-sub">${pl(d.nf, 'vzorec', 'vzorce', 'vzorců')} · ${pl(d.ng, 'graf', 'grafy', 'grafů')}${k ? ` · umím ${k}/${tot}` : ''}</div>
+      <div class="meter"><i style="width:${Math.round(100 * Math.min(1, k / tot))}%"></i></div></button>`;
+  }).join('');
+  $('#main').innerHTML = `<div class="home"><h1>Vzorce a grafy</h1>
+    <p class="lead">Z každé přednášky všechny vzorce (co znamená každý symbol) a všechny grafy (co je na osách, co která křivka ukazuje a jak graf číst). U každé položky si můžeš odškrtnout „umím“.</p>
+    ${items || '<div class="extra"><span class="tag">Připravuje se</span></div>'}
+    ${p.locked ? '<p class="fine">Obsah vychází z přednášek VŠE, proto je zašifrovaný a otevře se s tvým heslem. Jde o můj přehled a doplnění, ne o kopii slidů.</p>' : ''}</div>`;
+  window.scrollTo(0, 0); setProgress();
+}
+function fmFormula(f, i, id, done) {
+  const key = id + ':f' + i, on = done.includes(key);
+  return `<section class="fm" id="f${i}"><div class="fm-h"><span class="fm-no">F${i + 1}</span><h3>${esc(f.n)}</h3>${f.s ? `<span class="fm-s">${esc(f.s)}</span>` : ''}</div>
+    <div class="fm-tex">\\[${esc(f.tex)}\\]</div>
+    <dl class="fm-parts">${f.p.map(([s, t]) => `<div><dt>${fmSym(s)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl>
+    <p class="fm-m"><b>Co vzorec říká.</b> ${esc(f.m)}</p>
+    ${f.ex ? `<p class="fm-ex"><b>Příklad.</b> ${esc(f.ex)}</p>` : ''}
+    <button class="fm-ok${on ? ' on' : ''}" data-fk="${key}">${on ? '✓ Umím' : 'Označit „umím“'}</button></section>`;
+}
+function fmGraph(g, i, id, done) {
+  const key = id + ':g' + i, on = done.includes(key);
+  const body = g.svg ? `<div class="fm-plot${g.kind ? ' ' + g.kind : ''}">${g.svg}</div>` : '';
+  return `<section class="fm gr" id="g${i}"><div class="fm-h"><span class="fm-no g">G${i + 1}</span><h3>${esc(g.n)}</h3>${g.s ? `<span class="fm-s">${esc(g.s)}</span>` : ''}</div>
+    ${body}
+    <dl class="fm-axes"><div><dt>Osa x</dt><dd>${esc(g.x)}</dd></div><div><dt>Osa y</dt><dd>${esc(g.y)}</dd></div></dl>
+    <ul class="fm-curves">${g.c.map(([a, b]) => `<li><b>${esc(a)}</b> – ${esc(b)}</li>`).join('')}</ul>
+    <p class="fm-m"><b>Jak graf číst.</b> ${esc(g.r)}</p>
+    <button class="fm-ok${on ? ' on' : ''}" data-fk="${key}">${on ? '✓ Umím' : 'Označit „umím“'}</button></section>`;
+}
+async function renderFormulaLec(id, opts = {}) {
+  const main = $('#main');
+  main.innerHTML = '<div class="loading">Načítám…</div>';
+  const all = await loadFormulas().catch(() => null);
+  const d = all && all.find(x => x.id === id);
+  if (!d) { main.innerHTML = '<div class="loading">Tento přehled se nepodařilo otevřít.</div>'; return; }
+  state.cur = { type: 'formulas', id, tab: 'fm', title: d.label };
+  $('#bar-title').textContent = d.label + ' · vzorce a grafy';
+  const done = fmDone()[id] || [];
+  main.innerHTML = `<article class="reader fmpage">
+    <h1><strong>${esc(d.label)}</strong>${esc(d.title)}</h1>
+    <p class="subheadline">${pl(d.f.length, 'vzorec', 'vzorce', 'vzorců')} · ${pl(d.g.length, 'graf', 'grafy', 'grafů')} <span class="fm-cnt"></span></p>
+    <div class="fm-jump"><a href="#" data-j="vz">Vzorce (${d.f.length})</a><a href="#" data-j="gr">Grafy (${d.g.length})</a></div>
+    <h2 id="vz">Vzorce</h2>${d.f.map((f, i) => fmFormula(f, i, id, done)).join('')}
+    <h2 id="gr">Grafy</h2>${d.g.map((g, i) => fmGraph(g, i, id, done)).join('')}
+  </article>
+  <nav class="pager"><button data-go="#/f"><small>← Zpět</small><span>Vzorce a grafy</span></button></nav>`;
+  const art = $('.reader', main);
+  const cnt = () => { const n = $$('.fm-ok.on', art).length; $('.fm-cnt', art).textContent = n ? `· umím ${n}/${d.f.length + d.g.length}` : ''; };
+  cnt();
+  art.addEventListener('click', e => {
+    const j = e.target.closest('a[data-j]');
+    if (j) { e.preventDefault(); window.scrollTo(0, document.getElementById(j.dataset.j).getBoundingClientRect().top + scrollY - BAR() - 8); return; }
+    const b = e.target.closest('.fm-ok'); if (!b) return;
+    const all2 = fmDone(), set = new Set(all2[id] || []), k = b.dataset.fk;
+    if (set.has(k)) set.delete(k); else set.add(k);
+    all2[id] = [...set]; store.set('fmdone', all2);
+    b.classList.toggle('on', set.has(k)); b.textContent = set.has(k) ? '✓ Umím' : 'Označit „umím“'; cnt();
+  });
+  renderMath(art);
+  afterRender(opts);
+}
+
 /* ---------- quiz trainer: questions of the same type as the homework quizzes ---------- */
 let trainerData = null, trSess = null;
 async function loadTrainer() {

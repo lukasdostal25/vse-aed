@@ -6,6 +6,7 @@
   --ink-2: #555b66;
   --line: #e3e0d8;
   --accent: #c8102e;
+  --g1: #c8102e; --g2: #2f6fd6; --g3: #1e8e4e; --g4: #d27d1f; --g5: #8a8f98;
   --accent-soft: #fbe9ec;
   --link: #1f5fbf;
   --def: #eef4fb;
@@ -31,7 +32,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #121418; --surface: #1a1d22; --surface-2: #22262c; --ink: #e8e6e1; --ink-2: #a3a8b1; --line: #2e333a;
-    --accent: #ff5a6e; --accent-soft: #3a1f25; --link: #7fb0ff; --def: #18222f; --def-line: #3d5f8c;
+    --accent: #ff5a6e; --accent-soft: #3a1f25; --g1: #ff5a6e; --g2: #7fb0ff; --g3: #5fd08a; --g4: #f0a85a; --g5: #a3a8b1; --link: #7fb0ff; --def: #18222f; --def-line: #3d5f8c;
     --q: #1f1c2b; --q-line: #6c5ba8; --ex: #16241c; --ex-line: #3f7f5a; --extra: #1b2028; --extra-line: #5f9ccb;
     --extra-ink: #a9cdee; --ok: #4cc27f; --bad: #ff7b6b; --mark: #6b5a12; --fig-bg: #f4f2ee;
     --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.3);
@@ -40,7 +41,7 @@
 }
 :root[data-theme="dark"] {
   --bg: #121418; --surface: #1a1d22; --surface-2: #22262c; --ink: #e8e6e1; --ink-2: #a3a8b1; --line: #2e333a;
-  --accent: #ff5a6e; --accent-soft: #3a1f25; --link: #7fb0ff; --def: #18222f; --def-line: #3d5f8c;
+  --accent: #ff5a6e; --accent-soft: #3a1f25; --g1: #ff5a6e; --g2: #7fb0ff; --g3: #5fd08a; --g4: #f0a85a; --g5: #a3a8b1; --link: #7fb0ff; --def: #18222f; --def-line: #3d5f8c;
   --q: #1f1c2b; --q-line: #6c5ba8; --ex: #16241c; --ex-line: #3f7f5a; --extra: #1b2028; --extra-line: #5f9ccb;
   --extra-ink: #a9cdee; --ok: #4cc27f; --bad: #ff7b6b; --mark: #6b5a12; --fig-bg: #f4f2ee;
   --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.3);
@@ -321,12 +322,12 @@ dl.glossary dd { margin: .2em 0 0; }
 
 /* ---------- bottom tabs ---------- */
 .tabs {
-  position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(6, 1fr);
+  position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(7, 1fr);
   padding: 4px max(4px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px, env(safe-area-inset-left));
   background: color-mix(in srgb, var(--bg) 96%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   border-top: 1px solid var(--line); font-family: var(--sans);
 }
-.tab { border: 0; background: none; cursor: pointer; padding: 6px 2px 8px; font-size: 11px; color: var(--ink-2); display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.tab { border: 0; background: none; cursor: pointer; padding: 6px 1px 8px; font-size: 10px; color: var(--ink-2); display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .tab span { font-size: 19px; line-height: 1.1; }
 .tab.on { color: var(--accent); font-weight: 600; }
 .toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
@@ -529,3 +530,49 @@ body.vw-open { overflow: hidden; }
 .slide, .slide-text, .slide-html { min-width: 0; overflow-wrap: anywhere; }
 .tr-units .tr-go { padding: 7px 10px; font-size: 13px; }
 .tr-fig img { display: block; }
+
+/* ---------- vzorce a grafy ---------- */
+.fmpage h2 { font-family: var(--sans); font-size: 20px; margin: 1.6em 0 .4em; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.fm-jump { display: flex; gap: 8px; margin: .4em 0 0; font-family: var(--sans); }
+.fm-jump a { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; color: var(--ink); text-decoration: none; background: var(--surface); }
+.fm { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px 14px; margin: 12px 0; font-family: var(--sans); box-shadow: var(--shadow); }
+.fm-h { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.fm-h h3 { margin: 0; font-size: 16px; line-height: 1.3; flex: 1 1 60%; }
+.fm-no { font-weight: 800; font-size: 12px; color: #fff; background: var(--accent); border-radius: 6px; padding: 2px 7px; }
+.fm-no.g { background: var(--g2); }
+.fm-s { font-size: 11px; color: var(--ink-2); white-space: nowrap; }
+.fm-tex { overflow-x: auto; padding: 8px 4px; margin: 6px 0; background: var(--surface-2); border-radius: 8px; text-align: center; -webkit-overflow-scrolling: touch; }
+.fm-tex .katex-display { margin: .3em 0; }
+.fm-parts, .fm-axes { margin: 8px 0; display: grid; gap: 6px; }
+.fm-parts > div, .fm-axes > div { display: grid; grid-template-columns: minmax(64px, 28%) 1fr; gap: 10px; align-items: baseline; font-size: 14px; line-height: 1.45; }
+.fm-parts dt, .fm-axes dt { font-weight: 600; color: var(--accent); overflow-x: auto; }
+.fm-axes dt { color: var(--g2); }
+.fm-parts dd, .fm-axes dd { margin: 0; }
+.fm-m, .fm-ex { font-size: 14px; line-height: 1.5; margin: .5em 0; }
+.fm-ex { border-left: 3px solid var(--ex-line); background: var(--ex); padding: 6px 10px; border-radius: 0 8px 8px 0; }
+.fm-curves { margin: 8px 0; padding-left: 1.1em; font-size: 14px; line-height: 1.5; }
+.fm-ok { border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); border-radius: 999px; padding: 6px 14px; font-size: 13px; cursor: pointer; margin-top: 6px; font-family: var(--sans); }
+.fm-ok.on { background: var(--ok); border-color: var(--ok); color: #fff; font-weight: 600; }
+.fm-plot { margin: 8px 0; }
+.fm-plot.table, .fm-plot.bars { overflow-x: auto; }
+.plot { width: 100%; height: auto; display: block; max-width: 520px; margin: 6px auto; color: var(--ink); }
+.plot .ax { stroke: currentColor; fill: none; stroke-width: 1.4; }
+.plot .ln { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.plot .ds { stroke-dasharray: 6 5; }
+.plot .gd { stroke: var(--ink-2); stroke-dasharray: 3 4; stroke-width: 1; fill: none; }
+.plot .ln.c1 { stroke: var(--g1); } .plot .ln.c2 { stroke: var(--g2); } .plot .ln.c3 { stroke: var(--g3); } .plot .ln.c4 { stroke: var(--g4); } .plot .ln.c5 { stroke: var(--g5); }
+.plot circle.pt { stroke: var(--surface); stroke-width: 1.5; }
+.plot circle.c1 { fill: var(--g1); } .plot circle.c2 { fill: var(--g2); } .plot circle.c3 { fill: var(--g3); } .plot circle.c4 { fill: var(--g4); } .plot circle.c5 { fill: var(--g5); }
+.plot .lb { font-family: var(--sans); font-size: 13px; fill: currentColor; }
+.plot .tk { font-size: 11.5px; fill: var(--ink-2); } .plot .ax-t { font-size: 12px; fill: var(--ink-2); } .plot .bd { font-weight: 700; }
+.plot .c1t { fill: var(--g1); } .plot .c2t { fill: var(--g2); } .plot .c3t { fill: var(--g3); } .plot .c4t { fill: var(--g4); } .plot .c5t { fill: var(--g5); }
+.plot .ar { stroke: none; }
+.plot .a1 { fill: var(--g1); opacity: .25; } .plot .a2 { fill: var(--g2); opacity: .25; } .plot .a3 { fill: var(--g3); opacity: .28; } .plot .a4 { fill: var(--g4); opacity: .32; }
+table.pm { border-collapse: collapse; margin: 6px auto; font-size: 14px; text-align: center; }
+table.pm th, table.pm td { border: 1px solid var(--line); padding: 10px 14px; }
+table.pm thead th { background: var(--surface-2); }
+table.pm tbody th { background: var(--surface-2); text-align: left; }
+table.pm td.ne { background: var(--ex); outline: 2px solid var(--ok); outline-offset: -2px; font-weight: 700; }
+.pm .pr { color: var(--g2); } .pm .pc { color: var(--g1); }
+.pm-note { font-size: 12.5px; color: var(--ink-2); text-align: center; }
+.tree { font-size: 14px; line-height: 1.6; padding: 6px 10px; } .tree ul { margin: 0; padding-left: 1.2em; } .tn { font-weight: 700; }

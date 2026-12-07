@@ -159,5 +159,70 @@
    "n": 10,
    "extra": 6
   }
+ ],
+ "frm": [
+  {
+   "id": "l01",
+   "title": "Prosperity, inequality, and planetary limits",
+   "label": "Přednáška 1",
+   "nf": 4,
+   "ng": 4
+  },
+  {
+   "id": "l02",
+   "title": "Technology and incentives",
+   "label": "Přednáška 2",
+   "nf": 5,
+   "ng": 2
+  },
+  {
+   "id": "l03",
+   "title": "Scarcity, wellbeing and working hours",
+   "label": "Přednáška 3",
+   "nf": 5,
+   "ng": 2
+  },
+  {
+   "id": "l04",
+   "title": "Strategic interactions and social dilemmas",
+   "label": "Přednáška 4",
+   "nf": 6,
+   "ng": 5
+  },
+  {
+   "id": "l05",
+   "title": "The rules of the game: who gets what and why",
+   "label": "Přednáška 5",
+   "nf": 6,
+   "ng": 2
+  },
+  {
+   "id": "l06",
+   "title": "The firm and its employees",
+   "label": "Přednáška 6",
+   "nf": 8,
+   "ng": 3
+  },
+  {
+   "id": "l07",
+   "title": "The firm and its customers",
+   "label": "Přednáška 7",
+   "nf": 8,
+   "ng": 5
+  },
+  {
+   "id": "l08",
+   "title": "The firm and its customers (continued); Supply and demand",
+   "label": "Přednáška 8",
+   "nf": 8,
+   "ng": 3
+  },
+  {
+   "id": "l09",
+   "title": "Supply and demand: markets with many buyers and sellers",
+   "label": "Přednáška 9",
+   "nf": 7,
+   "ng": 7
+  }
  ]
 }
