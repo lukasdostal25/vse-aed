@@ -576,3 +576,6 @@ table.pm td.ne { background: var(--ex); outline: 2px solid var(--ok); outline-of
 .pm .pr { color: var(--g2); } .pm .pc { color: var(--g1); }
 .pm-note { font-size: 12.5px; color: var(--ink-2); text-align: center; }
 .tree { font-size: 14px; line-height: 1.6; padding: 6px 10px; } .tree ul { margin: 0; padding-left: 1.2em; } .tn { font-weight: 700; }
+
+.fm-slide{margin:8px 0 12px}.fm-slide img{display:block;width:100%;height:auto;border:1px solid var(--line,#d9d9d9);border-radius:8px;background:#f4f4f4;min-height:120px}
+.fm-slide figcaption{font-size:11px;color:var(--mut,#777);margin-top:4px}

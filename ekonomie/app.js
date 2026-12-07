@@ -779,24 +779,34 @@ async function renderFormulaList() {
     ${p.locked ? '<p class="fine">Obsah vychází z přednášek VŠE, proto je zašifrovaný a otevře se s tvým heslem. Jde o můj přehled a doplnění, ne o kopii slidů.</p>' : ''}</div>`;
   window.scrollTo(0, 0); setProgress();
 }
+function fmSlide(x) {
+  return `<figure class="fm-slide"><img alt="Slide ${x.s}" data-fs="${x.deck}/${String(x.s).padStart(2, '0')}.bin"><figcaption>Slide ${x.s} · přednáška ${+x.deck.slice(1)}</figcaption></figure>`;
+}
 function fmFormula(f, i, id, done) {
   const key = id + ':f' + i, on = done.includes(key);
-  return `<section class="fm" id="f${i}"><div class="fm-h"><span class="fm-no">F${i + 1}</span><h3>${esc(f.n)}</h3>${f.s ? `<span class="fm-s">${esc(f.s)}</span>` : ''}</div>
-    <div class="fm-tex">\\[${esc(f.tex)}\\]</div>
-    <dl class="fm-parts">${f.p.map(([s, t]) => `<div><dt>${fmSym(s)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl>
-    <p class="fm-m"><b>Co vzorec říká.</b> ${esc(f.m)}</p>
-    ${f.ex ? `<p class="fm-ex"><b>Příklad.</b> ${esc(f.ex)}</p>` : ''}
+  return `<section class="fm" id="f${i}"><div class="fm-h"><span class="fm-no">F${i + 1}</span><h3>${esc(f.n)}</h3><span class="fm-s">sl. ${f.s}</span></div>
+    ${fmSlide(f)}
+    ${f.tex ? `<div class="fm-tex">\\[${esc(f.tex)}\\]</div>` : ''}
+    ${f.p && f.p.length ? `<dl class="fm-parts">${f.p.map(([s, t]) => `<div><dt>${fmSym(s)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl>` : ''}
+    ${f.m ? `<p class="fm-m">${esc(f.m)}</p>` : ''}
     <button class="fm-ok${on ? ' on' : ''}" data-fk="${key}">${on ? '✓ Umím' : 'Označit „umím“'}</button></section>`;
 }
 function fmGraph(g, i, id, done) {
   const key = id + ':g' + i, on = done.includes(key);
-  const body = g.svg ? `<div class="fm-plot${g.kind ? ' ' + g.kind : ''}">${g.svg}</div>` : '';
-  return `<section class="fm gr" id="g${i}"><div class="fm-h"><span class="fm-no g">G${i + 1}</span><h3>${esc(g.n)}</h3>${g.s ? `<span class="fm-s">${esc(g.s)}</span>` : ''}</div>
-    ${body}
-    <dl class="fm-axes"><div><dt>Osa x</dt><dd>${esc(g.x)}</dd></div><div><dt>Osa y</dt><dd>${esc(g.y)}</dd></div></dl>
-    <ul class="fm-curves">${g.c.map(([a, b]) => `<li><b>${esc(a)}</b> – ${esc(b)}</li>`).join('')}</ul>
-    <p class="fm-m"><b>Jak graf číst.</b> ${esc(g.r)}</p>
+  return `<section class="fm gr" id="g${i}"><div class="fm-h"><span class="fm-no g">G${i + 1}</span><h3>${esc(g.n)}</h3><span class="fm-s">sl. ${g.s}</span></div>
+    ${fmSlide(g)}
+    ${g.x || g.y ? `<dl class="fm-axes">${g.x ? `<div><dt>Osa x</dt><dd>${esc(g.x)}</dd></div>` : ''}${g.y ? `<div><dt>Osa y</dt><dd>${esc(g.y)}</dd></div>` : ''}</dl>` : ''}
+    ${g.c && g.c.length ? `<ul class="fm-curves">${g.c.map(([a, b]) => `<li><b>${esc(a)}</b> – ${esc(b)}</li>`).join('')}</ul>` : ''}
+    ${g.m ? `<p class="fm-m">${esc(g.m)}</p>` : ''}
     <button class="fm-ok${on ? ' on' : ''}" data-fk="${key}">${on ? '✓ Umím' : 'Označit „umím“'}</button></section>`;
+}
+function fmLoadSlides(root) {
+  const io = new IntersectionObserver(es => es.forEach(async e => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    try { e.target.src = await slideImg({ enc: true }, e.target.dataset.fs); } catch (_) { e.target.alt = 'Slide se nepodařilo načíst'; }
+  }), { rootMargin: '400px' });
+  $$('img[data-fs]', root).forEach(im => io.observe(im));
 }
 async function renderFormulaLec(id, opts = {}) {
   const main = $('#main');
@@ -828,6 +838,7 @@ async function renderFormulaLec(id, opts = {}) {
     b.classList.toggle('on', set.has(k)); b.textContent = set.has(k) ? '✓ Umím' : 'Označit „umím“'; cnt();
   });
   renderMath(art);
+  fmLoadSlides(art);
   afterRender(opts);
 }
 
