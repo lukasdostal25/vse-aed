@@ -503,7 +503,11 @@ async function route() {
   } else if ((m = h.match(/^#\/(lec|sem|hw)$/))) {
     await renderDeckList(m[1]);
   } else if (h === '#/p') {
-    await renderOverview(opts);
+    await renderStudy();
+  } else if ((m = h.match(/^#\/p\/c\/([\w-]+)/))) {
+    await renderStudyFam(m[1]);
+  } else if ((m = h.match(/^#\/p\/(l\d+)(?:\/([\w-]+))?/))) {
+    await renderStudyCh(m[1], m[2], opts);
   } else if (h === '#/f') {
     await renderFormulaList();
   } else if ((m = h.match(/^#\/f\/([^/?#]+)/))) {
@@ -723,6 +727,7 @@ async function renderHub() {
     <p class="lead">Všechno k předmětu na jednom místě. Vlajka vpravo nahoře přepíná EN/CZ všude, 🔍 hledá v učebnici,
     a aplikace si pamatuje, kde jsi skončil(a).</p>
     ${okPos ? `<button class="continue" data-go="${itemHash(pos)}" data-pos="all"><small>Pokračovat, kde jsi skončil(a)</small><span>${esc(itemTitle(pos))}</span></button>` : ''}
+    ${card('#/p', '🎓', 'Studium', 'Začni tady: všechny přednášky slide po slidu, krokovací grafy a propojení pojmů')}
     ${card('#/book', '📖', 'Učebnice', 'The Economy 2.0: Microeconomics · 10 kapitol + ★ Navíc', Math.round(100 * seen / total))}
     ${card('#/lec', KINDS.lec.icon, 'Přednášky', cnt('lec'))}
     ${card('#/sem', KINDS.sem.icon, 'Cvičení', cnt('sem'))}
@@ -766,7 +771,7 @@ function fmSym(s) {
   return math ? `\\(${esc(s)}\\)` : `<b>${esc(s)}</b>`;
 }
 async function renderFormulaList() {
-  state.cur = { type: 'home', tab: 'fm' };
+  state.cur = { type: 'home', tab: 'uc' };
   $('#bar-title').textContent = 'Vzorce a grafy';
   const p = await portalInfo(), done = fmDone();
   const items = (p.frm || []).map(d => {
@@ -775,7 +780,7 @@ async function renderFormulaList() {
       <div class="hub-sub">${pl(d.nf, 'vzorec', 'vzorce', 'vzorců')} · ${pl(d.ng, 'graf', 'grafy', 'grafů')}${k ? ` · umím ${k}/${tot}` : ''}</div>
       <div class="meter"><i style="width:${Math.round(100 * Math.min(1, k / tot))}%"></i></div></button>`;
   }).join('');
-  const big = '<button class="unit-card hub-card ov-card" data-go="#/p"><div class="hub-ico">🧭</div><div><div class="t">Nejdůležitější a propojené pojmy</div><div class="hub-sub">Kostra všech přednášek · pojmy, které se pletou · kdo tvoří kterou křivku · tabulky vlivů · krokovací grafy</div></div></button>';
+  const big = '<button class="unit-card hub-card ov-card" data-go="#/p"><div class="hub-ico">🎓</div><div><div class="t">Studium</div><div class="hub-sub">Výklad všech přednášek s krokovacími grafy a propojením pojmů</div></div></button>';
   $('#main').innerHTML = `<div class="home"><h1>Vzorce a grafy</h1>
     <p class="lead">Z každé přednášky všechny vzorce (co znamená každý symbol) a všechny grafy (co je na osách, co která křivka ukazuje a jak graf číst). U každé položky si můžeš odškrtnout „umím“.</p>
     ${items || '<div class="extra"><span class="tag">Připravuje se</span></div>'}
@@ -818,7 +823,7 @@ async function renderFormulaLec(id, opts = {}) {
   const all = await loadFormulas().catch(() => null);
   const d = all && all.find(x => x.id === id);
   if (!d) { main.innerHTML = '<div class="loading">Tento přehled se nepodařilo otevřít.</div>'; return; }
-  state.cur = { type: 'formulas', id, tab: 'fm', title: d.label };
+  state.cur = { type: 'formulas', id, tab: 'uc', title: d.label };
   $('#bar-title').textContent = d.label + ' · vzorce a grafy';
   const done = fmDone()[id] || [];
   main.innerHTML = `<article class="reader fmpage">
@@ -846,58 +851,139 @@ async function renderFormulaLec(id, opts = {}) {
   afterRender(opts);
 }
 
-/* ---------- the most important things: connected concepts with stepper graphs (encrypted) ---------- */
-let overviewData = null;
-async function renderOverview(opts = {}) {
+/* ---------- studium: lessons for every lecture + cross-course concepts (encrypted) ---------- */
+let studyData = null;
+async function loadStudy() {
+  if (!studyData) {
+    const d = await getJSON('data/overview.json');
+    if (state.key || (await askPassword())) studyData = JSON.parse(await decrypt(state.key, d));
+  }
+  return studyData;
+}
+const ucDone = () => store.get('ucdone', {});
+const ucBar = (k, n) => `<div class="meter"><i style="width:${n ? Math.round(100 * k / n) : 0}%"></i></div>`;
+function ucFill(html) { return html.replace(/\{\{g:(\w+)\}\}/g, '<div class="uc-g" data-g="$1"></div>'); }
+async function studyPage(title) {
   const main = $('#main');
   main.innerHTML = '<div class="loading">Načítám…</div>';
-  try {
-    if (!overviewData) {
-      const d = await getJSON('data/overview.json');
-      if (state.key || (await askPassword())) overviewData = JSON.parse(await decrypt(state.key, d));
-    }
-  } catch (e) {}
-  if (!overviewData) { main.innerHTML = '<div class="loading">Tento přehled se nepodařilo otevřít.</div>'; return; }
-  const D = overviewData;
-  state.cur = { type: 'overview', tab: 'fm', title: 'Propojené pojmy' };
-  $('#bar-title').textContent = 'Nejdůležitější a propojené pojmy';
-  const fill = h => h.replace(/\{\{g:(\w+)\}\}/g, '<div class="ov-g" data-g="$1"></div>');
-  main.innerHTML = `<article class="reader fmpage ovpage">
-    <h1><strong>Vzorce a grafy</strong>Nejdůležitější a propojené pojmy</h1>
-    <p class="subheadline">Klepni na kartu. U grafů šipkami ‹ › přikresluješ krok po kroku.</p>
-    <div class="fm-jump">${D.sections.map(s => `<a href="#" data-j="ov-${s.id}">${esc(s.title)}</a>`).join('')}</div>
-    ${D.sections.map(s => `<h2 id="ov-${s.id}">${esc(s.title)}</h2><p>${s.lead}</p>${s.cards.map(c =>
-      `<details class="ov"><summary><b>${esc(c.t)}</b><small>${esc(c.sub)}</small></summary><div class="ov-body">${fill(c.html)}</div></details>`).join('')}`).join('')}
+  const D = await loadStudy().catch(() => null);
+  if (!D) { main.innerHTML = '<div class="loading">Studium se nepodařilo otevřít.</div>'; return null; }
+  state.cur = { type: 'home', tab: 'uc' };
+  $('#bar-title').textContent = title;
+  return D;
+}
+function ucWire(D, root) {
+  $$('.uc-g', root).forEach(el => stepper(el, D.graphs[el.dataset.g]));
+  $$('span[data-ref]', root).forEach(s => { s.textContent = D.names[s.dataset.ref] || s.dataset.ref; });
+  renderMath(root);
+}
+async function renderStudy() {
+  const D = await studyPage('Studium'); if (!D) return;
+  const done = ucDone(), last = store.get('uclast', null);
+  const all = D.chapters.reduce((s, c) => s + c.topics.length, 0);
+  const got = D.chapters.reduce((s, c) => s + c.topics.filter(t => (done[c.id] || []).includes(t.id)).length, 0);
+  $('#main').innerHTML = `<div class="home uc-home">
+    <header class="uc-hero"><h1>Studium</h1><p>Celý předmět na jednom místě: každá přednáška slide po slidu, grafy krok po kroku a propojení mezi lekcemi.</p>
+      ${ucBar(got, all)}<small>Rozumím ${got} z ${all} témat</small></header>
+    ${last && D.names[last] ? `<button class="continue" data-go="#/p/${last}"><small>Pokračovat ve studiu</small><span>${esc(D.names[last])}</span></button>` : ''}
+    <h2>Přednášky</h2>
+    <div class="uc-grid">${D.chapters.map(c => {
+      const k = c.topics.filter(t => (done[c.id] || []).includes(t.id)).length;
+      return `<button class="uc-card" data-go="#/p/${c.id}"><b class="uc-num">${c.n}</b><div><div class="t">${esc(c.title)}</div>
+        <div class="hub-sub">${c.topics.length} témat${k ? ` · rozumím ${k}` : ''}</div>${ucBar(k, c.topics.length)}</div></button>`;
+    }).join('')}</div>
+    <h2>Pojmy napříč předmětem</h2>
+    <p class="lead">Stejná myšlenka pod různými jmény: tady ji vidíš vedle sebe na grafech.</p>
+    <div class="uc-grid">${D.families.map(f => `<button class="uc-card fam" data-go="#/p/c/${f.id}"><b class="uc-num">${f.icon}</b><div><div class="t">${esc(f.title)}</div><div class="hub-sub">${f.lead}</div></div></button>`).join('')}</div>
+    <h2>Rychlé opakování</h2>
+    <button class="uc-card" data-go="#/f"><b class="uc-num">∑</b><div><div class="t">Vzorce a grafy</div><div class="hub-sub">Vzorce a slidy s grafy po přednáškách</div></div></button>
+  </div>`;
+  window.scrollTo(0, 0); setProgress();
+}
+async function renderStudyCh(id, tid, opts = {}) {
+  const D = await studyPage('Studium'); if (!D) return;
+  const i = D.chapters.findIndex(c => c.id === id);
+  if (i < 0) return renderStudy();
+  const c = D.chapters[i], done = ucDone()[id] || [];
+  $('#bar-title').textContent = `Přednáška ${c.n} · studium`;
+  const fam = Object.fromEntries(D.families.map(f => [f.id, f]));
+  const range = a => a.length ? `slidy ${a.length > 2 && a[a.length - 1] - a[0] === a.length - 1 ? a[0] + '–' + a[a.length - 1] : a.join(', ')}` : '';
+  const fig = s => `<figure class="fm-slide"><img alt="Slide ${s}" data-fs="${id}/${String(s).padStart(2, '0')}.bin"><figcaption>Slide ${s}</figcaption></figure>`;
+  const nav = [D.chapters[i - 1], D.chapters[i + 1]];
+  $('#main').innerHTML = `<article class="reader uc-page">
+    <header class="uc-head"><b class="uc-num big">${c.n}</b><h1>${esc(c.title)}</h1></header>
+    <div class="uc-story">${c.story}</div>
+    <nav class="uc-map"><div class="uc-lab">Mapa přednášky</div>${c.topics.map((t, k) => `<a href="#" data-j="t-${t.id}" class="${done.includes(t.id) ? 'ok' : ''}"><b>${k + 1}</b>${esc(t.title)}</a>`).join('')}</nav>
+    ${c.topics.map((t, k) => `<section class="uc-topic" id="t-${t.id}">
+      <div class="uc-th"><b class="uc-num">${k + 1}</b><div><h2>${esc(t.title)}</h2><small>${range(t.slides)}</small></div></div>
+      ${t.slides.length ? `<details class="uc-slides"><summary>📄 Ukázat slidy z přednášky (${t.slides.length})</summary>${t.slides.map(fig).join('')}</details>` : ''}
+      ${ucFill(t.html)}
+      ${t.tags.length ? `<div class="uc-tags">${t.tags.filter(x => fam[x]).map(x => `<a href="#/p/c/${x}">${fam[x].icon} ${esc(fam[x].title)}</a>`).join('')}</div>` : ''}
+      <button class="fm-ok${done.includes(t.id) ? ' on' : ''}" data-tk="${t.id}">${done.includes(t.id) ? '✓ Rozumím' : 'Označit „rozumím“'}</button>
+    </section>`).join('')}
+    ${c.exam ? `<section class="uc-topic uc-exam"><h2>🎯 Co z téhle přednášky čekat v testu</h2>${ucFill(c.exam)}</section>` : ''}
   </article>
-  <nav class="pager"><button data-go="#/f"><small>← Zpět</small><span>Vzorce a grafy</span></button></nav>`;
-  const art = $('.reader', main);
-  $$('.ov-g', art).forEach(el => stepper(el, D.graphs[el.dataset.g]));
+  <nav class="pager">${nav[0] ? `<button data-go="#/p/${nav[0].id}"><small>← Přednáška ${nav[0].n}</small><span>${esc(nav[0].title)}</span></button>` : '<button data-go="#/p"><small>← Zpět</small><span>Studium</span></button>'}
+    ${nav[1] ? `<button class="next" data-go="#/p/${nav[1].id}"><small>Přednáška ${nav[1].n} →</small><span>${esc(nav[1].title)}</span></button>` : '<button class="next" data-go="#/p"><small>Hotovo →</small><span>Studium</span></button>'}</nav>`;
+  const art = $('.reader', $('#main'));
+  const jump = x => { const el = document.getElementById(x); if (el) window.scrollTo(0, el.getBoundingClientRect().top + scrollY - BAR() - 8); };
   art.addEventListener('click', e => {
     const j = e.target.closest('a[data-j]');
-    if (j) { e.preventDefault(); window.scrollTo(0, document.getElementById(j.dataset.j).getBoundingClientRect().top + scrollY - BAR() - 8); }
+    if (j) { e.preventDefault(); store.set('uclast', `${id}/${j.dataset.j.slice(2)}`); return jump(j.dataset.j); }
+    const im = e.target.closest('.fm-slide img');
+    if (im && im.src) return openViewer({ pages: [`<img src="${im.src}" alt="${im.alt}" class="uc-zoom">`], label: im.alt });
+    const b = e.target.closest('.fm-ok'); if (!b) return;
+    const all = ucDone(), set = new Set(all[id] || []), k = b.dataset.tk;
+    if (set.has(k)) set.delete(k); else set.add(k);
+    all[id] = [...set]; store.set('ucdone', all); store.set('uclast', `${id}/${k}`);
+    b.classList.toggle('on', set.has(k)); b.textContent = set.has(k) ? '✓ Rozumím' : 'Označit „rozumím“';
+    const m = $(`.uc-map a[data-j="t-${k}"]`, art); if (m) m.classList.toggle('ok', set.has(k));
   });
-  afterRender(opts);
+  ucWire(D, art);
+  fmLoadSlides(art);
+  store.set('uclast', tid ? `${id}/${tid}` : id);
+  window.scrollTo(0, 0); setProgress();
+  if (tid) { jump('t-' + tid); setTimeout(() => jump('t-' + tid), 250); }
+}
+async function renderStudyFam(fid) {
+  const D = await studyPage('Studium'); if (!D) return;
+  const f = D.families.find(x => x.id === fid);
+  if (!f) return renderStudy();
+  $('#bar-title').textContent = f.title;
+  const occ = D.chapters.flatMap(c => c.topics.filter(t => t.tags.includes(fid)).map(t => ({ c, t })));
+  $('#main').innerHTML = `<article class="reader uc-page">
+    <header class="uc-head"><b class="uc-num big">${f.icon}</b><h1>${esc(f.title)}</h1></header>
+    <div class="uc-story">${f.lead}</div>
+    <section class="uc-topic">${ucFill(f.html)}</section>
+    <section class="uc-topic"><h2>Kde všude to v předmětu je</h2><div class="uc-occ">${occ.map(o => `<a href="#/p/${o.c.id}/${o.t.id}"><b>L${o.c.n}</b>${esc(o.t.title)}</a>`).join('')}</div></section>
+  </article>
+  <nav class="pager"><button data-go="#/p"><small>← Zpět</small><span>Studium</span></button></nav>`;
+  ucWire(D, $('.reader', $('#main')));
+  window.scrollTo(0, 0); setProgress();
 }
 function stepper(el, g) {
   const n = g.steps.length;
-  el.innerHTML = `<div class="ov-gt">${esc(g.title)}</div><div class="ov-svg">${g.svg}</div><div class="ov-cap" aria-live="polite"></div>
+  el.innerHTML = `<div class="uc-gt">${esc(g.title)}</div><div class="uc-svg">${g.svg}</div>
     <div class="slide-nav"><button aria-label="Předchozí krok">‹</button><div class="dots">${g.steps.map(() => '<i></i>').join('')}</div>
-    <span class="slide-count"></span><button aria-label="Další krok">›</button></div>`;
+    <span class="slide-count"></span><button aria-label="Další krok" class="nx">›</button></div><div class="uc-cap" aria-live="polite"></div>`;
   const [bPrev, bNext] = $$('.slide-nav button', el);
   let k = 0;
   const show = () => {
     const faded = new Set(g.steps.slice(0, k + 1).flatMap(s => s.fade));
     $$('.gs', el).forEach(x => {
-      x.style.display = +x.dataset.s <= k ? '' : 'none';
-      x.style.opacity = faded.has(x.dataset.id) ? .22 : 1;
+      const s = +x.dataset.s;
+      x.style.display = s <= k ? '' : 'none';
+      x.style.opacity = faded.has(x.dataset.id) ? .18 : 1;
+      x.classList.toggle('now', s === k && k > 0);
     });
-    $('.ov-cap', el).innerHTML = g.steps[k].cap;
+    $('.uc-cap', el).innerHTML = g.steps[k].cap;
     $$('.dots i', el).forEach((d, j) => d.classList.toggle('on', j === k));
     $('.slide-count', el).textContent = `${k + 1} / ${n}`;
     bPrev.disabled = k === 0; bNext.disabled = k === n - 1;
   };
   bPrev.onclick = () => { if (k > 0) { k--; show(); } };
   bNext.onclick = () => { if (k < n - 1) { k++; show(); } };
+  $('.uc-svg', el).onclick = () => { k = (k + 1) % n; show(); };
   show();
 }
 
