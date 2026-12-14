@@ -614,9 +614,17 @@ table.pm td.ne { background: var(--ex); outline: 2px solid var(--ok); outline-of
 .uc-topic ul, .uc-topic ol { padding-left: 1.3em; margin: .4em 0; }
 .uc-topic li { margin: .25em 0; }
 .uc-def { border-left: 4px solid var(--c1); background: var(--def); border-radius: 0 10px 10px 0; padding: 8px 12px; margin: .7em 0; }
-.uc-def b { margin-right: 8px; }
+.uc-def > div > b { margin-right: 8px; }
 .uc-def i { color: var(--ink-2); font-size: .9em; }
 .uc-def p { margin: .2em 0 0; }
+.uc-src { font-size: 11px; color: var(--ink-2); white-space: nowrap; }
+.uc-src.own { white-space: normal; font-style: italic; }
+.uc-topic .uc-def p.uc-en, .uc-flash .uc-en { font-weight: 550; line-height: 1.5; margin: .3em 0 .2em; }
+.uc-def .uc-cz, .uc-flash .uc-cz { color: var(--ink-2); font-size: .92em; }
+.uc-def .uc-why { font-size: .92em; border-top: 1px solid var(--line); padding-top: .35em; margin-top: .4em; }
+.uc-flash summary b { margin-left: 4px; }
+.uc-topic h4 a { color: var(--link); text-decoration: none; }
+.uc-defs { margin-bottom: 12px; border-color: var(--c1); border-width: 2px; }
 .uc-f { border: 1px solid var(--line); border-radius: 12px; padding: 6px 12px; margin: .8em 0; background: var(--surface-2); }
 .uc-tex { overflow-x: auto; overflow-y: hidden; }
 .uc-f dl { margin: 0; }

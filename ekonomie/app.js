@@ -885,6 +885,7 @@ async function renderStudy() {
   $('#main').innerHTML = `<div class="home uc-home">
     <header class="uc-hero"><h1>Studium</h1><p>Celý předmět na jednom místě: každá přednáška slide po slidu, grafy krok po kroku a propojení mezi lekcemi.</p>
       ${ucBar(got, all)}<small>Rozumím ${got} z ${all} témat</small></header>
+    <button class="uc-card uc-defs" data-go="#/p/c/definice"><b class="uc-num">🇬🇧</b><div><div class="t">Definice anglicky</div><div class="hub-sub">Všechny pojmy z přednášek: anglická definice + český překlad, k procvičení zpaměti</div></div></button>
     ${last && D.names[last] ? `<button class="continue" data-go="#/p/${last}"><small>Pokračovat ve studiu</small><span>${esc(D.names[last])}</span></button>` : ''}
     <h2>Přednášky</h2>
     <div class="uc-grid">${D.chapters.map(c => {
@@ -894,7 +895,7 @@ async function renderStudy() {
     }).join('')}</div>
     <h2>Pojmy napříč předmětem</h2>
     <p class="lead">Stejná myšlenka pod různými jmény: tady ji vidíš vedle sebe na grafech.</p>
-    <div class="uc-grid">${D.families.map(f => `<button class="uc-card fam" data-go="#/p/c/${f.id}"><b class="uc-num">${f.icon}</b><div><div class="t">${esc(f.title)}</div><div class="hub-sub">${f.lead}</div></div></button>`).join('')}</div>
+    <div class="uc-grid">${D.families.filter(f => f.id !== 'definice').map(f => `<button class="uc-card fam" data-go="#/p/c/${f.id}"><b class="uc-num">${f.icon}</b><div><div class="t">${esc(f.title)}</div><div class="hub-sub">${f.lead}</div></div></button>`).join('')}</div>
     <h2>Rychlé opakování</h2>
     <button class="uc-card" data-go="#/f"><b class="uc-num">∑</b><div><div class="t">Vzorce a grafy</div><div class="hub-sub">Vzorce a slidy s grafy po přednáškách</div></div></button>
   </div>`;
@@ -955,7 +956,7 @@ async function renderStudyFam(fid) {
     <header class="uc-head"><b class="uc-num big">${f.icon}</b><h1>${esc(f.title)}</h1></header>
     <div class="uc-story">${f.lead}</div>
     <section class="uc-topic">${ucFill(f.html)}</section>
-    <section class="uc-topic"><h2>Kde všude to v předmětu je</h2><div class="uc-occ">${occ.map(o => `<a href="#/p/${o.c.id}/${o.t.id}"><b>L${o.c.n}</b>${esc(o.t.title)}</a>`).join('')}</div></section>
+    ${occ.length ? `<section class="uc-topic"><h2>Kde všude to v předmětu je</h2><div class="uc-occ">${occ.map(o => `<a href="#/p/${o.c.id}/${o.t.id}"><b>L${o.c.n}</b>${esc(o.t.title)}</a>`).join('')}</div></section>` : ''}
   </article>
   <nav class="pager"><button data-go="#/p"><small>← Zpět</small><span>Studium</span></button></nav>`;
   ucWire(D, $('.reader', $('#main')));
