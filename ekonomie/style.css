@@ -665,12 +665,15 @@ table.pm td.ne { background: var(--ex); outline: 2px solid var(--ok); outline-of
 .uc-cap { min-height: 3.4em; font-size: 14px; line-height: 1.5; margin-top: 4px; }
 .uc-pair { border: 2px solid var(--c3); border-radius: 14px; padding: 10px; margin: 1em 0; }
 .uc-pg { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 8px; align-items: start; }
-.uc-pg .uc-g { margin: 0; width: 100%; box-sizing: border-box; }
+.uc-pg .uc-g { margin: 0 auto; width: 100%; max-width: 540px; box-sizing: border-box; }
 .uc-exam { border-color: var(--accent); }
-.uc-pg { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
+.uc-pg { grid-template-columns: 1fr; }
 .uc-tw td, .uc-tw th { min-width: 4.2em; }
 @media (max-width: 520px) {
   .uc-topic { padding: 12px 10px 14px; }
   .uc-g { padding: 8px 4px; }
   .uc-pair { padding: 8px 4px; }
+  .uc-svg svg { overflow: visible; }
+  .uc-svg .gt { font-size: 15.5px; }
+  .uc-svg .axl { font-size: 15px; }
 }
