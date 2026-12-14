@@ -502,6 +502,8 @@ async function route() {
     renderHome();
   } else if ((m = h.match(/^#\/(lec|sem|hw)$/))) {
     await renderDeckList(m[1]);
+  } else if (h === '#/p') {
+    await renderOverview(opts);
   } else if (h === '#/f') {
     await renderFormulaList();
   } else if ((m = h.match(/^#\/f\/([^/?#]+)/))) {
@@ -773,9 +775,11 @@ async function renderFormulaList() {
       <div class="hub-sub">${pl(d.nf, 'vzorec', 'vzorce', 'vzorců')} · ${pl(d.ng, 'graf', 'grafy', 'grafů')}${k ? ` · umím ${k}/${tot}` : ''}</div>
       <div class="meter"><i style="width:${Math.round(100 * Math.min(1, k / tot))}%"></i></div></button>`;
   }).join('');
+  const big = '<button class="unit-card hub-card ov-card" data-go="#/p"><div class="hub-ico">🧭</div><div><div class="t">Nejdůležitější a propojené pojmy</div><div class="hub-sub">Kostra všech přednášek · pojmy, které se pletou · kdo tvoří kterou křivku · tabulky vlivů · krokovací grafy</div></div></button>';
   $('#main').innerHTML = `<div class="home"><h1>Vzorce a grafy</h1>
     <p class="lead">Z každé přednášky všechny vzorce (co znamená každý symbol) a všechny grafy (co je na osách, co která křivka ukazuje a jak graf číst). U každé položky si můžeš odškrtnout „umím“.</p>
     ${items || '<div class="extra"><span class="tag">Připravuje se</span></div>'}
+    ${big}
     ${p.locked ? '<p class="fine">Obsah vychází z přednášek VŠE, proto je zašifrovaný a otevře se s tvým heslem. Jde o můj přehled a doplnění, ne o kopii slidů.</p>' : ''}</div>`;
   window.scrollTo(0, 0); setProgress();
 }
@@ -840,6 +844,61 @@ async function renderFormulaLec(id, opts = {}) {
   renderMath(art);
   fmLoadSlides(art);
   afterRender(opts);
+}
+
+/* ---------- the most important things: connected concepts with stepper graphs (encrypted) ---------- */
+let overviewData = null;
+async function renderOverview(opts = {}) {
+  const main = $('#main');
+  main.innerHTML = '<div class="loading">Načítám…</div>';
+  try {
+    if (!overviewData) {
+      const d = await getJSON('data/overview.json');
+      if (state.key || (await askPassword())) overviewData = JSON.parse(await decrypt(state.key, d));
+    }
+  } catch (e) {}
+  if (!overviewData) { main.innerHTML = '<div class="loading">Tento přehled se nepodařilo otevřít.</div>'; return; }
+  const D = overviewData;
+  state.cur = { type: 'overview', tab: 'fm', title: 'Propojené pojmy' };
+  $('#bar-title').textContent = 'Nejdůležitější a propojené pojmy';
+  const fill = h => h.replace(/\{\{g:(\w+)\}\}/g, '<div class="ov-g" data-g="$1"></div>');
+  main.innerHTML = `<article class="reader fmpage ovpage">
+    <h1><strong>Vzorce a grafy</strong>Nejdůležitější a propojené pojmy</h1>
+    <p class="subheadline">Klepni na kartu. U grafů šipkami ‹ › přikresluješ krok po kroku.</p>
+    <div class="fm-jump">${D.sections.map(s => `<a href="#" data-j="ov-${s.id}">${esc(s.title)}</a>`).join('')}</div>
+    ${D.sections.map(s => `<h2 id="ov-${s.id}">${esc(s.title)}</h2><p>${s.lead}</p>${s.cards.map(c =>
+      `<details class="ov"><summary><b>${esc(c.t)}</b><small>${esc(c.sub)}</small></summary><div class="ov-body">${fill(c.html)}</div></details>`).join('')}`).join('')}
+  </article>
+  <nav class="pager"><button data-go="#/f"><small>← Zpět</small><span>Vzorce a grafy</span></button></nav>`;
+  const art = $('.reader', main);
+  $$('.ov-g', art).forEach(el => stepper(el, D.graphs[el.dataset.g]));
+  art.addEventListener('click', e => {
+    const j = e.target.closest('a[data-j]');
+    if (j) { e.preventDefault(); window.scrollTo(0, document.getElementById(j.dataset.j).getBoundingClientRect().top + scrollY - BAR() - 8); }
+  });
+  afterRender(opts);
+}
+function stepper(el, g) {
+  const n = g.steps.length;
+  el.innerHTML = `<div class="ov-gt">${esc(g.title)}</div><div class="ov-svg">${g.svg}</div><div class="ov-cap" aria-live="polite"></div>
+    <div class="slide-nav"><button aria-label="Předchozí krok">‹</button><div class="dots">${g.steps.map(() => '<i></i>').join('')}</div>
+    <span class="slide-count"></span><button aria-label="Další krok">›</button></div>`;
+  const [bPrev, bNext] = $$('.slide-nav button', el);
+  let k = 0;
+  const show = () => {
+    const faded = new Set(g.steps.slice(0, k + 1).flatMap(s => s.fade));
+    $$('.gs', el).forEach(x => {
+      x.style.display = +x.dataset.s <= k ? '' : 'none';
+      x.style.opacity = faded.has(x.dataset.id) ? .22 : 1;
+    });
+    $('.ov-cap', el).innerHTML = g.steps[k].cap;
+    $$('.dots i', el).forEach((d, j) => d.classList.toggle('on', j === k));
+    $('.slide-count', el).textContent = `${k + 1} / ${n}`;
+    bPrev.disabled = k === 0; bNext.disabled = k === n - 1;
+  };
+  bPrev.onclick = () => { if (k > 0) { k--; show(); } };
+  bNext.onclick = () => { if (k < n - 1) { k++; show(); } };
+  show();
 }
 
 /* ---------- quiz trainer: questions of the same type as the homework quizzes ---------- */

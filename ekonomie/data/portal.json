@@ -63,6 +63,20 @@
    "label": "Přednáška 9",
    "n": 41,
    "extra": 12
+  },
+  {
+   "id": "l10",
+   "title": "Lenders, borrowers and differences in wealth",
+   "label": "Přednáška 10",
+   "n": 46,
+   "extra": 5
+  },
+  {
+   "id": "l11",
+   "title": "Market successes and failures",
+   "label": "Přednáška 11",
+   "n": 49,
+   "extra": 2
   }
  ],
  "sem": [
@@ -139,6 +153,13 @@
    "extra": 15
   },
   {
+   "id": "hw6",
+   "title": "Quiz 6: The firm and its employees",
+   "label": "Domácí úkol 6",
+   "n": 10,
+   "extra": 3
+  },
+  {
    "id": "hw7",
    "title": "Quiz 7: The firm and its customers – costs, demand and elasticity",
    "label": "Domácí úkol 7",
@@ -158,6 +179,20 @@
    "label": "Domácí úkol 9",
    "n": 10,
    "extra": 6
+  },
+  {
+   "id": "hw10",
+   "title": "Quiz 10: Lenders and borrowers",
+   "label": "Domácí úkol 10",
+   "n": 10,
+   "extra": 4
+  },
+  {
+   "id": "hw11",
+   "title": "Quiz 11: Market successes and failures",
+   "label": "Domácí úkol 11",
+   "n": 10,
+   "extra": 3
   }
  ],
  "frm": [
@@ -223,6 +258,20 @@
    "label": "Přednáška 9",
    "nf": 5,
    "ng": 10
+  },
+  {
+   "id": "l10",
+   "title": "Lenders and borrowers and differences in wealth",
+   "label": "Přednáška 10",
+   "nf": 9,
+   "ng": 16
+  },
+  {
+   "id": "l11",
+   "title": "Market successes and failures",
+   "label": "Přednáška 11",
+   "nf": 8,
+   "ng": 9
   }
  ]
 }

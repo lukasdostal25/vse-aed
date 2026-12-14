@@ -579,3 +579,22 @@ table.pm td.ne { background: var(--ex); outline: 2px solid var(--ok); outline-of
 
 .fm-slide{margin:8px 0 12px}.fm-slide img{display:block;width:100%;height:auto;border:1px solid var(--line,#d9d9d9);border-radius:8px;background:#f4f4f4;min-height:120px}
 .fm-slide figcaption{font-size:11px;color:var(--mut,#777);margin-top:4px}
+
+/* propojené pojmy */
+details.ov { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin: 10px 0; font-family: var(--sans); box-shadow: var(--shadow); }
+details.ov > summary { cursor: pointer; padding: 12px 14px; list-style: none; }
+details.ov > summary::-webkit-details-marker { display: none; }
+details.ov > summary b { display: block; font-size: 15px; }
+details.ov > summary small { display: block; color: var(--ink-2); font-size: 12px; line-height: 1.4; margin-top: 2px; }
+details.ov[open] > summary { border-bottom: 1px solid var(--line); }
+.ov-body { padding: 2px 14px 12px; font-size: 14px; line-height: 1.55; }
+.ov-body h4 { margin: 1em 0 .2em; }
+.ov-body table { width: 100%; font-size: 13px; }
+.ov-body td, .ov-body th { border: 1px solid var(--line); padding: 5px 7px; vertical-align: top; text-align: left; }
+.ov-ex { border-left: 3px solid var(--accent); padding: 2px 0 2px 10px; margin: .9em 0 .4em; }
+.ov-ex p { margin: .3em 0; }
+.ov-g { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px 6px; margin: .7em 0 1em; max-width: 620px; }
+.ov-gt { font-weight: 600; font-size: 13px; }
+.ov-svg svg { display: block; width: 100%; height: auto; margin: 6px 0; }
+.ov-cap { min-height: 3.2em; font-size: 13.5px; }
+.ov-card { margin-top: 14px; border-color: var(--accent); }

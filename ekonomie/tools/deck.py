@@ -176,7 +176,7 @@ def build(did, kind, title, sdir, stext, src, app, label=None, title_cs=None, in
     portal = json.load(open(pp))
     lst = [d for d in portal[kind] if d['id'] != did]
     lst.append({'id': did, 'title': title, 'label': label, 'n': len(imgs), 'extra': sum(1 for s in slides if s['k'] != 'orig')})
-    portal[kind] = sorted(lst, key=lambda d: d['id'])
+    portal[kind] = sorted(lst, key=lambda d: [int(x) if x.isdigit() else x for x in re.split(r'(\d+)', d['id'])])
     json.dump(portal, open(pp, 'w'), ensure_ascii=False, indent=1)
     print(did, len(imgs), 'slides,', len(cs), 'translated,', sum(len(v) for v in extras.values()), 'extra')
 
