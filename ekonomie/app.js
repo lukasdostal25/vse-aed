@@ -506,7 +506,7 @@ async function route() {
     await renderStudy();
   } else if ((m = h.match(/^#\/p\/c\/([\w-]+)/))) {
     await renderStudyFam(m[1]);
-  } else if ((m = h.match(/^#\/p\/(l\d+)(?:\/([\w-]+))?/))) {
+  } else if ((m = h.match(/^#\/p\/([ls]\d+)(?:\/([\w-]+))?/))) {
     await renderStudyCh(m[1], m[2], opts);
   } else if (h === '#/f') {
     await renderFormulaList();
@@ -883,16 +883,16 @@ async function renderStudy() {
   const all = D.chapters.reduce((s, c) => s + c.topics.length, 0);
   const got = D.chapters.reduce((s, c) => s + c.topics.filter(t => (done[c.id] || []).includes(t.id)).length, 0);
   $('#main').innerHTML = `<div class="home uc-home">
-    <header class="uc-hero"><h1>Studium</h1><p>Celý předmět na jednom místě: každá přednáška slide po slidu, grafy krok po kroku a propojení mezi lekcemi.</p>
+    <header class="uc-hero"><h1>Studium</h1><p>Celý předmět na jednom místě: každá přednáška i cvičení slide po slidu, grafy krok po kroku a propojení mezi lekcemi.</p>
       ${ucBar(got, all)}<small>Rozumím ${got} z ${all} témat</small></header>
-    <button class="uc-card uc-defs" data-go="#/p/c/definice"><b class="uc-num">🇬🇧</b><div><div class="t">Definice anglicky</div><div class="hub-sub">Všechny pojmy z přednášek: anglická definice + český překlad, k procvičení zpaměti</div></div></button>
+    <button class="uc-card uc-defs" data-go="#/p/c/definice"><b class="uc-num">🇬🇧</b><div><div class="t">Definice anglicky</div><div class="hub-sub">Všechny pojmy z přednášek i cvičení: anglická definice + český překlad, k procvičení zpaměti</div></div></button>
     ${last && D.names[last] ? `<button class="continue" data-go="#/p/${last}"><small>Pokračovat ve studiu</small><span>${esc(D.names[last])}</span></button>` : ''}
-    <h2>Přednášky</h2>
-    <div class="uc-grid">${D.chapters.map(c => {
+    ${[['lec', 'Přednášky'], ['sem', 'Cvičení (semináře 3–5, podle zkouškových požadavků)']].map(([kind, h]) => `<h2>${h}</h2>
+    <div class="uc-grid">${D.chapters.filter(c => (c.kind || 'lec') === kind).map(c => {
       const k = c.topics.filter(t => (done[c.id] || []).includes(t.id)).length;
-      return `<button class="uc-card" data-go="#/p/${c.id}"><b class="uc-num">${c.n}</b><div><div class="t">${esc(c.title)}</div>
+      return `<button class="uc-card" data-go="#/p/${c.id}"><b class="uc-num">${kind === 'sem' ? 'C' : ''}${c.num || c.n}</b><div><div class="t">${esc(c.title)}</div>
         <div class="hub-sub">${c.topics.length} témat${k ? ` · rozumím ${k}` : ''}</div>${ucBar(k, c.topics.length)}</div></button>`;
-    }).join('')}</div>
+    }).join('')}</div>`).join('')}
     <h2>Pojmy napříč předmětem</h2>
     <p class="lead">Stejná myšlenka pod různými jmény: tady ji vidíš vedle sebe na grafech.</p>
     <div class="uc-grid">${D.families.filter(f => f.id !== 'definice').map(f => `<button class="uc-card fam" data-go="#/p/c/${f.id}"><b class="uc-num">${f.icon}</b><div><div class="t">${esc(f.title)}</div><div class="hub-sub">${f.lead}</div></div></button>`).join('')}</div>
@@ -906,15 +906,17 @@ async function renderStudyCh(id, tid, opts = {}) {
   const i = D.chapters.findIndex(c => c.id === id);
   if (i < 0) return renderStudy();
   const c = D.chapters[i], done = ucDone()[id] || [];
-  $('#bar-title').textContent = `Přednáška ${c.n} · studium`;
+  const sem = c.kind === 'sem', cl = sem ? 'Cvičení' : 'Přednáška', num = c.num || c.n;
+  $('#bar-title').textContent = `${cl} ${num} · studium`;
   const fam = Object.fromEntries(D.families.map(f => [f.id, f]));
   const range = a => a.length ? `slidy ${a.length > 2 && a[a.length - 1] - a[0] === a.length - 1 ? a[0] + '–' + a[a.length - 1] : a.join(', ')}` : '';
   const fig = s => `<figure class="fm-slide"><img alt="Slide ${s}" data-fs="${id}/${String(s).padStart(2, '0')}.bin"><figcaption>Slide ${s}</figcaption></figure>`;
-  const nav = [D.chapters[i - 1], D.chapters[i + 1]];
+  const sameKind = D.chapters.filter(x => (x.kind || 'lec') === (c.kind || 'lec')), j = sameKind.indexOf(c);
+  const nav = [sameKind[j - 1], sameKind[j + 1]];
   $('#main').innerHTML = `<article class="reader uc-page">
-    <header class="uc-head"><b class="uc-num big">${c.n}</b><h1>${esc(c.title)}</h1></header>
+    <header class="uc-head"><b class="uc-num big">${sem ? 'C' : ''}${num}</b><h1>${esc(c.title)}</h1></header>
     <div class="uc-story">${c.story}</div>
-    <nav class="uc-map"><div class="uc-lab">Mapa přednášky</div>${c.topics.map((t, k) => `<a href="#" data-j="t-${t.id}" class="${done.includes(t.id) ? 'ok' : ''}"><b>${k + 1}</b>${esc(t.title)}</a>`).join('')}</nav>
+    <nav class="uc-map"><div class="uc-lab">Mapa ${sem ? 'cvičení' : 'přednášky'}</div>${c.topics.map((t, k) => `<a href="#" data-j="t-${t.id}" class="${done.includes(t.id) ? 'ok' : ''}"><b>${k + 1}</b>${esc(t.title)}</a>`).join('')}</nav>
     ${c.topics.map((t, k) => `<section class="uc-topic" id="t-${t.id}">
       <div class="uc-th"><b class="uc-num">${k + 1}</b><div><h2>${esc(t.title)}</h2><small>${range(t.slides)}</small></div></div>
       ${t.slides.length ? `<details class="uc-slides"><summary>📄 Ukázat slidy z přednášky (${t.slides.length})</summary>${t.slides.map(fig).join('')}</details>` : ''}
@@ -922,10 +924,10 @@ async function renderStudyCh(id, tid, opts = {}) {
       ${t.tags.length ? `<div class="uc-tags">${t.tags.filter(x => fam[x]).map(x => `<a href="#/p/c/${x}">${fam[x].icon} ${esc(fam[x].title)}</a>`).join('')}</div>` : ''}
       <button class="fm-ok${done.includes(t.id) ? ' on' : ''}" data-tk="${t.id}">${done.includes(t.id) ? '✓ Rozumím' : 'Označit „rozumím“'}</button>
     </section>`).join('')}
-    ${c.exam ? `<section class="uc-topic uc-exam"><h2>🎯 Co z téhle přednášky čekat v testu</h2>${ucFill(c.exam)}</section>` : ''}
+    ${c.exam ? `<section class="uc-topic uc-exam"><h2>🎯 ${sem ? 'Co z tohohle cvičení čekat u zkoušky' : 'Co z téhle přednášky čekat v testu'}</h2>${ucFill(c.exam)}</section>` : ''}
   </article>
-  <nav class="pager">${nav[0] ? `<button data-go="#/p/${nav[0].id}"><small>← Přednáška ${nav[0].n}</small><span>${esc(nav[0].title)}</span></button>` : '<button data-go="#/p"><small>← Zpět</small><span>Studium</span></button>'}
-    ${nav[1] ? `<button class="next" data-go="#/p/${nav[1].id}"><small>Přednáška ${nav[1].n} →</small><span>${esc(nav[1].title)}</span></button>` : '<button class="next" data-go="#/p"><small>Hotovo →</small><span>Studium</span></button>'}</nav>`;
+  <nav class="pager">${nav[0] ? `<button data-go="#/p/${nav[0].id}"><small>← ${cl} ${nav[0].num || nav[0].n}</small><span>${esc(nav[0].title)}</span></button>` : '<button data-go="#/p"><small>← Zpět</small><span>Studium</span></button>'}
+    ${nav[1] ? `<button class="next" data-go="#/p/${nav[1].id}"><small>${cl} ${nav[1].num || nav[1].n} →</small><span>${esc(nav[1].title)}</span></button>` : '<button class="next" data-go="#/p"><small>Hotovo →</small><span>Studium</span></button>'}</nav>`;
   const art = $('.reader', $('#main'));
   const jump = x => { const el = document.getElementById(x); if (el) window.scrollTo(0, el.getBoundingClientRect().top + scrollY - BAR() - 8); };
   art.addEventListener('click', e => {
@@ -956,7 +958,7 @@ async function renderStudyFam(fid) {
     <header class="uc-head"><b class="uc-num big">${f.icon}</b><h1>${esc(f.title)}</h1></header>
     <div class="uc-story">${f.lead}</div>
     <section class="uc-topic">${ucFill(f.html)}</section>
-    ${occ.length ? `<section class="uc-topic"><h2>Kde všude to v předmětu je</h2><div class="uc-occ">${occ.map(o => `<a href="#/p/${o.c.id}/${o.t.id}"><b>L${o.c.n}</b>${esc(o.t.title)}</a>`).join('')}</div></section>` : ''}
+    ${occ.length ? `<section class="uc-topic"><h2>Kde všude to v předmětu je</h2><div class="uc-occ">${occ.map(o => `<a href="#/p/${o.c.id}/${o.t.id}"><b>${o.c.kind === 'sem' ? 'C' : 'L'}${o.c.num || o.c.n}</b>${esc(o.t.title)}</a>`).join('')}</div></section>` : ''}
   </article>
   <nav class="pager"><button data-go="#/p"><small>← Zpět</small><span>Studium</span></button></nav>`;
   ucWire(D, $('.reader', $('#main')));
