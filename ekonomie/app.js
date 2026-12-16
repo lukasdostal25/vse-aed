@@ -512,6 +512,10 @@ async function route() {
     await renderFormulaList();
   } else if ((m = h.match(/^#\/f\/([^/?#]+)/))) {
     await renderFormulaLec(decodeURIComponent(m[1]), opts);
+  } else if (h === '#/x') {
+    await renderExamList();
+  } else if ((m = h.match(/^#\/x\/([A-E])$/))) {
+    await renderExam(m[1]);
   } else if (h === '#/t') {
     await renderTrainer();
   } else if ((m = h.match(/^#\/t\/(\w+)(?:\/(\w+))?$/))) {
@@ -734,6 +738,7 @@ async function renderHub() {
     ${card('#/hw', KINDS.hw.icon, 'Domácí úkoly', cnt('hw'))}
     ${card('#/f', '∑', 'Vzorce a grafy', (p.frm || []).length ? `Ke každé přednášce: vzorce s rozpisem symbolů a grafy s popisem os · ${pl((p.frm || []).reduce((s, x) => s + x.nf, 0), 'vzorec', 'vzorce', 'vzorců')}, ${pl((p.frm || []).reduce((s, x) => s + x.ng, 0), 'graf', 'grafy', 'grafů')}` : 'připravuje se')}
     ${card('#/t', '🎯', 'Trenažér', 'Otázky stejného typu jako v domácích úkolech – trénink na test')}
+    ${card('#/x', '📝', 'Závěrečný test', '5 variant nanečisto · 20 otázek, 40 bodů')}
   </div>`;
   window.scrollTo(0, 0); setProgress();
 }
@@ -1031,6 +1036,7 @@ async function renderTrainer() {
   $('#main').innerHTML = `<div class="home"><h1>Trenažér</h1>
     <p class="lead">Nové otázky stejného typu jako v domácích úkolech – na trénink na test. Otázky jsou anglicky jako v Moodlu,
     tlačítkem <b>CZ</b> si zobrazíš překlad. Po kontrole uvidíš u každé možnosti, proč je správně / špatně.</p>
+    <button class="unit-card hub-card tr-mix" data-go="#/x"><div class="hub-ico">📝</div><div><div class="t">Závěrečný test nanečisto</div><div class="hub-sub">5 variant · 20 otázek po 2 bodech</div></div></button>
     <div class="unit-card tr-cat tr-mix"><div class="u">Mix všech úkolů</div><div class="t">Test nanečisto</div>
       <div class="hub-sub">${all.n} otázek celkem · procvičeno ${all.done} · naposledy správně ${all.ok}</div>
       <div class="tr-btns"><button class="tr-go" data-go="#/t/mix">▶ 15 náhodných ze všeho</button>
@@ -1131,6 +1137,104 @@ function renderTrEnd() {
   const rd = $('#tr-redo');
   if (rd) rd.onclick = () => { trSess = { ...S, list: shuffle(wrong).map(x => ({ ...x, order: x.q.opts.every(o => /^\([a-z]\)$/i.test(o.en.trim())) ? x.order : shuffle(x.order) })), i: 0, score: 0, res: [] }; renderTrQ(); };
   const ag = $('#tr-again'); ag.onclick = e => { e.stopPropagation(); startTrainer(S.cat, S.mode === 'wrong' ? '' : S.mode); };
+  window.scrollTo(0, 0); setProgress();
+}
+
+/* ---------- practice final exams: 5 variants, 20 questions x 2 points (encrypted) ---------- */
+let examData = null;
+async function loadExam() {
+  if (examData) return examData;
+  const d = await getJSON('data/exam.json');
+  if (!state.key && !(await askPassword())) return null;
+  examData = JSON.parse(await decrypt(state.key, d));
+  return examData;
+}
+const examStore = () => store.get('exam', {});
+const exSave = (id, a) => { const all = examStore(); all[id] = a; store.set('exam', all); };
+const exPts = x => String(Math.round(x * 10) / 10).replace('.', ',');
+// each correct pick is worth its share of 2 points; no more options can be picked than are correct
+function exScore(q, picks) {
+  const n = q.opts.filter(o => o.ok).length;
+  return 2 * picks.filter(k => q.opts[k].ok).length / n;
+}
+async function renderExamList() {
+  state.cur = { type: 'home', tab: 'tr' };
+  $('#bar-title').textContent = 'Závěrečný test';
+  const st = examStore();
+  const card = id => {
+    const a = st[id], n = a ? a.pick.filter(p => p.length).length : 0;
+    const sub = !a || !a.pick.length ? '20 otázek · 40 bodů' : a.done ? `hotovo · ${exPts(a.score)} / 40 bodů` : `rozpracováno · zodpovězeno ${n} / 20`;
+    return `<button class="unit-card hub-card" data-go="#/x/${id}"><div class="hub-ico">${id}</div>
+      <div><div class="t">Varianta ${id}</div><div class="hub-sub">${sub}${a && a.best != null ? ` · nejlépe ${exPts(a.best)}` : ''}</div>
+      ${a && a.done ? `<div class="meter"><i style="width:${Math.round(a.score / 0.4)}%"></i></div>` : ''}</div></button>`;
+  };
+  $('#main').innerHTML = `<div class="home"><h1>Závěrečný test nanečisto</h1>
+    <p class="lead">5 různých variant: v každé 20 otázek po 2 bodech, z toho 15 z přednášek 6–11 a 5 ze cvičení 3–5, promíchaně.
+    Otázky jsou anglicky. Vysvětlení se ukážou až po odevzdání.</p>
+    ${['A', 'B', 'C', 'D', 'E'].map(card).join('')}
+    <p class="fine">Bodování v aplikaci: za každou správně označenou možnost dostaneš poměrnou část ze 2 bodů a označit jde jen tolik možností,
+    kolik je správných. Skutečný test může bodovat jinak. Otázky nejsou z ostrých testů, jsou sestavené podle stylu kvízů a látky.</p></div>`;
+  window.scrollTo(0, 0); setProgress();
+}
+async function renderExam(id) {
+  const D = await loadExam();
+  if (!D) return renderExamList();
+  const V = D.variants.find(v => v.id === id);
+  if (!V) return renderExamList();
+  let a = examStore()[id];
+  if (!a || a.pick.length !== V.q.length) {
+    a = { ord: V.q.map(q => shuffle(q.opts.map((_, i) => i))), pick: V.q.map(() => []), done: false, best: a ? a.best : null };
+    exSave(id, a);
+  }
+  state.cur = { type: 'home', tab: 'tr' };
+  $('#bar-title').textContent = `Závěrečný test · ${id}`;
+  const scores = V.q.map((q, i) => exScore(q, a.pick[i]));
+  const qs = V.q.map((q, i) => {
+    const n = q.opts.filter(o => o.ok).length;
+    const opts = a.ord[i].map((k, j) => {
+      const o = q.opts[k], picked = a.pick[i].includes(k);
+      const cls = (picked ? ' picked' : '') + (a.done ? (o.ok ? ' is-ok' : picked ? ' is-bad' : ' is-no') : '');
+      return `<li class="tr-opt${cls}" data-i="${i}" data-k="${k}"><span class="tr-box${n === 1 ? ' one' : ''}"></span><span class="tr-l">${String.fromCharCode(97 + j)}.</span>
+        <span class="tr-t">${esc(o.en)}</span></li>`;
+    }).join('');
+    const fb = !a.done ? '' : `<div class="tr-fb ${scores[i] === 2 ? 'ok' : 'bad'}"><b>${scores[i] === 2 ? '✓' : '✗'} ${exPts(scores[i])} / 2 b.</b>
+      <div class="tr-tip">💡 ${q.why}</div><div class="ex-src">${q.area[0] === 'S' ? 'Cvičení' : 'Přednáška'} ${+q.area.slice(1)} · ${esc(q.t)}</div></div>`;
+    return `<div class="tr-card ex-q"><div class="ex-n">Question ${i + 1} · 2 points</div>
+      <p class="tr-stem">${esc(q.en)}</p>
+      <p class="ex-how">${n === 1 ? 'Choose one answer.' : `There are ${n} correct answers.`}</p>
+      ${q.table ? `<div class="tr-table">${q.table}</div>` : ''}${q.svg ? `<div class="uc-g"><div class="uc-svg">${q.svg}</div></div>` : ''}
+      <ul class="tr-opts">${opts}</ul>${fb}</div>`;
+  }).join('');
+  $('#main').innerHTML = `<div class="home trq ex${a.done ? ' done' : ''}">
+    ${a.done ? `<h1>${exPts(a.score)} / 40 bodů</h1><p class="lead">Plně správně ${scores.filter(x => x === 2).length} z 20 otázek.</p>
+      <div class="tr-prog big"><i style="width:${Math.round(a.score / 0.4)}%"></i></div>` : `<h1>Varianta ${id}</h1>`}
+    ${qs}
+    <div class="tr-actions">${a.done ? '<button class="tr-go" id="ex-new">Zkusit znovu</button>' : '<button class="tr-go" id="ex-send">Odevzdat test</button>'}
+      <button class="tr-go ghost" data-go="#/x">Všechny varianty</button></div>
+    ${a.done ? '' : '<p class="fine ex-count"></p>'}</div>`;
+  const count = () => { const c = $('.ex-count'); if (c) c.textContent = `Zodpovězeno ${a.pick.filter(p => p.length).length} / 20`; };
+  count();
+  $$('.ex .tr-opt').forEach(li => li.onclick = () => {
+    if (a.done) return;
+    const i = +li.dataset.i, k = +li.dataset.k, n = V.q[i].opts.filter(o => o.ok).length;
+    let p = a.pick[i];
+    if (p.includes(k)) p = p.filter(x => x !== k);
+    else if (n === 1) p = [k];
+    else if (p.length < n) p = [...p, k];
+    else return toast(`Počet správných odpovědí je ${n} – nejdřív jednu odznač`);
+    a.pick[i] = p; exSave(id, a); count();
+    $$(`.ex .tr-opt[data-i="${i}"]`).forEach(x => x.classList.toggle('picked', p.includes(+x.dataset.k)));
+  });
+  const send = $('#ex-send');
+  if (send) send.onclick = () => {
+    const open = a.pick.filter(p => !p.length).length;
+    if (open && !confirm(`Nezodpovězené otázky: ${open}. Opravdu odevzdat?`)) return;
+    a.done = true; a.score = V.q.reduce((s, q, i) => s + exScore(q, a.pick[i]), 0);
+    a.best = Math.max(a.best || 0, a.score); exSave(id, a);
+    renderExam(id);
+  };
+  const again = $('#ex-new');
+  if (again) again.onclick = () => { exSave(id, { pick: [], best: a.best }); renderExam(id); };
   window.scrollTo(0, 0); setProgress();
 }
 
