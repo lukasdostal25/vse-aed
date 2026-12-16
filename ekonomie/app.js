@@ -1149,8 +1149,8 @@ async function loadExam() {
   examData = JSON.parse(await decrypt(state.key, d));
   return examData;
 }
-const examStore = () => store.get('exam', {});
-const exSave = (id, a) => { const all = examStore(); all[id] = a; store.set('exam', all); };
+const examStore = () => store.get('exam2', {});
+const exSave = (id, a) => { const all = examStore(); all[id] = a; store.set('exam2', all); };
 const exPts = x => String(Math.round(x * 10) / 10).replace('.', ',');
 // each correct pick is worth its share of 2 points; no more options can be picked than are correct
 function exScore(q, picks) {
@@ -1169,7 +1169,7 @@ async function renderExamList() {
       ${a && a.done ? `<div class="meter"><i style="width:${Math.round(a.score / 0.4)}%"></i></div>` : ''}</div></button>`;
   };
   $('#main').innerHTML = `<div class="home"><h1>Závěrečný test nanečisto</h1>
-    <p class="lead">5 různých variant: v každé 20 otázek po 2 bodech, z toho 15 z přednášek 6–11 a 5 ze cvičení 3–5, promíchaně.
+    <p class="lead">5 různých variant: v každé 20 otázek po 2 bodech, z toho 15 z přednášek 1–11 a 5 ze cvičení 1–5, promíchaně.
     Otázky jsou anglicky. Vysvětlení se ukážou až po odevzdání.</p>
     ${['A', 'B', 'C', 'D', 'E'].map(card).join('')}
     <p class="fine">Bodování v aplikaci: za každou správně označenou možnost dostaneš poměrnou část ze 2 bodů a označit jde jen tolik možností,
