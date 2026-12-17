@@ -710,3 +710,8 @@ table.pm td.ne { background: var(--ex); outline: 2px solid var(--ok); outline-of
 .rv .rv-more{font-size:.92em;color:var(--ink-2)}
 .rv .rv-left{font-weight:700}
 .ex-solh{margin:12px 0 4px;font-weight:700}
+.tr-ow{display:block;margin-top:6px;font-size:.88em;font-weight:400;line-height:1.45;color:var(--ink-2)}
+.tr-ow b{font-weight:700}
+.tr-ow.ok b{color:var(--ok)}
+.tr-ow.no b{color:var(--bad,#c0392b)}
+.tr-ow i{opacity:.75}

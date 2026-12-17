@@ -1234,7 +1234,7 @@ async function renderExam(id) {
       const o = q.opts[k], picked = a.pick[i].includes(k);
       const cls = (picked ? ' picked' : '') + (a.done ? (o.ok ? ' is-ok' : picked ? ' is-bad' : ' is-no') : '');
       return `<li class="tr-opt${cls}" data-i="${i}" data-k="${k}"><span class="tr-box${n === 1 ? ' one' : ''}"></span><span class="tr-l">${String.fromCharCode(97 + j)}.</span>
-        <span class="tr-t">${esc(o.en)}</span></li>`;
+        <span class="tr-t">${esc(o.en)}${a.done && o.why ? `<span class="tr-ow ${o.ok ? 'ok' : 'no'}"><b>${o.ok ? '✓ Platí:' : '✗ Neplatí:'}</b> ${esc(o.why)}${picked ? (o.ok ? ' <i>(správně jsi to označil(a))</i>' : ' <i>(tohle jsi označil(a) chybně)</i>') : (o.ok ? ' <i>(tohle jsi neoznačil(a))</i>' : '')}</span>` : ''}</span></li>`;
     }).join('');
     const fb = !a.done ? '' : `<div class="tr-fb ${scores[i] > EXP - 1e-9 ? 'ok' : 'bad'}"><b>${scores[i] > EXP - 1e-9 ? '✓' : '✗'} ${exPts(scores[i])} / ${exPts(EXP)} b.</b>
       <div class="tr-tip">💡 ${q.why}</div>${q.sol ? `<div class="ex-solh">📈 Jak na to graficky, krok za krokem</div><div class="uc-g ex-sol" data-sol="${i}"></div>` : ''}<div class="ex-src">${q.area[0] === 'S' ? 'Cvičení' : 'Přednáška'} ${+q.area.slice(1)} · ${esc(q.t)}</div></div>`;
