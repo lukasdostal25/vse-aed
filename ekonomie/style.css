@@ -704,3 +704,8 @@ table.pm td.ne { background: var(--ex); outline: 2px solid var(--ok); outline-of
 .ex .uc-svg { cursor: default; }
 .tr-box.one { border-radius: 50%; }
 .tr-opt.picked .tr-box.one::after { content: none; }
+
+/* final review */
+.rv .rv-q{margin:.2em 0 .5em;font-weight:600}
+.rv .rv-more{font-size:.92em;color:var(--ink-2)}
+.rv .rv-left{font-weight:700}

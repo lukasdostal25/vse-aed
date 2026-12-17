@@ -502,6 +502,8 @@ async function route() {
     renderHome();
   } else if ((m = h.match(/^#\/(lec|sem|hw)$/))) {
     await renderDeckList(m[1]);
+  } else if (h === '#/r') {
+    await renderFinal();
   } else if (h === '#/p') {
     await renderStudy();
   } else if ((m = h.match(/^#\/p\/c\/([\w-]+)/))) {
@@ -514,7 +516,7 @@ async function route() {
     await renderFormulaLec(decodeURIComponent(m[1]), opts);
   } else if (h === '#/x') {
     await renderExamList();
-  } else if ((m = h.match(/^#\/x\/([A-E])$/))) {
+  } else if ((m = h.match(/^#\/x\/([A-G])$/))) {
     await renderExam(m[1]);
   } else if (h === '#/t') {
     await renderTrainer();
@@ -731,6 +733,7 @@ async function renderHub() {
     <p class="lead">Všechno k předmětu na jednom místě. Vlajka vpravo nahoře přepíná EN/CZ všude, 🔍 hledá v učebnici,
     a aplikace si pamatuje, kde jsi skončil(a).</p>
     ${okPos ? `<button class="continue" data-go="${itemHash(pos)}" data-pos="all"><small>Pokračovat, kde jsi skončil(a)</small><span>${esc(itemTitle(pos))}</span></button>` : ''}
+    ${card('#/r', '🏁', 'Finální opakování', 'To nejdůležitější z každé lekce na grafech, s pastmi z úkolů · asi 1 hodina')}
     ${card('#/p', '🎓', 'Studium', 'Začni tady: všechny přednášky slide po slidu, krokovací grafy a propojení pojmů')}
     ${card('#/book', '📖', 'Učebnice', 'The Economy 2.0: Microeconomics · 10 kapitol + ★ Navíc', Math.round(100 * seen / total))}
     ${card('#/lec', KINDS.lec.icon, 'Přednášky', cnt('lec'))}
@@ -738,7 +741,7 @@ async function renderHub() {
     ${card('#/hw', KINDS.hw.icon, 'Domácí úkoly', cnt('hw'))}
     ${card('#/f', '∑', 'Vzorce a grafy', (p.frm || []).length ? `Ke každé přednášce: vzorce s rozpisem symbolů a grafy s popisem os · ${pl((p.frm || []).reduce((s, x) => s + x.nf, 0), 'vzorec', 'vzorce', 'vzorců')}, ${pl((p.frm || []).reduce((s, x) => s + x.ng, 0), 'graf', 'grafy', 'grafů')}` : 'připravuje se')}
     ${card('#/t', '🎯', 'Trenažér', 'Otázky stejného typu jako v domácích úkolech – trénink na test')}
-    ${card('#/x', '📝', 'Závěrečný test', '5 variant nanečisto · 13 otázek, 40 bodů')}
+    ${card('#/x', '📝', 'Závěrečný test', '7 variant nanečisto · 13 otázek, 40 bodů')}
   </div>`;
   window.scrollTo(0, 0); setProgress();
 }
@@ -906,6 +909,41 @@ async function renderStudy() {
   </div>`;
   window.scrollTo(0, 0); setProgress();
 }
+const rvDone = () => store.get('rvdone', {});
+async function renderFinal() {
+  const D = await studyPage('Finální opakování'); if (!D) return;
+  const R = D.final || [], done = new Set(rvDone().ids || []);
+  const total = R.reduce((s, x) => s + x.min, 0);
+  const left = () => R.filter(x => !done.has(x.id)).reduce((s, x) => s + x.min, 0);
+  $('#main').innerHTML = `<article class="reader uc-page rv">
+    <header class="uc-head"><b class="uc-num big">🏁</b><h1>Finální opakování</h1></header>
+    <div class="uc-story"><p>Z každé lekce jen to nejdůležitější: pojmy, <b>jak se kreslí</b> křivky, <b>jak spolu souvisí</b> a kde se v úkolech a kvízech chybovalo.
+    Čas u každé části je odhad čtení s proklikáním grafů, dohromady asi <b>${total} minut</b>. Začni rozcestníkem (kdo má jakou křivku), pak jdi lekci po lekci.</p>
+    <p class="rv-left"></p></div>
+    <nav class="uc-map"><div class="uc-lab">Mapa</div>${R.map(x => `<a href="#" data-j="r-${x.id}" class="${done.has(x.id) ? 'ok' : ''}"><b>${x.n || '★'}</b>${esc(x.title)} · ${x.min} min</a>`).join('')}</nav>
+    ${R.map(x => `<section class="uc-topic" id="r-${x.id}">
+      <div class="uc-th"><b class="uc-num">${x.n || '★'}</b><div><h2>${esc(x.title)}</h2><small>asi ${x.min} min · ${x.n ? 'přednáška ' + x.n : 'rozcestník'}</small></div></div>
+      ${ucFill(x.html)}
+      <button class="fm-ok${done.has(x.id) ? ' on' : ''}" data-rk="${x.id}">${done.has(x.id) ? '✓ Hotovo' : 'Označit „hotovo“'}</button>
+    </section>`).join('')}
+  </article>
+  <nav class="pager"><button data-go="#/"><small>← Zpět</small><span>Přehled</span></button><button class="next" data-go="#/x"><small>Pak →</small><span>Závěrečný test nanečisto</span></button></nav>`;
+  const art = $('.reader', $('#main'));
+  const upd = () => { const l = left(); $('.rv-left', art).textContent = l ? `Zbývá asi ${l} minut.` : '✓ Všechno hotovo.'; };
+  upd();
+  art.addEventListener('click', e => {
+    const j = e.target.closest('a[data-j]');
+    if (j) { e.preventDefault(); const el = document.getElementById(j.dataset.j); window.scrollTo(0, el.getBoundingClientRect().top + scrollY - BAR() - 8); return; }
+    const b = e.target.closest('.fm-ok'); if (!b) return;
+    const k = b.dataset.rk; if (done.has(k)) done.delete(k); else done.add(k);
+    store.set('rvdone', { ids: [...done] });
+    b.classList.toggle('on', done.has(k)); b.textContent = done.has(k) ? '✓ Hotovo' : 'Označit „hotovo“';
+    const m = $(`.uc-map a[data-j="r-${k}"]`, art); if (m) m.classList.toggle('ok', done.has(k));
+    upd();
+  });
+  ucWire(D, art);
+  window.scrollTo(0, 0); setProgress();
+}
 async function renderStudyCh(id, tid, opts = {}) {
   const D = await studyPage('Studium'); if (!D) return;
   const i = D.chapters.findIndex(c => c.id === id);
@@ -1036,7 +1074,7 @@ async function renderTrainer() {
   $('#main').innerHTML = `<div class="home"><h1>Trenažér</h1>
     <p class="lead">Nové otázky stejného typu jako v domácích úkolech – na trénink na test. Otázky jsou anglicky jako v Moodlu,
     tlačítkem <b>CZ</b> si zobrazíš překlad. Po kontrole uvidíš u každé možnosti, proč je správně / špatně.</p>
-    <button class="unit-card hub-card tr-mix" data-go="#/x"><div class="hub-ico">📝</div><div><div class="t">Závěrečný test nanečisto</div><div class="hub-sub">5 variant · 13 otázek, 40 bodů</div></div></button>
+    <button class="unit-card hub-card tr-mix" data-go="#/x"><div class="hub-ico">📝</div><div><div class="t">Závěrečný test nanečisto</div><div class="hub-sub">7 variant · 13 otázek, 40 bodů</div></div></button>
     <div class="unit-card tr-cat tr-mix"><div class="u">Mix všech úkolů</div><div class="t">Test nanečisto</div>
       <div class="hub-sub">${all.n} otázek celkem · procvičeno ${all.done} · naposledy správně ${all.ok}</div>
       <div class="tr-btns"><button class="tr-go" data-go="#/t/mix">▶ 15 náhodných ze všeho</button>
@@ -1170,9 +1208,9 @@ async function renderExamList() {
       ${a && a.done ? `<div class="meter"><i style="width:${Math.round(a.score / 0.4)}%"></i></div>` : ''}</div></button>`;
   };
   $('#main').innerHTML = `<div class="home"><h1>Závěrečný test nanečisto</h1>
-    <p class="lead">5 různých variant: v každé 13 otázek za celkem 40 bodů, z toho 9 z přednášek 1–11 a 4 ze cvičení 1–5, promíchaně. Každá varianta vynechává jiné přednášky a jedno cvičení, dohromady pokrývají všechno.
+    <p class="lead">7 variant: v každé 13 otázek za celkem 40 bodů, z toho 9 z přednášek a 4 ze cvičení, promíchaně. <b>A–E</b> vynechávají vždy jiné přednášky a jedno cvičení, dohromady pokrývají všechno. <b>F a G</b> jsou sestavené z toho, co ti nešlo: externality a vyjednávání, daně, elasticita a sklon ze dvou bodů, mezičasová volba a trh práce.
     Otázky jsou anglicky. Vysvětlení se ukážou až po odevzdání.</p>
-    ${['A', 'B', 'C', 'D', 'E'].map(card).join('')}
+    ${['A', 'B', 'C', 'D', 'E', 'F', 'G'].map(card).join('')}
     <p class="fine">Bodování v aplikaci: za každou správně označenou možnost dostaneš poměrnou část z bodů za otázku (40 / 13 ≈ 3,1) a označit jde jen tolik možností,
     kolik je správných. Skutečný test může bodovat jinak. Otázky nejsou z ostrých testů, jsou sestavené podle stylu kvízů a látky.</p></div>`;
   window.scrollTo(0, 0); setProgress();
