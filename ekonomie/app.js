@@ -1193,8 +1193,10 @@ const exSave = (id, a) => { const all = examStore(); all[id] = a; store.set('exa
 const exPts = x => String(Math.round(x * 10) / 10).replace('.', ',');
 // each correct pick is worth its share of the question's points (40/13); no more options can be picked than are correct
 function exScore(q, picks) {
-  const n = q.opts.filter(o => o.ok).length;
-  return EXP * picks.filter(k => q.opts[k].ok).length / n;
+  // pravidlo ze zkoušky: správná možnost + EXP/n, nesprávná − EXP/m (m = počet nesprávných); označit všechno = 0; pod nulu nejde
+  const n = q.opts.filter(o => o.ok).length, m = q.opts.length - n;
+  const good = picks.filter(k => q.opts[k].ok).length, bad = picks.length - good;
+  return Math.max(0, EXP * good / n - EXP * bad / m);
 }
 async function renderExamList() {
   state.cur = { type: 'home', tab: 'tr' };
@@ -1211,8 +1213,8 @@ async function renderExamList() {
     <p class="lead">7 variant: v každé 13 otázek za celkem 40 bodů, z toho 9 z přednášek a 4 ze cvičení, promíchaně. <b>A–E</b> vynechávají vždy jiné přednášky a jedno cvičení, dohromady pokrývají všechno. <b>F a G</b> jsou sestavené z toho, co ti nešlo: externality a vyjednávání, daně, elasticita a sklon ze dvou bodů, mezičasová volba a trh práce.
     Otázky jsou anglicky. Vysvětlení se ukážou až po odevzdání.</p>
     ${['A', 'B', 'C', 'D', 'E', 'F', 'G'].map(card).join('')}
-    <p class="fine">Bodování v aplikaci: za každou správně označenou možnost dostaneš poměrnou část z bodů za otázku (40 / 13 ≈ 3,1) a označit jde jen tolik možností,
-    kolik je správných. Skutečný test může bodovat jinak. Otázky nejsou z ostrých testů, jsou sestavené podle stylu kvízů a látky.</p></div>`;
+    <p class="fine">Bodování v aplikaci: jako u zkoušky: každá správně označená možnost přidá poměrnou část z bodů za otázku (40 / 13 ≈ 3,1), každá nesprávně označená stejně jako ve zkoušce body ubere
+    (označíš-li všechny možnosti, máš za otázku 0; pod nulu se otázka nedostane). Označit můžeš libovolný počet možností. Otázky nejsou z ostrých testů, jsou sestavené podle stylu kvízů a látky.</p></div>`;
   window.scrollTo(0, 0); setProgress();
 }
 async function renderExam(id) {
@@ -1260,8 +1262,7 @@ async function renderExam(id) {
     let p = a.pick[i];
     if (p.includes(k)) p = p.filter(x => x !== k);
     else if (n === 1) p = [k];
-    else if (p.length < n) p = [...p, k];
-    else return toast(`Počet správných odpovědí je ${n} – nejdřív jednu odznač`);
+    else p = [...p, k];
     a.pick[i] = p; exSave(id, a); count();
     $$(`.ex .tr-opt[data-i="${i}"]`).forEach(x => x.classList.toggle('picked', p.includes(+x.dataset.k)));
   });
