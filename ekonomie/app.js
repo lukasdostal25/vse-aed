@@ -1237,7 +1237,7 @@ async function renderExam(id) {
         <span class="tr-t">${esc(o.en)}</span></li>`;
     }).join('');
     const fb = !a.done ? '' : `<div class="tr-fb ${scores[i] > EXP - 1e-9 ? 'ok' : 'bad'}"><b>${scores[i] > EXP - 1e-9 ? '✓' : '✗'} ${exPts(scores[i])} / ${exPts(EXP)} b.</b>
-      <div class="tr-tip">💡 ${q.why}</div><div class="ex-src">${q.area[0] === 'S' ? 'Cvičení' : 'Přednáška'} ${+q.area.slice(1)} · ${esc(q.t)}</div></div>`;
+      <div class="tr-tip">💡 ${q.why}</div>${q.sol ? `<div class="ex-solh">📈 Jak na to graficky, krok za krokem</div><div class="uc-g ex-sol" data-sol="${i}"></div>` : ''}<div class="ex-src">${q.area[0] === 'S' ? 'Cvičení' : 'Přednáška'} ${+q.area.slice(1)} · ${esc(q.t)}</div></div>`;
     return `<div class="tr-card ex-q"><div class="ex-n">Question ${i + 1}</div>
       <p class="tr-stem">${esc(q.en)}</p>
       <p class="ex-how">${n === 1 ? 'Choose one answer.' : `There are ${n} correct answers.`}</p>
@@ -1251,6 +1251,7 @@ async function renderExam(id) {
     <div class="tr-actions">${a.done ? '<button class="tr-go" id="ex-new">Zkusit znovu</button>' : '<button class="tr-go" id="ex-send">Odevzdat test</button>'}
       <button class="tr-go ghost" data-go="#/x">Všechny varianty</button></div>
     ${a.done ? '' : '<p class="fine ex-count"></p>'}</div>`;
+  $$('.ex-sol').forEach(el => stepper(el, V.q[+el.dataset.sol].sol));
   const count = () => { const c = $('.ex-count'); if (c) c.textContent = `Zodpovězeno ${a.pick.filter(p => p.length).length} / ${EXQ}`; };
   count();
   $$('.ex .tr-opt').forEach(li => li.onclick = () => {
