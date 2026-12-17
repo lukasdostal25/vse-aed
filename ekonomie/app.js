@@ -738,7 +738,7 @@ async function renderHub() {
     ${card('#/hw', KINDS.hw.icon, 'Domácí úkoly', cnt('hw'))}
     ${card('#/f', '∑', 'Vzorce a grafy', (p.frm || []).length ? `Ke každé přednášce: vzorce s rozpisem symbolů a grafy s popisem os · ${pl((p.frm || []).reduce((s, x) => s + x.nf, 0), 'vzorec', 'vzorce', 'vzorců')}, ${pl((p.frm || []).reduce((s, x) => s + x.ng, 0), 'graf', 'grafy', 'grafů')}` : 'připravuje se')}
     ${card('#/t', '🎯', 'Trenažér', 'Otázky stejného typu jako v domácích úkolech – trénink na test')}
-    ${card('#/x', '📝', 'Závěrečný test', '5 variant nanečisto · 20 otázek, 40 bodů')}
+    ${card('#/x', '📝', 'Závěrečný test', '5 variant nanečisto · 13 otázek, 40 bodů')}
   </div>`;
   window.scrollTo(0, 0); setProgress();
 }
@@ -1036,7 +1036,7 @@ async function renderTrainer() {
   $('#main').innerHTML = `<div class="home"><h1>Trenažér</h1>
     <p class="lead">Nové otázky stejného typu jako v domácích úkolech – na trénink na test. Otázky jsou anglicky jako v Moodlu,
     tlačítkem <b>CZ</b> si zobrazíš překlad. Po kontrole uvidíš u každé možnosti, proč je správně / špatně.</p>
-    <button class="unit-card hub-card tr-mix" data-go="#/x"><div class="hub-ico">📝</div><div><div class="t">Závěrečný test nanečisto</div><div class="hub-sub">5 variant · 20 otázek po 2 bodech</div></div></button>
+    <button class="unit-card hub-card tr-mix" data-go="#/x"><div class="hub-ico">📝</div><div><div class="t">Závěrečný test nanečisto</div><div class="hub-sub">5 variant · 13 otázek, 40 bodů</div></div></button>
     <div class="unit-card tr-cat tr-mix"><div class="u">Mix všech úkolů</div><div class="t">Test nanečisto</div>
       <div class="hub-sub">${all.n} otázek celkem · procvičeno ${all.done} · naposledy správně ${all.ok}</div>
       <div class="tr-btns"><button class="tr-go" data-go="#/t/mix">▶ 15 náhodných ze všeho</button>
@@ -1140,7 +1140,7 @@ function renderTrEnd() {
   window.scrollTo(0, 0); setProgress();
 }
 
-/* ---------- practice final exams: 5 variants, 20 questions x 2 points (encrypted) ---------- */
+/* ---------- practice final exams: 5 variants, 13 questions, 40 points (encrypted) ---------- */
 let examData = null;
 async function loadExam() {
   if (examData) return examData;
@@ -1149,13 +1149,14 @@ async function loadExam() {
   examData = JSON.parse(await decrypt(state.key, d));
   return examData;
 }
-const examStore = () => store.get('exam2', {});
-const exSave = (id, a) => { const all = examStore(); all[id] = a; store.set('exam2', all); };
+const EXQ = 13, EXP = 40 / EXQ;
+const examStore = () => store.get('exam3', {});
+const exSave = (id, a) => { const all = examStore(); all[id] = a; store.set('exam3', all); };
 const exPts = x => String(Math.round(x * 10) / 10).replace('.', ',');
-// each correct pick is worth its share of 2 points; no more options can be picked than are correct
+// each correct pick is worth its share of the question's points (40/13); no more options can be picked than are correct
 function exScore(q, picks) {
   const n = q.opts.filter(o => o.ok).length;
-  return 2 * picks.filter(k => q.opts[k].ok).length / n;
+  return EXP * picks.filter(k => q.opts[k].ok).length / n;
 }
 async function renderExamList() {
   state.cur = { type: 'home', tab: 'tr' };
@@ -1163,16 +1164,16 @@ async function renderExamList() {
   const st = examStore();
   const card = id => {
     const a = st[id], n = a ? a.pick.filter(p => p.length).length : 0;
-    const sub = !a || !a.pick.length ? '20 otázek · 40 bodů' : a.done ? `hotovo · ${exPts(a.score)} / 40 bodů` : `rozpracováno · zodpovězeno ${n} / 20`;
+    const sub = !a || !a.pick.length ? '13 otázek · 40 bodů' : a.done ? `hotovo · ${exPts(a.score)} / 40 bodů` : `rozpracováno · zodpovězeno ${n} / ${EXQ}`;
     return `<button class="unit-card hub-card" data-go="#/x/${id}"><div class="hub-ico">${id}</div>
       <div><div class="t">Varianta ${id}</div><div class="hub-sub">${sub}${a && a.best != null ? ` · nejlépe ${exPts(a.best)}` : ''}</div>
       ${a && a.done ? `<div class="meter"><i style="width:${Math.round(a.score / 0.4)}%"></i></div>` : ''}</div></button>`;
   };
   $('#main').innerHTML = `<div class="home"><h1>Závěrečný test nanečisto</h1>
-    <p class="lead">5 různých variant: v každé 20 otázek po 2 bodech, z toho 15 z přednášek 1–11 a 5 ze cvičení 1–5, promíchaně.
+    <p class="lead">5 různých variant: v každé 13 otázek za celkem 40 bodů, z toho 9 z přednášek 1–11 a 4 ze cvičení 1–5, promíchaně. Každá varianta vynechává jiné přednášky a jedno cvičení, dohromady pokrývají všechno.
     Otázky jsou anglicky. Vysvětlení se ukážou až po odevzdání.</p>
     ${['A', 'B', 'C', 'D', 'E'].map(card).join('')}
-    <p class="fine">Bodování v aplikaci: za každou správně označenou možnost dostaneš poměrnou část ze 2 bodů a označit jde jen tolik možností,
+    <p class="fine">Bodování v aplikaci: za každou správně označenou možnost dostaneš poměrnou část z bodů za otázku (40 / 13 ≈ 3,1) a označit jde jen tolik možností,
     kolik je správných. Skutečný test může bodovat jinak. Otázky nejsou z ostrých testů, jsou sestavené podle stylu kvízů a látky.</p></div>`;
   window.scrollTo(0, 0); setProgress();
 }
@@ -1197,22 +1198,22 @@ async function renderExam(id) {
       return `<li class="tr-opt${cls}" data-i="${i}" data-k="${k}"><span class="tr-box${n === 1 ? ' one' : ''}"></span><span class="tr-l">${String.fromCharCode(97 + j)}.</span>
         <span class="tr-t">${esc(o.en)}</span></li>`;
     }).join('');
-    const fb = !a.done ? '' : `<div class="tr-fb ${scores[i] === 2 ? 'ok' : 'bad'}"><b>${scores[i] === 2 ? '✓' : '✗'} ${exPts(scores[i])} / 2 b.</b>
+    const fb = !a.done ? '' : `<div class="tr-fb ${scores[i] > EXP - 1e-9 ? 'ok' : 'bad'}"><b>${scores[i] > EXP - 1e-9 ? '✓' : '✗'} ${exPts(scores[i])} / ${exPts(EXP)} b.</b>
       <div class="tr-tip">💡 ${q.why}</div><div class="ex-src">${q.area[0] === 'S' ? 'Cvičení' : 'Přednáška'} ${+q.area.slice(1)} · ${esc(q.t)}</div></div>`;
-    return `<div class="tr-card ex-q"><div class="ex-n">Question ${i + 1} · 2 points</div>
+    return `<div class="tr-card ex-q"><div class="ex-n">Question ${i + 1}</div>
       <p class="tr-stem">${esc(q.en)}</p>
       <p class="ex-how">${n === 1 ? 'Choose one answer.' : `There are ${n} correct answers.`}</p>
       ${q.table ? `<div class="tr-table">${q.table}</div>` : ''}${q.svg ? `<div class="uc-g"><div class="uc-svg">${q.svg}</div></div>` : ''}
       <ul class="tr-opts">${opts}</ul>${fb}</div>`;
   }).join('');
   $('#main').innerHTML = `<div class="home trq ex${a.done ? ' done' : ''}">
-    ${a.done ? `<h1>${exPts(a.score)} / 40 bodů</h1><p class="lead">Plně správně ${scores.filter(x => x === 2).length} z 20 otázek.</p>
+    ${a.done ? `<h1>${exPts(a.score)} / 40 bodů</h1><p class="lead">Plně správně ${scores.filter(x => x > EXP - 1e-9).length} z ${EXQ} otázek.</p>
       <div class="tr-prog big"><i style="width:${Math.round(a.score / 0.4)}%"></i></div>` : `<h1>Varianta ${id}</h1>`}
     ${qs}
     <div class="tr-actions">${a.done ? '<button class="tr-go" id="ex-new">Zkusit znovu</button>' : '<button class="tr-go" id="ex-send">Odevzdat test</button>'}
       <button class="tr-go ghost" data-go="#/x">Všechny varianty</button></div>
     ${a.done ? '' : '<p class="fine ex-count"></p>'}</div>`;
-  const count = () => { const c = $('.ex-count'); if (c) c.textContent = `Zodpovězeno ${a.pick.filter(p => p.length).length} / 20`; };
+  const count = () => { const c = $('.ex-count'); if (c) c.textContent = `Zodpovězeno ${a.pick.filter(p => p.length).length} / ${EXQ}`; };
   count();
   $$('.ex .tr-opt').forEach(li => li.onclick = () => {
     if (a.done) return;
