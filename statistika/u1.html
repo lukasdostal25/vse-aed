@@ -1,0 +1,213 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Úlohy 1</title><link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="app.css"><script src="katex.min.js"></script><script src="auto-render.min.js"></script><script src="app.js"></script><link rel="manifest" href="manifest.webmanifest"></head><body><main><div class="card blue hero"><div class="lab">Úlohy ke kapitole 1</div><h1>Od informace k datům</h1><p style="margin-top:8px">Zadání je doslova z GitHubu. Nejdřív to zkus na papír, pak rozbal řešení.</p></div><h2>Teoretické otázky</h2><div class="card sol"><div class="qid">T1.1</div><p>Vysvětlete rozdíl mezi nestrukturovanými a strukturovanými daty. Na vlastním příkladu popište, jak z nestrukturované informace vznikne datová matice.</p><details><summary>Vzorové řešení</summary><p><strong>Nestrukturovaná data</strong> vzniknou, když informaci zaznamenáme bez dalšího zásahu (fotka, text, zvuk). <strong>Strukturovaná data</strong> jsou uspořádaná v tabulce, kde řádek je statistická jednotka, sloupec proměnná a buňka hodnota. Příklad: fotku skříně přepíšu do tabulky, kde každý kus oblečení je řádek a druh, barva a velikost jsou sloupce.</p></details></div><div class="card sol"><div class="qid">T1.2</div><p>Co v datové matici představuje řádek, co sloupec a co buňka? Použijte pojmy statistická jednotka, proměnná (statistický znak) a hodnota.</p><details><summary>Vzorové řešení</summary><p>Řádek = <strong>statistická jednotka</strong> (pozorování), sloupec = <strong>proměnná</strong> (statistický znak), buňka = <strong>hodnota</strong> dané proměnné u dané jednotky.</p></details></div><div class="card sol"><div class="qid">T1.3</div><p>Čím se liší netříděná, tříděná a agregovaná data? Která z nich umožňují pohled na jednotlivé statistické jednotky?</p><details><summary>Vzorové řešení</summary><p><strong>Netříděná:</strong> jednotlivé záznamy, řádek = pozorování. <strong>Tříděná:</strong> hodnoty jedné proměnné rozdělené do tříd a spočítané četnosti. <strong>Agregovaná:</strong> souhrny za skupiny nebo období (průměrná mzda podle krajů). Pohled na jednotlivé jednotky umožňují jen <strong>netříděná</strong>.</p></details></div><div class="card sol"><div class="qid">T1.4</div><p>Vyjmenujte čtyři typy proměnných, se kterými v kurzu pracujeme, a ke každému uveďte příklad. Čím se liší nominální proměnná od ordinální a čím diskrétní od spojité?</p><details><summary>Vzorové řešení</summary><p>Nominální (kraj), ordinální (spokojenost 1 až 5), diskrétní (počet sourozenců), spojitá (výška). Ordinální má na rozdíl od nominální přirozené pořadí. Diskrétní nabývá jen oddělených hodnot, spojitá libovolných hodnot na intervalu.</p></details></div><div class="card sol"><div class="qid">T1.5</div><p>Proč u ordinální proměnné nelze říct, o kolik je jedna hodnota větší než druhá? Proč tento problém nevzniká u diskrétní kvantitativní proměnné?</p><details><summary>Vzorové řešení</summary><p>U ordinální proměnné není definovaná vzdálenost mezi kategoriemi: víme, že VŠ je víc než SŠ, ale ne o kolik. U diskrétní kvantitativní jsou hodnoty čísla na číselné ose, takže rozdíl (3 rohlíky minus 1) přesně dává smysl.</p></details></div><div class="card sol"><div class="qid">T1.6</div><p>Rozhodněte, zda je tvrzení pravdivé, a případně ho opravte: „Proměnná, jejíž hodnoty jsou zapsané čísly, je vždy kvantitativní.“</p><details><summary>Vzorové řešení</summary><p><strong>Nepravda.</strong> Čísla mohou být jen kód nebo pořadí: PSČ, číslo dresu, ID jsou nominální; spokojenost 1 až 5 je ordinální. Kvantitativní je proměnná, u které má smysl vzdálenost mezi hodnotami.</p></details></div><div class="card sol"><div class="qid">T1.7</div><p>Uveďte alespoň čtyři prohřešky proti správné datové tabulce a u každého vysvětlete, proč ztěžuje další zpracování.</p><details><summary>Vzorové řešení</summary><ul>
+<li>
+<p>souhrnné řádky (průměry) mezi daty: započítaly by se jako další jednotky</p>
+</li>
+<li>
+<p>víc hodnot v jedné buňce (161/69): nedá se s nimi počítat</p>
+</li>
+<li>
+<p>jednotky a text v buňce (8 tis., Kč): číslo se čte jako text</p>
+</li>
+<li>
+<p>nejednotný zápis (Pardubický, plzeňský, JČ): vzniknou falešné kategorie</p>
+</li>
+<li>
+<p>informace v nadpisu řádku nebo v poznámce pod čarou (ŽENY, hvězdička): chybí jako proměnná</p>
+</li>
+<li>
+<p>nejasné značení chybějící hodnoty (?)</p>
+</li>
+</ul></details></div><h2>Příklady</h2><div class="card sol"><div class="qid">P1.1</div><h3>Datová matice studentů</h3><p>Výřez ze souboru 200 studentů prvního ročníku:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align: right;">ID</th>
+<th style="text-align: left;">Pohlaví</th>
+<th style="text-align: left;">Kraj bydliště</th>
+<th style="text-align: center;">Vzdělání rodičů</th>
+<th style="text-align: center;">Rok narození</th>
+<th style="text-align: center;">Věk</th>
+<th style="text-align: right;">Výška (cm)</th>
+<th style="text-align: right;">Hmotnost (kg)</th>
+<th style="text-align: center;">Počet sourozenců</th>
+<th style="text-align: right;">Výdaje (Kč/měs.)</th>
+<th style="text-align: center;">Spokojenost (1–5)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">muž</td>
+<td style="text-align: left;">Plzeňský kraj</td>
+<td style="text-align: center;">SŠ</td>
+<td style="text-align: center;">2006</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: right;">177</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">19&nbsp;400</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">žena</td>
+<td style="text-align: left;">Pardubický kraj</td>
+<td style="text-align: center;">VŠ</td>
+<td style="text-align: center;">2007</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: right;">161</td>
+<td style="text-align: right;">69</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: right;">8&nbsp;000</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">žena</td>
+<td style="text-align: left;">Plzeňský kraj</td>
+<td style="text-align: center;">VŠ</td>
+<td style="text-align: center;">2007</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: right;">169</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">6&nbsp;100</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">žena</td>
+<td style="text-align: left;">Hlavní město Praha</td>
+<td style="text-align: center;">VŠ</td>
+<td style="text-align: center;">2006</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: right;">174</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: right;">7&nbsp;000</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">muž</td>
+<td style="text-align: left;">Jihočeský kraj</td>
+<td style="text-align: center;">VŠ</td>
+<td style="text-align: center;">2004</td>
+<td style="text-align: center;">22</td>
+<td style="text-align: right;">181</td>
+<td style="text-align: right;">71</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: right;">8&nbsp;500</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">žena</td>
+<td style="text-align: left;">Plzeňský kraj</td>
+<td style="text-align: center;">VŠ</td>
+<td style="text-align: center;">2007</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: right;">159</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: right;">12&nbsp;700</td>
+<td style="text-align: center;">5</td>
+</tr>
+</tbody>
+</table></div>
+<p><small>Zdroj: datový soubor kurzu (syntetická data), list „Studenti“.</small></p>
+<ul>
+<li>
+<p><strong>a)</strong> Co je statistickou jednotkou? Kolik proměnných tabulka obsahuje, nepočítáme-li ID?</p>
+</li>
+<li>
+<p><strong>b)</strong> Určete typ každé proměnné.</p>
+</li>
+<li>
+<p><strong>c)</strong> ID je zapsané číslem. Proč z něj nemá smysl počítat průměr?</p>
+</li>
+<li>
+<p><strong>d)</strong> Rok narození a věk nesou tutéž informaci. U které z těchto dvou proměnných má smysl věta „je dvakrát větší“ a proč?</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> Student. Proměnných je <strong>10</strong>.</p>
+<p><strong>b)</strong> Pohlaví, kraj: nominální. Vzdělání rodičů, spokojenost: ordinální. Rok narození, věk (v celých letech), počet sourozenců: diskrétní. Výška, hmotnost, výdaje: spojitá.</p>
+<p><strong>c)</strong> ID je jen označení (nominální), jeho průměr nic neznamená.</p>
+<p><strong>d)</strong> U <strong>věku</strong>: má přirozenou nulu, 40 let je dvakrát víc než 20. Rok narození má nulu zvolenou dohodou, „dvakrát větší rok“ smysl nedává.</p></details></div><div class="card sol"><div class="qid">P1.2</div><h3>Špatná tabulka</h3><p>Kolega vám poslal tento přehled:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Student</th>
+<th style="text-align: left;">Kraj</th>
+<th style="text-align: left;">Výška/hmotnost</th>
+<th style="text-align: left;">Výdaje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>ŽENY</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">student č. 2</td>
+<td style="text-align: left;">Pardubický</td>
+<td style="text-align: left;">161/69</td>
+<td style="text-align: left;">8 tis.</td>
+</tr>
+<tr>
+<td style="text-align: left;">student č. 4</td>
+<td style="text-align: left;">Praha</td>
+<td style="text-align: left;">174/66</td>
+<td style="text-align: left;">7&nbsp;000 Kč</td>
+</tr>
+<tr>
+<td style="text-align: left;">student č. 6</td>
+<td style="text-align: left;">plzeňský</td>
+<td style="text-align: left;">159/?</td>
+<td style="text-align: left;">12&nbsp;700 Kč</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Průměr ženy</em></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><em>9&nbsp;233 Kč</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MUŽI</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">student č. 1</td>
+<td style="text-align: left;">Plzeňský kraj</td>
+<td style="text-align: left;">177/65</td>
+<td style="text-align: left;">19&nbsp;400 Kč*</td>
+</tr>
+<tr>
+<td style="text-align: left;">student č. 5</td>
+<td style="text-align: left;">JČ</td>
+<td style="text-align: left;">181/71</td>
+<td style="text-align: left;">8&nbsp;500</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Průměr muži</em></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><em>13&nbsp;950 Kč</em></td>
+</tr>
+</tbody>
+</table></div>
+<p><small>* včetně bydlení</small></p>
+<ul>
+<li>
+<p><strong>a)</strong> Najděte alespoň šest prohřešků proti správné datové tabulce.</p>
+</li>
+<li>
+<p><strong>b)</strong> Navrhněte záhlaví sloupců správné datové matice pro tato data a zapište do ní studenty č. 2 a č. 4.</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> 1) pohlaví je jako nadpis řádku, ne sloupec, 2) řádky s průměry mezi daty, 3) dvě proměnné v jedné buňce (výška/hmotnost), 4) různý zápis výdajů (8 tis., 7 000 Kč, 8 500), 5) nejednotné kraje (Pardubický, Praha, plzeňský, Plzeňský kraj, JČ), 6) „?“ místo prázdné chybějící hodnoty, 7) hvězdička s poznámkou (jiná definice výdajů), 8) text „student č.“ v ID.</p>
+<p><strong>b)</strong> Záhlaví: ID | Pohlaví | Kraj | Výška (cm) | Hmotnost (kg) | Výdaje (Kč) | Výdaje včetně bydlení (ano/ne)</p>
+<p>2 | žena | Pardubický kraj | 161 | 69 | 8000 | ne</p>
+<p>4 | žena | Hlavní město Praha | 174 | 66 | 7000 | ne</p></details></div><div class="pager"><a class="n" href="u2.html">Úlohy 2 →</a></div></main><nav><a href="index.html" class="">Domů</a><a href="teorie.html" class="">Teorie</a><a href="ulohy.html" class="on">Úlohy</a><a href="testy.html" class="">Testy</a><a href="vzorce.html" class="">Vzorce</a></nav></body></html>

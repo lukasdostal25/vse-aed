@@ -1,0 +1,443 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Úlohy 4</title><link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="app.css"><script src="katex.min.js"></script><script src="auto-render.min.js"></script><script src="app.js"></script><link rel="manifest" href="manifest.webmanifest"></head><body><main><div class="card blue hero"><div class="lab">Úlohy ke kapitole 4</div><h1>Závislost dvou proměnných</h1><p style="margin-top:8px">Zadání je doslova z GitHubu. Nejdřív to zkus na papír, pak rozbal řešení.</p></div><h2>4.1 Závislost kvalitativních proměnných: kontingenční tabulka</h2><div class="card sol"><div class="qid">T4.1</div><p>Na jakou otázku odpovídají řádková, sloupcová a celková procenta v kontingenční tabulce?</p><details><summary>Vzorové řešení</summary><p>Řádková: jak se rozdělí jeden řádek. Sloupcová: jak se rozdělí jeden sloupec. Celková: jakou část celku tvoří kombinace.</p></details></div><div class="card sol"><div class="qid">T4.2</div><p>Míra nezaměstnanosti vzrostla ze 4 % na 5 %. Vyjádřete změnu v procentních bodech a v procentech a vysvětlete rozdíl.</p><details><summary>Vzorové řešení</summary><p>O <strong>1 procentní bod</strong>, ale o <strong>25 %</strong> (5 : 4 = 1,25).</p></details></div><div class="card sol"><div class="qid">T4.3</div><p>Proč při srovnání skupin nestačí porovnat absolutní počty a je třeba počítat míry (podíly)?</p><details><summary>Vzorové řešení</summary><p>Skupiny jsou různě velké; absolutní počet odráží hlavně velikost skupiny.</p></details></div><div class="card sol"><div class="qid">T4.4</div><p>(koeficienty kontingence) Co jsou očekávané četnosti v kontingenční tabulce? Co znamená Cramérovo \(V = 0\) a \(V = 1\)? Určuje \(V\) směr závislosti?</p><details><summary>Vzorové řešení</summary><p>Očekávané četnosti = počty, které by byly při <strong>nezávislosti</strong>. V = 0 nezávislost, V = 1 úplná závislost. Směr V neurčuje.</p></details></div><div class="card sol"><div class="qid">P4.1</div><h3>Doprava na výuku</h3><p>Dvacet studentů uvedlo pohlaví a převažující způsob dopravy na výuku:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: right;">MHD</th>
+<th style="text-align: right;">Autem</th>
+<th style="text-align: right;">Celkem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Ženy</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td style="text-align: left;">Muži</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Celkem</strong></td>
+<td style="text-align: right;"><strong>12</strong></td>
+<td style="text-align: right;"><strong>8</strong></td>
+<td style="text-align: right;"><strong>20</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Rozhodněte o tvrzeních a) až c), zda z tabulky plynou, a řekněte, která procenta jste použili. Potom odpovězte na otázku d).</p>
+<ul>
+<li>
+<p><strong>a)</strong> „80 % žen jezdí MHD.“</p>
+</li>
+<li>
+<p><strong>b)</strong> „Dvě třetiny cestujících MHD jsou ženy.“</p>
+</li>
+<li>
+<p><strong>c)</strong> „Většina mužů jezdí MHD.“</p>
+</li>
+<li>
+<p><strong>d)</strong> O kolik procentních bodů se liší podíl žen a mužů, kteří jezdí MHD? Kolikrát je u žen vyšší?</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> Ano, řádkově: 8 : 10.</p>
+<p><strong>b)</strong> Ano, sloupcově: 8 : 12.</p>
+<p><strong>c)</strong> Ne, z mužů jezdí MHD 4 : 10 = 40 %.</p>
+<p><strong>d)</strong> 80 % − 40 % = <strong>40 p. b.</strong>, u žen <strong>2krát</strong> vyšší.</p></details></div><div class="card sol"><div class="qid">P4.2</div><h3>Pohlaví a vzdělání rodičů</h3><p>Soubor 200 studentů:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: right;">ZŠ</th>
+<th style="text-align: right;">SŠ</th>
+<th style="text-align: right;">VŠ</th>
+<th style="text-align: right;">Celkem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Ženy</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">118</td>
+</tr>
+<tr>
+<td style="text-align: left;">Muži</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">82</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Celkem</strong></td>
+<td style="text-align: right;"><strong>3</strong></td>
+<td style="text-align: right;"><strong>97</strong></td>
+<td style="text-align: right;"><strong>100</strong></td>
+<td style="text-align: right;"><strong>200</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>
+<p><strong>a)</strong> Kolik procent žen a kolik procent mužů má vysokoškolsky vzdělané rodiče?</p>
+</li>
+<li>
+<p><strong>b)</strong> Kolik procent z těch, kdo mají vysokoškolsky vzdělané rodiče, tvoří ženy?</p>
+</li>
+<li>
+<p><strong>c)</strong> Posuďte tvrzení: „Mezi těmi, kdo mají vysokoškolsky vzdělané rodiče, převažují ženy, takže ženy mají vysokoškolsky vzdělané rodiče častěji než muži.“</p>
+</li>
+<li>
+<p><strong>d)</strong> Spolužák napsal: „Podíl je u mužů o 8,3 % vyšší.“ Opravte ho.</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> Ženy 55 : 118 = <strong>46,6 %</strong>, muži 45 : 82 = <strong>54,9 %</strong>.</p>
+<p><strong>b)</strong> 55 : 100 = <strong>55 %</strong>.</p>
+<p><strong>c)</strong> Nesprávné: žen je v souboru víc (59 %). Podíl s VŠ rodiči je naopak vyšší u mužů.</p>
+<p><strong>d)</strong> „Podíl je u mužů o 8,3 <strong>procentního bodu</strong> vyšší“ (nebo o 18 %).</p></details></div><div class="card sol"><div class="qid">P4.3</div><h3>Titanic</h3><p>Na palubě Titaniku bylo 2&nbsp;201 lidí.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Přežili</th>
+<th style="text-align: right;">Nepřežili</th>
+<th style="text-align: right;">Celkem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">První třída</td>
+<td style="text-align: right;">203</td>
+<td style="text-align: right;">122</td>
+<td style="text-align: right;">325</td>
+</tr>
+<tr>
+<td style="text-align: left;">Druhá třída</td>
+<td style="text-align: right;">118</td>
+<td style="text-align: right;">167</td>
+<td style="text-align: right;">285</td>
+</tr>
+<tr>
+<td style="text-align: left;">Třetí třída</td>
+<td style="text-align: right;">178</td>
+<td style="text-align: right;">528</td>
+<td style="text-align: right;">706</td>
+</tr>
+<tr>
+<td style="text-align: left;">Posádka</td>
+<td style="text-align: right;">212</td>
+<td style="text-align: right;">673</td>
+<td style="text-align: right;">885</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Celkem</strong></td>
+<td style="text-align: right;"><strong>711</strong></td>
+<td style="text-align: right;"><strong>1&nbsp;490</strong></td>
+<td style="text-align: right;"><strong>2&nbsp;201</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Přežili</th>
+<th style="text-align: right;">Nepřežili</th>
+<th style="text-align: right;">Celkem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Muži</td>
+<td style="text-align: right;">367</td>
+<td style="text-align: right;">1&nbsp;364</td>
+<td style="text-align: right;">1&nbsp;731</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ženy</td>
+<td style="text-align: right;">344</td>
+<td style="text-align: right;">126</td>
+<td style="text-align: right;">470</td>
+</tr>
+</tbody>
+</table></div>
+<p><small>Zdroj: British Board of Trade (1912); sešit cvičení 02, list „3e Kontingence“.</small></p>
+<ul>
+<li>
+<p><strong>a)</strong> Spočítejte podíl přeživších v první třídě, ve třetí třídě a mezi členy posádky.</p>
+</li>
+<li>
+<p><strong>b)</strong> Posuďte tvrzení: „Nejvíc přeživších bylo z posádky, posádka tedy dopadla nejlépe.“</p>
+</li>
+<li>
+<p><strong>c)</strong> Spočítejte podíl přeživších u mužů a u žen. Rozdíl vyjádřete v procentních bodech i násobkem.</p>
+</li>
+<li>
+<p><strong>d)</strong> Která z obou proměnných (třída, pohlaví) souvisela s přežitím silněji? Opřete se o rozdíly v podílech.</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> 1. třída 203 : 325 = <strong>62,5 %</strong>, 3. třída <strong>25,2 %</strong>, posádka <strong>24,0 %</strong>.</p>
+<p><strong>b)</strong> Nesprávné: posádky bylo nejvíc; v podílu dopadla nejhůř.</p>
+<p><strong>c)</strong> Muži <strong>21,2 %</strong>, ženy <strong>73,2 %</strong>; rozdíl <strong>52 p. b.</strong>, 3,5krát.</p>
+<p><strong>d)</strong> <strong>Pohlaví</strong> (rozdíl 52 p. b. proti 38,5 p. b. mezi třídami).</p></details></div><div class="card sol"><div class="qid">P4.4</div><h3>Síla závislosti v kontingenční tabulce (koeficienty kontingence)</h3><p>Vzdělání rodičů a typ absolvované střední školy u 200 studentů:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Gymnázium</th>
+<th style="text-align: right;">Obchodní akademie</th>
+<th style="text-align: right;">Jiná SŠ</th>
+<th style="text-align: right;">Celkem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">ZŠ</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">SŠ</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">97</td>
+</tr>
+<tr>
+<td style="text-align: left;">VŠ</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Celkem</strong></td>
+<td style="text-align: right;"><strong>83</strong></td>
+<td style="text-align: right;"><strong>68</strong></td>
+<td style="text-align: right;"><strong>49</strong></td>
+<td style="text-align: right;"><strong>200</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>
+<p><strong>a)</strong> Spočítejte očekávanou četnost pro kombinaci „rodiče VŠ × gymnázium“ a porovnejte ji se skutečnou.</p>
+</li>
+<li>
+<p><strong>b)</strong> Statistika \(G\) pro tuto tabulku je 29,27. Spočítejte Cramérovo \(V\).</p>
+</li>
+<li>
+<p><strong>c)</strong> Pro Titanic (příklad P4.3) vyšlo \(G = 190{,}4\) pro třídu × přežití a \(G = 456{,}9\) pro pohlaví × přežití. Spočítejte obě Cramérova \(V\) a rozhodněte, která závislost je silnější.</p>
+</li>
+<li>
+<p><strong>d)</strong> Na co si dát u tabulky vzdělání rodičů pozor při interpretaci?</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> 100 · 83 : 200 = <strong>41,5</strong>, skutečnost 57, tedy výrazně víc.</p>
+<p><strong>b)</strong> V = √(29,27 : (200 · 2)) ≈ <strong>0,27</strong>.</p>
+<p><strong>c)</strong> Třída: √(190,4 : 2 201) ≈ <strong>0,29</strong>; pohlaví: √(456,9 : 2 201) ≈ <strong>0,46</strong>. Silnější je <strong>pohlaví</strong>.</p>
+<p><strong>d)</strong> Kategorie ZŠ má jen 3 studenty (očekávané četnosti velmi malé), a závislost není příčinnost.</p></details></div><h2>4.2 Závislost kvantitativních proměnných: kovariance a korelace</h2><div class="card sol"><div class="qid">T4.5</div><p>Co říká znaménko kovariance? Proč se podle její velikosti nedá posoudit síla závislosti?</p><details><summary>Vzorové řešení</summary><p>Znaménko udává směr lineárního vztahu. Velikost závisí na jednotkách, proto sílu neříká.</p></details></div><div class="card sol"><div class="qid">T4.6</div><p>Co měří Pearsonův korelační koeficient a jakých hodnot nabývá? Co znamenají hodnoty 1, −1 a 0?</p><details><summary>Vzorové řešení</summary><p>Směr a sílu <strong>lineární</strong> závislosti, od −1 do 1. 1: body na rostoucí přímce, −1: na klesající, 0: žádná lineární závislost.</p></details></div><div class="card sol"><div class="qid">T4.7</div><p>Proč se ke korelačnímu koeficientu vždy kreslí bodový graf?</p><details><summary>Vzorové řešení</summary><p>Stejné r může znamenat úplně jiný tvar (nelinearita, odlehlé hodnoty).</p></details></div><div class="card sol"><div class="qid">T4.8</div><p>Ve kterých situacích dáte Spearmanovu koeficientu přednost před Pearsonovým?</p><details><summary>Vzorové řešení</summary><p>Ordinální proměnné, monotónní nelineární vztah, odlehlé hodnoty.</p></details></div><div class="card sol"><div class="qid">T4.9</div><p>Co je souhlasná a nesouhlasná dvojice v Kendallově koeficientu? Jak vypadají dvě pořadí, pro která vyjde \(\tau = 1\), a jak pro \(\tau = -1\)?</p><details><summary>Vzorové řešení</summary><p><strong>Souhlasná:</strong> obě proměnné řadí dvojici stejně, <strong>nesouhlasná:</strong> opačně. τ = 1 pro stejná pořadí, τ = −1 pro přesně obrácená.</p></details></div><div class="card sol"><div class="qid">T4.10</div><p>Dvě proměnné jsou silně korelované. Uveďte tři vysvětlení jiná než „první způsobuje druhou“.</p><details><summary>Vzorové řešení</summary><p>Třetí proměnná působí na obě; příčinnost je obrácená; náhoda nebo společný trend v čase.</p></details></div><div class="card sol"><div class="qid">T4.11</div><p>Ke každé dvojici proměnných přiřaďte vhodnou míru závislosti:</p>
+<ul>
+<li>
+<p><strong>a)</strong> výška a hmotnost studentů,</p>
+</li>
+<li>
+<p><strong>b)</strong> doba dojíždění a spokojenost se školou (1–5),</p>
+</li>
+<li>
+<p><strong>c)</strong> pohlaví a způsob dopravy na výuku,</p>
+</li>
+<li>
+<p><strong>d)</strong> měsíc v roce a průměrná denní teplota.</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p>a) Pearson, b) Spearman (nebo Kendall), c) χ² a Cramérovo V, d) poměr determinace P² (měsíc bereme jako kategorie; vztah není monotónní).</p></details></div><div class="card sol"><div class="qid">T4.12</div><p>Typ střední školy je v datech zakódován čísly 1, 2 a 3. Proč s takovou proměnnou nemá smysl počítat Pearsonův korelační koeficient?</p><details><summary>Vzorové řešení</summary><p>Čísla jsou jen kódy nominální proměnné; jiné očíslování by dalo jiný výsledek.</p></details></div><div class="card sol"><div class="qid">T4.13</div><p>Rozhodněte, zda je tvrzení pravdivé, a zdůvodněte: „Korelační koeficient blízký nule znamená, že spolu proměnné nesouvisejí.“</p><details><summary>Vzorové řešení</summary><p><strong>Nepravda.</strong> Znamená jen, že není <strong>lineární</strong> závislost; může tam být třeba vztah tvaru U.</p></details></div><div class="card sol"><div class="qid">P4.5</div><h3>Čtyři bodové grafy</h3><p>Ve všech čtyřech souborech vychází stejný korelační koeficient \(r_{xy} \approx 0{,}82\) a stejné průměry obou proměnných.</p>
+<figure><img src="img/obr-p4-5-anscombe.png" alt="Čtyři bodové grafy Anscombeho kvartetu označené I až IV"></figure>
+
+<p><strong>Obrázek P4.5</strong> Čtyři soubory se stejným korelačním koeficientem (Anscombeho kvartet). </p>
+<ul>
+<li>
+<p><strong>a)</strong> Ve kterém grafu korelační koeficient dobře shrnuje, co se v datech děje?</p>
+</li>
+<li>
+<p><strong>b)</strong> Popište, co je špatně ve zbylých třech grafech.</p>
+</li>
+<li>
+<p><strong>c)</strong> Co by se stalo s korelačním koeficientem v grafu III, kdybychom vyřadili odlehlý bod? A co v grafu IV po vyřazení bodu vpravo?</p>
+</li>
+<li>
+<p><strong>d)</strong> Jaké pravidlo z toho plyne?</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> V grafu <strong>I</strong>.</p>
+<p><strong>b)</strong> II: vztah je křivka. III: přesná přímka s jedním odlehlým bodem. IV: všechny body mají stejné x, korelaci vytváří jediný bod.</p>
+<p><strong>c)</strong> III: r by vyšlo skoro 1. IV: x by bylo konstantní a r by nešlo spočítat.</p>
+<p><strong>d)</strong> Vždy nejdřív nakreslit <strong>bodový graf</strong>.</p></details></div><div class="card sol"><div class="qid">P4.6</div><h3>Země Evropské unie</h3><p>Pro 27 zemí EU (Eurostat, rok 2024) vyšlo:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Dvojice proměnných</th>
+<th style="text-align: right;">Pearsonův \(r_{xy}\)</th>
+<th style="text-align: right;">Spearmanův \(r_s\)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">HDP na obyvatele × cenová hladina</td>
+<td style="text-align: right;">0,76</td>
+<td style="text-align: right;">–</td>
+</tr>
+<tr>
+<td style="text-align: left;">HDP na obyvatele × naděje dožití</td>
+<td style="text-align: right;">0,50</td>
+<td style="text-align: right;">0,67</td>
+</tr>
+<tr>
+<td style="text-align: left;">HDP na obyvatele × naděje dožití, bez Irska a Lucemburska</td>
+<td style="text-align: right;">0,64</td>
+<td style="text-align: right;">0,64</td>
+</tr>
+</tbody>
+</table></div>
+<p>Irsko a Lucembursko mají výrazně nejvyšší HDP na obyvatele.</p>
+<ul>
+<li>
+<p><strong>a)</strong> Interpretujte hodnotu 0,76.</p>
+</li>
+<li>
+<p><strong>b)</strong> Proč u naděje dožití vyšel Spearmanův koeficient vyšší než Pearsonův?</p>
+</li>
+<li>
+<p><strong>c)</strong> Proč vyřazení dvou zemí změnilo Pearsonův koeficient, a Spearmanův skoro ne?</p>
+</li>
+<li>
+<p><strong>d)</strong> Posuďte titulek: „Vyšší HDP prodlužuje život.“</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> Silná kladná lineární závislost: bohatší země mívají vyšší cenovou hladinu.</p>
+<p><strong>b)</strong> Vztah je monotónní, ale ne lineární (a jsou tu odlehlé země).</p>
+<p><strong>c)</strong> Pearson pracuje s hodnotami (extrémy ho táhnou), Spearman jen s pořadím.</p>
+<p><strong>d)</strong> Závislost neprokazuje příčinu; obojí může souviset se zdravotnictvím, vzděláním apod.</p></details></div><div class="card sol"><div class="qid">P4.7</div><h3>Studenti</h3><p>Ze souboru 200 studentů:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Dvojice proměnných</th>
+<th style="text-align: right;">Pearsonův \(r_{xy}\)</th>
+<th style="text-align: right;">Spearmanův \(r_s\)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">výška × hmotnost</td>
+<td style="text-align: right;">0,65</td>
+<td style="text-align: right;">–</td>
+</tr>
+<tr>
+<td style="text-align: left;">doba dojíždění × spokojenost se školou (1–5)</td>
+<td style="text-align: right;">−0,57</td>
+<td style="text-align: right;">−0,54</td>
+</tr>
+<tr>
+<td style="text-align: left;">měsíční výdaje × spokojenost se školou (1–5)</td>
+<td style="text-align: right;">0,02</td>
+<td style="text-align: right;">–</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>
+<p><strong>a)</strong> Interpretujte každý ze tří výsledků (směr a síla závislosti).</p>
+</li>
+<li>
+<p><strong>b)</strong> Který koeficient je pro dvojici doba dojíždění × spokojenost vhodnější a proč?</p>
+</li>
+<li>
+<p><strong>c)</strong> Posuďte tvrzení: „Dlouhé dojíždění snižuje spokojenost se školou.“</p>
+</li>
+<li>
+<p><strong>d)</strong> Je hodnota 0,02 neúspěch analýzy?</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> 0,65: středně silná kladná. −0,57: středně silná záporná. 0,02: žádná lineární.</p>
+<p><strong>b)</strong> <strong>Spearman</strong>, spokojenost je ordinální.</p>
+<p><strong>c)</strong> Z korelace to neplyne (může jít o třetí proměnnou).</p>
+<p><strong>d)</strong> Ne, i „nesouvisí“ je výsledek.</p></details></div><div class="card sol"><div class="qid">P4.8</div><h3>Šest pizzerií</h3><p>Petr a Jana seřadili šest pizzerií od nejlepší (1) po nejhorší (6):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Pizzerie</th>
+<th style="text-align: center;">Petr</th>
+<th style="text-align: center;">Jana</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Pepina</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">Bella Vita</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;">Al Forno</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">Quattro</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">5</td>
+</tr>
+<tr>
+<td style="text-align: left;">La Strada</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mamma Mia</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">6</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>
+<p><strong>a)</strong> Kolik dvojic pizzerií lze sestavit?</p>
+</li>
+<li>
+<p><strong>b)</strong> Určete počet souhlasných a nesouhlasných dvojic a spočítejte Kendallův koeficient \(\tau\).</p>
+</li>
+<li>
+<p><strong>c)</strong> Spočítejte Spearmanův koeficient \(r_s\).</p>
+</li>
+<li>
+<p><strong>d)</strong> Interpretujte výsledek. Co přesně říká hodnota \(\tau\) o dvojicích pizzerií?</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> 6·5 : 2 = <strong>15</strong>.</p>
+<p><strong>b)</strong> Nesouhlasné jsou dvě (Pepina a Bella Vita, Quattro a La Strada): C = <strong>13</strong>, D = <strong>2</strong>, τ = 11 : 15 ≈ <strong>0,73</strong>.</p>
+<p><strong>c)</strong> d: −1, 1, 0, −1, 1, 0 → Σd² = 4; r = 1 − 24 : 210 ≈ <strong>0,89</strong>.</p>
+<p><strong>d)</strong> Silná shoda: souhlasných dvojic je o 73 p. b. víc než nesouhlasných.</p></details></div><div class="card sol"><div class="qid">P4.9</div><h3>Od kovariance ke korelaci</h3><p>Pro denní minimální a maximální teplotu v Klementinu (1961–2020) vyšla kovariance \(s_{xy} = 61{,}45\) a směrodatné odchylky \(s_x = 7{,}12\) °C (minimum) a \(s_y = 9{,}22\) °C (maximum).</p>
+<ul>
+<li>
+<p><strong>a)</strong> Spočítejte Pearsonův korelační koeficient a interpretujte ho.</p>
+</li>
+<li>
+<p><strong>b)</strong> Proč ze samotné hodnoty 61,45 nepoznáte, jak je závislost silná?</p>
+</li>
+<li>
+<p><strong>c)</strong> Teploty převedeme na stupně Fahrenheita (násobení 1,8 a přičtení 32). Změní se kovariance? Změní se korelační koeficient?</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> r = 61,45 : (7,12 · 9,22) ≈ <strong>0,94</strong>, velmi silná kladná lineární závislost.</p>
+<p><strong>b)</strong> Kovariance závisí na jednotkách.</p>
+<p><strong>c)</strong> Kovariance se změní (· 1,8² = 3,24), korelace <strong>ne</strong>.</p></details></div><div class="card sol"><div class="qid">P4.10</div><h3>Měsíc a teplota</h3><p>Pro všechny dny let 1961–2020 vyšel korelační koeficient mezi číslem měsíce (1 až 12) a průměrnou denní teplotou \(r_{xy} = 0{,}175\). Poměr determinace pro rozdělení dnů podle měsíce je \(P^2 = 0{,}762\) (příklad P3.18).</p>
+<ul>
+<li>
+<p><strong>a)</strong> Podle obrázku P3.18 vysvětlete, proč korelační koeficient vyšel tak nízký, přestože teplota na měsíci zjevně závisí.</p>
+</li>
+<li>
+<p><strong>b)</strong> Která z obou měr je pro tuto dvojici proměnných vhodná a proč?</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> Vztah není lineární ani monotónní: teplota do léta roste a pak klesá.</p>
+<p><strong>b)</strong> <strong>P²</strong>, měsíc jako kategorii; zachytí jakýkoli tvar.</p></details></div><div class="pager"><a href="u3.html">← Úlohy 3</a><a class="n" href="u5.html">Úlohy 5 →</a></div></main><nav><a href="index.html" class="">Domů</a><a href="teorie.html" class="">Teorie</a><a href="ulohy.html" class="on">Úlohy</a><a href="testy.html" class="">Testy</a><a href="vzorce.html" class="">Vzorce</a></nav></body></html>

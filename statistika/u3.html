@@ -1,0 +1,513 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Úlohy 3</title><link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="app.css"><script src="katex.min.js"></script><script src="auto-render.min.js"></script><script src="app.js"></script><link rel="manifest" href="manifest.webmanifest"></head><body><main><div class="card blue hero"><div class="lab">Úlohy ke kapitole 3</div><h1>Popis jedné proměnné</h1><p style="margin-top:8px">Zadání je doslova z GitHubu. Nejdřív to zkus na papír, pak rozbal řešení.</p></div><h2>3.1 Četnosti a tabulky četností</h2><div class="card sol"><div class="qid">T3.1</div><p>Vysvětlete, co je absolutní, relativní a kumulativní četnost. Čemu se rovná součet relativních četností?</p><details><summary>Vzorové řešení</summary><p><strong>Absolutní</strong> nⱼ = počet záznamů v kategorii, <strong>relativní</strong> pⱼ = nⱼ : n, <strong>kumulativní</strong> Nⱼ, Fⱼ = součet od nejnižší kategorie po j-tou. Součet relativních četností je 100 % (1).</p></details></div><div class="card sol"><div class="qid">T3.2</div><p>U kterého typu proměnné nemá kumulativní četnost smysl a proč?</p><details><summary>Vzorové řešení</summary><p>U <strong>nominální</strong>: kategorie nemají přirozené pořadí, takže „tolik nebo méně“ nedává smysl.</p></details></div><div class="card sol"><div class="qid">P3.1</div><h3>Tabulka četností spokojenosti</h3><p>Studenti hodnotili spokojenost se školou jednou až pěti hvězdičkami (1 = velmi nespokojen/a, 5 = velmi spokojen/a), \(n = 200\). V tabulce chybějí čtyři hodnoty.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Spokojenost</th>
+<th style="text-align: right;">\(n_j\)</th>
+<th style="text-align: right;">\(p_j\) (%)</th>
+<th style="text-align: right;">\(N_j\)</th>
+<th style="text-align: right;">\(F_j\) (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3,0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3,0</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">?</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">12,0</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">30,5</td>
+<td style="text-align: right;">?</td>
+<td style="text-align: right;">42,5</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: right;">?</td>
+<td style="text-align: right;">41,0</td>
+<td style="text-align: right;">167</td>
+<td style="text-align: right;">?</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">16,5</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">100,0</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>
+<p><strong>a)</strong> Doplňte chybějící hodnoty.</p>
+</li>
+<li>
+<p><strong>b)</strong> Určete modus a medián.</p>
+</li>
+<li>
+<p><strong>c)</strong> Kolik procent studentů dalo škole nejvýše tři hvězdičky? Kolik procent dalo aspoň čtyři?</p>
+</li>
+<li>
+<p><strong>d)</strong> Spolužák spočítal „průměrnou spokojenost 3,59“. Proč je takové číslo sporné?</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> p₂ = 18 : 200 = <strong>9,0 %</strong>, N₃ = 24 + 61 = <strong>85</strong>, n₄ = 167 − 85 = <strong>82</strong>, F₄ = 167 : 200 = <strong>83,5 %</strong>.</p>
+<p><strong>b)</strong> Modus <strong>4</strong>. Medián <strong>4</strong> (F₃ = 42,5 % &lt; 50 %, F₄ = 83,5 %).</p>
+<p><strong>c)</strong> Nejvýše tři: <strong>42,5 %</strong>; aspoň čtyři: <strong>57,5 %</strong>.</p>
+<p><strong>d)</strong> Spokojenost je ordinální: vzdálenosti mezi stupni nemusí být stejné, takže sčítat a dělit je sporné.</p></details></div><h2>3.2 Grafické zobrazení četností</h2><div class="card sol"><div class="qid">T3.3</div><p>Proč se pro srovnání kategorií doporučuje sloupcový graf místo výsečového? Uveďte dva důvody.</p><details><summary>Vzorové řešení</summary><p>Oko lépe porovnává délky než úhly a plochy; při mnoha kategoriích je výseč nečitelná; pro srovnání dvou skupin potřebuje výseč dva grafy.</p></details></div><div class="card sol"><div class="qid">T3.4</div><p>Proč má svislá osa sloupcového grafu začínat v nule? Platí totéž bez výjimky pro spojnicový graf?</p><details><summary>Vzorové řešení</summary><p>Sloupec sděluje hodnotu svou <strong>délkou</strong>, useknutá osa tedy zkreslí poměry. U spojnicového grafu se čte poloha a změna, takže osa nulou začínat nemusí (ale má být popsaná).</p></details></div><div class="card sol"><div class="qid">T3.5</div><p>Čím se histogram liší od sloupcového grafu? Proč se sloupce histogramu navzájem dotýkají?</p><details><summary>Vzorové řešení</summary><p>Histogram zobrazuje kvantitativní proměnnou rozdělenou do intervalů; sloupcový graf kategorie. Sloupce histogramu se dotýkají, protože intervaly na číselné ose plynule navazují.</p></details></div><div class="card sol"><div class="qid">T3.6</div><p>Co se stane s histogramem, zvolíme-li příliš málo intervalů? A co při příliš mnoha? K čemu slouží Sturgesovo pravidlo a proč ho nelze brát jako závazné?</p><details><summary>Vzorové řešení</summary><p>Málo intervalů tvar vyhladí, moc intervalů vytvoří hřeben náhodných výkyvů. <strong>Sturges</strong> k ≈ 1 + 3,3 log₁₀ n dává první odhad; předpokládá zhruba souměrné rozdělení, u velkých nebo zešikmených dat dává málo.</p></details></div><div class="card sol"><div class="qid">T3.7</div><p>Ke každé situaci přiřaďte nejvhodnější graf (sloupcový, histogram, spojnicový, bodový, krabičkový) a volbu jednou větou zdůvodněte:</p>
+<ul>
+<li>
+<p><strong>a)</strong> rozdělení hrubých mezd 500 zaměstnanců,</p>
+</li>
+<li>
+<p><strong>b)</strong> vývoj míry inflace v letech 1993–2025,</p>
+</li>
+<li>
+<p><strong>c)</strong> vztah HDP na obyvatele a cenové hladiny ve 27 zemích EU,</p>
+</li>
+<li>
+<p><strong>d)</strong> počet studentů podle kraje bydliště,</p>
+</li>
+<li>
+<p><strong>e)</strong> srovnání mezd ve třech krajích včetně odlehlých hodnot.</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p>a) <strong>histogram</strong> (tvar rozdělení číselné proměnné), b) <strong>spojnicový</strong> (vývoj v čase), c) <strong>bodový</strong> (vztah dvou číselných), d) <strong>sloupcový</strong> (kategorie), e) <strong>krabičkové grafy</strong> (srovnání skupin, ukážou odlehlé).</p></details></div><div class="card sol"><div class="qid">P3.2</div><h3>Výsečový, nebo sloupcový graf</h3><p>Oba grafy zobrazují stejná data: počet studentů podle kraje bydliště (\(n = 200\)).</p>
+<figure><img src="img/obr-p3-2-kraje-vysec-sloupce.png" alt="Výsečový a sloupcový graf počtu studentů podle kraje bydliště"></figure>
+
+<p><strong>Obrázek P3.2</strong> Počet studentů podle kraje bydliště ve výsečovém (A) a sloupcovém (B) grafu. </p>
+<ul>
+<li>
+<p><strong>a)</strong> Ze kterého grafu poznáte, zda je víc studentů z Ústeckého, nebo z Jihomoravského kraje? Proč to z druhého grafu poznat nejde?</p>
+</li>
+<li>
+<p><strong>b)</strong> Jaký podíl studentů pochází z Prahy a Středočeského kraje dohromady?</p>
+</li>
+<li>
+<p><strong>c)</strong> V grafu B jsou kraje seřazené podle četnosti. Je to u proměnné „kraj“ v pořádku? Směli bychom stejně přeskládat sloupce u proměnné „spokojenost (1–5)“?</p>
+</li>
+<li>
+<p><strong>d)</strong> Jde o data netříděná, tříděná, nebo agregovaná? Dá se z nich zjistit, kolik studentek je z Prahy?</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> Z grafu <strong>B</strong> (14 jihomoravských proti 13 ústeckým). Z výseče ne, skoro stejné úhly oko nerozliší.</p>
+<p><strong>b)</strong> (52 + 38) : 200 = <strong>45 %</strong>.</p>
+<p><strong>c)</strong> Ano, kraj je nominální. U spokojenosti ne, má přirozené pořadí.</p>
+<p><strong>d)</strong> <strong>Tříděná</strong>. Počet studentek z Prahy zjistit nejde, chybí třídění podle pohlaví.</p></details></div><div class="card sol"><div class="qid">P3.3</div><h3>Dva grafy, stejná čísla</h3><p>Grafy ukazují průměrnou hrubou měsíční mzdu v roce 2024 ve dvou krajích.</p>
+<figure><img src="img/obr-p3-3-klamavy-graf.png" alt="Dva sloupcové grafy mezd v Praze a v Karlovarském kraji s různým počátkem svislé osy"></figure>
+
+<p><strong>Obrázek P3.3</strong> Průměrná mzda v Praze a v Karlovarském kraji. Graf A má svislou osu od 40&nbsp;000 Kč, graf B od nuly. </p>
+<ul>
+<li>
+<p><strong>a)</strong> Kolikrát je v grafu A sloupec Prahy vyšší než sloupec Karlovarského kraje? Kolikrát je ve skutečnosti vyšší mzda?</p>
+</li>
+<li>
+<p><strong>b)</strong> Který graf je správně a proč?</p>
+</li>
+<li>
+<p><strong>c)</strong> O kolik procent je průměrná mzda v Praze vyšší než v Karlovarském kraji?</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> V grafu A: (62 022 − 40 000) : (41 597 − 40 000) = 22 022 : 1 597 ≈ <strong>13,8krát</strong>. Ve skutečnosti <strong>1,49krát</strong>.</p>
+<p><strong>b)</strong> <strong>B</strong>, osa sloupcového grafu začíná v nule.</p>
+<p><strong>c)</strong> O <strong>49,1 %</strong>.</p></details></div><h2>3.3 Míry polohy</h2><div class="card sol"><div class="qid">T3.8</div><p>Které míry polohy lze použít pro nominální, ordinální a kvantitativní proměnnou?</p><details><summary>Vzorové řešení</summary><p>Nominální: modus. Ordinální: modus, medián, kvantily. Kvantitativní: všechny (i průměry).</p></details></div><div class="card sol"><div class="qid">T3.9</div><p>Proč je medián odolný vůči extrémním hodnotám a aritmetický průměr ne?</p><details><summary>Vzorové řešení</summary><p>Medián závisí jen na <strong>pořadí</strong>, extrém se posune na kraji a prostřední hodnota zůstane. Průměr sčítá všechny hodnoty, takže extrém ho táhne.</p></details></div><div class="card sol"><div class="qid">T3.10</div><p>U jakého tvaru rozdělení je průměr vyšší než medián? Uveďte příklad proměnné a vysvětlete, čím to je.</p><details><summary>Vzorové řešení</summary><p>U rozdělení <strong>zešikmeného doprava</strong>, třeba mzdy: pár velmi vysokých hodnot zvedá průměr, medián ne.</p></details></div><div class="card sol"><div class="qid">T3.11</div><p>Kdy se poměrové ukazatele (rychlost, cena za kilogram) průměrují harmonicky a kdy aritmeticky?</p><details><summary>Vzorové řešení</summary><p><strong>Harmonicky</strong>, mají-li pozorování stejný čitatel (stejná dráha, stejná útrata). <strong>Aritmeticky</strong>, mají-li stejný jmenovatel (stejný čas, stejné množství).</p></details></div><div class="card sol"><div class="qid">T3.12</div><p>Proč se průměrný růst počítá geometrickým průměrem koeficientů růstu, a ne aritmetickým průměrem procentních změn?</p><details><summary>Vzorové řešení</summary><p>Růsty se <strong>násobí</strong>, ne sčítají. Geometrický průměr dá koeficient, který při opakování vede ke stejné konečné hodnotě. Aritmetický průměr procent růst nadhodnocuje.</p></details></div><div class="card sol"><div class="qid">T3.13</div><p>Kdy je prostý průměr skupinových průměrů roven průměru celého souboru? Co se použije jako váhy, když to neplatí?</p><details><summary>Vzorové řešení</summary><p>Jen když jsou skupiny stejně velké (nebo mají stejné průměry). Jinak se váží <strong>počtem pozorování</strong> ve skupinách.</p></details></div><div class="card sol"><div class="qid">T3.14</div><p>Co znamená dolní kvartil, medián a devátý decil mezd? Kolik dělicích hodnot je potřeba k rozdělení souboru na čtvrtiny, desetiny a setiny?</p><details><summary>Vzorové řešení</summary><p>Q₁: čtvrtina lidí bere nejvýše tolik. Medián: polovina. 9. decil: 90 % nejvýše tolik, 10 % víc. Potřeba je <strong>3</strong>, <strong>9</strong> a <strong>99</strong> dělicích hodnot.</p></details></div><div class="card sol"><div class="qid">T3.15</div><p>Jaký předpoklad přijímáme, když počítáme průměr z tabulky četností s intervaly? Proč výsledek nemusí přesně odpovídat průměru z původních dat?</p><details><summary>Vzorové řešení</summary><p>Že hodnoty v intervalu lze nahradit jeho <strong>středem</strong> (rozložené rovnoměrně). Skutečné hodnoty tak rozložené být nemusí, proto se výsledek liší.</p></details></div><div class="card sol"><div class="qid">P3.4</div><h3>Histogram výdajů</h3><p>Měsíční výdaje 200 studentů. Přesné hodnoty z původních dat: průměr 10&nbsp;663,50 Kč, medián 9&nbsp;500 Kč.</p>
+<figure><img src="img/obr-p3-4-vydaje-histogram.png" alt="Histogram měsíčních výdajů studentů v intervalech po 5 000 Kč s četnostmi nad sloupci"></figure>
+
+<p><strong>Obrázek P3.4</strong> Měsíční výdaje studentů v intervalech po 5&nbsp;000 Kč (\(n = 200\)). Intervaly jsou zleva uzavřené, například ⟨5&nbsp;000; 10&nbsp;000). </p>
+<ul>
+<li>
+<p><strong>a)</strong> Určete modální interval. Ve kterém intervalu leží medián a jak jste to z četností poznali?</p>
+</li>
+<li>
+<p><strong>b)</strong> Odhadněte průměr ze středů intervalů a porovnejte ho s přesnou hodnotou. Proč se liší?</p>
+</li>
+<li>
+<p><strong>c)</strong> Průměr je vyšší než medián. Co to říká o tvaru rozdělení? Je víc studentů pod průměrem, nebo nad ním?</p>
+</li>
+<li>
+<p><strong>d)</strong> Jaký podíl studentů utratí 15&nbsp;000 Kč a více?</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> Modální interval <strong>⟨5 000; 10 000)</strong> (92). Medián tamtéž: kumulativně 6,5 % po prvním a 52,5 % po druhém, 50 % se překročí ve druhém.</p>
+<p><strong>b)</strong> (13·2 500 + 92·7 500 + 63·12 500 + 19·17 500 + 12·22 500 + 1·27 500) : 200 = 2 140 000 : 200 = <strong>10 700 Kč</strong> (přesně 10 663,50). Liší se, protože hodnoty nahrazujeme středy.</p>
+<p><strong>c)</strong> Zešikmené doprava. <strong>Víc studentů je pod průměrem</strong> (i nad mediánem 9 500 je polovina a průměr leží výš).</p>
+<p><strong>d)</strong> (19 + 12 + 1) : 200 = <strong>16 %</strong>.</p></details></div><div class="card sol"><div class="qid">P3.5</div><h3>Hrubé mzdy</h3><p>Soubor 500 hrubých měsíčních mezd má tyto charakteristiky:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Průměr</th>
+<th style="text-align: right;">Medián</th>
+<th style="text-align: right;">Modus</th>
+<th style="text-align: right;">\(Q_1\)</th>
+<th style="text-align: right;">\(Q_3\)</th>
+<th style="text-align: right;">9. decil</th>
+<th style="text-align: right;">Podíl mezd pod průměrem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">52&nbsp;202 Kč</td>
+<td style="text-align: right;">44&nbsp;337 Kč</td>
+<td style="text-align: right;">20&nbsp;800 Kč</td>
+<td style="text-align: right;">31&nbsp;164 Kč</td>
+<td style="text-align: right;">64&nbsp;166 Kč</td>
+<td style="text-align: right;">94&nbsp;708 Kč</td>
+<td style="text-align: right;">61,6 %</td>
+</tr>
+</tbody>
+</table></div>
+<p><small>Zdroj: datový soubor kurzu (syntetická data kalibrovaná na strukturu mezd ČSÚ), sešit cvičení 02, list „1a Mzdy“. V souboru je uplatněna minimální mzda 20&nbsp;800 Kč.</small></p>
+<ul>
+<li>
+<p><strong>a)</strong> Napište jednu větu pro novináře o „typické mzdě“. Kterou míru použijete a proč?</p>
+</li>
+<li>
+<p><strong>b)</strong> Proč vyšel modus právě 20&nbsp;800 Kč? Je to dobrý popis typické mzdy?</p>
+</li>
+<li>
+<p><strong>c)</strong> Interpretujte \(Q_1\) a devátý decil.</p>
+</li>
+<li>
+<p><strong>d)</strong> Zaměstnankyně bere 60&nbsp;000 Kč. Je nad průměrem? Patří mezi čtvrtinu nejlépe placených?</p>
+</li>
+<li>
+<p><strong>e)</strong> Spočítejte mezikvartilové rozpětí a řekněte, co znamená.</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> „Typická (mediánová) mzda je 44 337 Kč: polovina lidí bere méně a polovina víc.“ Medián, protože rozdělení je zešikmené.</p>
+<p><strong>b)</strong> Je to minimální mzda, na té se hodnoty hromadí. Typickou mzdu nepopisuje.</p>
+<p><strong>c)</strong> Čtvrtina lidí bere nejvýše 31 164 Kč; 90 % nejvýše 94 708 Kč (10 % víc).</p>
+<p><strong>d)</strong> Nad průměrem (52 202) ano, mezi čtvrtinu nejlépe placených ne (Q₃ = 64 166).</p>
+<p><strong>e)</strong> IQR = 64 166 − 31 164 = <strong>33 002 Kč</strong>: šířka pásma prostřední poloviny mezd.</p></details></div><div class="card sol"><div class="qid">P3.6</div><h3>Malá firma</h3><p>V malé firmě pracuje osm zaměstnanců s hrubými mzdami 28, 30, 30, 32, 34, 36, 38 a 44 tis. Kč.</p>
+<ul>
+<li>
+<p><strong>a)</strong> Spočítejte průměr, medián a modus.</p>
+</li>
+<li>
+<p><strong>b)</strong> Do souboru přibude majitel, který si vyplácí 160 tis. Kč. Spočítejte průměr a medián znovu. Která míra se změnila víc a proč?</p>
+</li>
+<li>
+<p><strong>c)</strong> Kolik z devíti lidí je teď pod průměrem?</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> Průměr 272 : 8 = <strong>34</strong>, medián (32 + 34) : 2 = <strong>33</strong>, modus <strong>30</strong> (tis. Kč).</p>
+<p><strong>b)</strong> Průměr 432 : 9 = <strong>48</strong>, medián <strong>34</strong>. Víc se změnil průměr (+14 vs. +1), protože je citlivý na extrém.</p>
+<p><strong>c)</strong> <strong>8</strong> z 9.</p></details></div><div class="card sol"><div class="qid">P3.7</div><h3>Rychlosti a ceny</h3><ul>
+<li>
+<p><strong>a)</strong> Z Prahy do Brna jedete průměrně 60 km/h, stejnou trasou zpět 120 km/h. Jaká je průměrná rychlost celé cesty? Proč to není 90 km/h?</p>
+</li>
+<li>
+<p><strong>b)</strong> Jedete hodinu rychlostí 60 km/h a hodinu rychlostí 120 km/h. Jaká je průměrná rychlost teď a který průměr jste použili?</p>
+</li>
+<li>
+<p><strong>c)</strong> Tři týdny po sobě kupujete jahody vždy za 100 Kč. Stojí 40, 60 a 120 Kč/kg. Jaká je průměrná cena za kilogram? Jak by vyšla, kdybyste pokaždé koupili přesně 1 kg?</p>
+</li>
+<li>
+<p><strong>d)</strong> Projedete 10 km městem rychlostí 30 km/h, 40 km po okresní silnici rychlostí 80 km/h a 150 km po dálnici rychlostí 120 km/h. Určete průměrnou rychlost. (Nápověda: celková dráha dělená celkovým časem.)</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> Harmonický: 2 : (1/60 + 1/120) = <strong>80 km/h</strong>. Pomalá cesta trvá dvakrát déle, takže váží víc.</p>
+<p><strong>b)</strong> Stejný čas → aritmetický: <strong>90 km/h</strong>.</p>
+<p><strong>c)</strong> Stejná útrata → harmonický: 300 Kč : (2,5 + 1,667 + 0,833 kg) = <strong>60 Kč/kg</strong>. Po 1 kg: (40 + 60 + 120) : 3 = <strong>73,3 Kč/kg</strong>.</p>
+<p><strong>d)</strong> Časy 1/3 + 0,5 + 1,25 = 2,083 h; 200 km : 2,083 h = <strong>96 km/h</strong>.</p></details></div><div class="card sol"><div class="qid">P3.8</div><h3>Průměrný růst</h3><ul>
+<li>
+<p><strong>a)</strong> Akcie koupená za 1&nbsp;000 Kč první rok vzrostla o 100 % a druhý rok klesla o 50 %. Kamarád tvrdí, že vydělávala „průměrně 25 % ročně“. O kolik procent ročně se její cena ve skutečnosti průměrně měnila?</p>
+</li>
+<li>
+<p><strong>b)</strong> Hrubá mzda vzrostla za dva roky z 30&nbsp;000 na 36&nbsp;300 Kč. O kolik procent rostla průměrně ročně?</p>
+</li>
+<li>
+<p><strong>c)</strong> Průměrná roční míra inflace v Česku v letech 2016–2025:</p>
+</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Rok</th>
+<th style="text-align: right;">2016</th>
+<th style="text-align: right;">2017</th>
+<th style="text-align: right;">2018</th>
+<th style="text-align: right;">2019</th>
+<th style="text-align: right;">2020</th>
+<th style="text-align: right;">2021</th>
+<th style="text-align: right;">2022</th>
+<th style="text-align: right;">2023</th>
+<th style="text-align: right;">2024</th>
+<th style="text-align: right;">2025</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Inflace (%)</td>
+<td style="text-align: right;">0,7</td>
+<td style="text-align: right;">2,5</td>
+<td style="text-align: right;">2,1</td>
+<td style="text-align: right;">2,8</td>
+<td style="text-align: right;">3,2</td>
+<td style="text-align: right;">3,8</td>
+<td style="text-align: right;">15,1</td>
+<td style="text-align: right;">10,7</td>
+<td style="text-align: right;">2,4</td>
+<td style="text-align: right;">2,5</td>
+</tr>
+</tbody>
+</table></div>
+<p><small>Zdroj: ČSÚ, Česko od roku 1989 v číslech; sešit cvičení 02, list „1b Jiné průměry“.</small></p>
+<p>Součin deseti koeficientů růstu je 1,552. Kolik stál v roce 2025 nákup, který v roce 2015 vyšel na 1&nbsp;000 Kč? O kolik procent ročně ceny za celých deset let průměrně rostly? Porovnejte výsledek s aritmetickým průměrem deseti hodnot z tabulky a vysvětlete rozdíl.</p><details><summary>Vzorové řešení</summary><p><strong>a)</strong> 1 000 → 2 000 → 1 000: koeficienty 2 a 0,5, √(2·0,5) = 1, tedy <strong>0 %</strong> ročně.</p>
+<p><strong>b)</strong> √(36 300 : 30 000) = √1,21 = 1,1 → <strong>10 %</strong>.</p>
+<p><strong>c)</strong> Nákup stál <strong>1 552 Kč</strong>. Průměrný koeficient ¹⁰√1,552 ≈ 1,0449, tedy <strong>4,49 %</strong> ročně. Aritmetický průměr hodnot je <strong>4,58 %</strong>; je vyšší, protože růsty se skládají násobením (platí x̄G ≤ x̄).</p></details></div><div class="card sol"><div class="qid">P3.9</div><h3>Vážený průměr</h3><ul>
+<li>
+<p><strong>a)</strong> Student má ze tří šestikreditových předmětů známky 3, 3 a 2 a z předmětů za 3, 3 a 2 kredity známky 1, 1 a 1. Spočítejte prostý průměr známek a průměr vážený kredity. Proč se liší?</p>
+</li>
+<li>
+<p><strong>b)</strong> Prostý průměr čtrnácti krajských průměrných mezd je 46&nbsp;234 Kč. Průměr vážený počtem obyvatel krajů je 47&nbsp;729 Kč. Proč vyšel vážený průměr výš? Které váhy by byly věcně přesnější než počet obyvatel?</p>
+</li>
+<li>
+<p><strong>c)</strong> Skupina A (10 studentů) má z testu průměr 70 bodů, skupina B (30 studentů) průměr 90 bodů. Jaký je průměr všech 40 studentů? Za jaké podmínky by vyšlo 80?</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> Prostý: 11 : 6 = <strong>1,83</strong>. Vážený: (6·8 + 3 + 3 + 2) : (18 + 8) = 56 : 26 = <strong>2,15</strong>. Horší známky jsou z velkých předmětů.</p>
+<p><strong>b)</strong> Lidnatější kraje (hlavně Praha a Středočeský) mají vyšší mzdy. Přesnější váhy by byl <strong>počet zaměstnanců</strong>.</p>
+<p><strong>c)</strong> (10·70 + 30·90) : 40 = <strong>85</strong>. 80 by vyšlo, kdyby byly skupiny stejně velké.</p></details></div><div class="card sol"><div class="qid">P3.10</div><h3>Typický den v Klementinu</h3><p>Průměrná denní teplota ve všech 21&nbsp;915 dnech let 1961–2020: průměr 10,71 °C, medián 10,9 °C.</p>
+<figure><img src="img/obr-p3-10-teploty-histogram.png" alt="Histogram průměrných denních teplot s vyznačeným průměrem"></figure>
+
+<p><strong>Obrázek P3.10</strong> Průměrná denní teplota v Praze-Klementinu, 1961–2020, intervaly po 2 °C. </p>
+<ul>
+<li>
+<p><strong>a)</strong> Popište tvar rozdělení. Čím je způsoben?</p>
+</li>
+<li>
+<p><strong>b)</strong> Průměr a medián jsou skoro stejné. Popisují dobře „typický den“? Zdůvodněte podle histogramu.</p>
+</li>
+<li>
+<p><strong>c)</strong> Jak byste data rozdělili, aby míry polohy dávaly lepší smysl?</p>
+</li>
+<li>
+<p><strong>d)</strong> Denní úhrn srážek ve stejných dnech: průměr 1,27 mm, medián 0 mm, 59,4 % dnů bez srážek. Kolik srážek spadne v „typickém dni“? K čemu je průměr 1,27 mm přesto užitečný?</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> Dva vrcholy (bimodální): míchají se dvě roční období, chladné a teplé.</p>
+<p><strong>b)</strong> Ne. Kolem 10 °C je v histogramu spíš sedlo, typičtější jsou dny kolem 5 nebo 15 °C.</p>
+<p><strong>c)</strong> Podle ročního období nebo měsíců a počítat míry zvlášť.</p>
+<p><strong>d)</strong> V typickém dni <strong>0 mm</strong> (medián). Průměr je užitečný pro celkový úhrn: 1,27 · 365 ≈ 464 mm za rok.</p></details></div><h2>3.4 Míry variability</h2><div class="card sol"><div class="qid">T3.16</div><p>Proč k popisu souboru nestačí míra polohy? Uveďte příklad dvou souborů se stejným průměrem, které se přesto zásadně liší.</p><details><summary>Vzorové řešení</summary><p>Poloha neříká, jak moc se hodnoty liší. Soubory 49, 50, 51 a 0, 50, 100 mají průměr 50, ale úplně jinou variabilitu.</p></details></div><div class="card sol"><div class="qid">T3.17</div><p>Čím se liší rozpětí a mezikvartilové rozpětí? Která z obou měr je citlivá na extrémní hodnoty a proč?</p><details><summary>Vzorové řešení</summary><p>R = max − min, závisí jen na krajních hodnotách, je citlivé. IQR = Q₃ − Q₁ popisuje prostřední polovinu, extrémy ho neovlivní.</p></details></div><div class="card sol"><div class="qid">T3.18</div><p>Proč se při výpočtu rozptylu odchylky od průměru umocňují na druhou? V jakých jednotkách vychází rozptyl a v jakých směrodatná odchylka?</p><details><summary>Vzorové řešení</summary><p>Aby se kladné a záporné odchylky nevyrušily (jejich součet je 0); velké odchylky navíc váží víc. Rozptyl je ve čtvercových jednotkách, směrodatná odchylka v původních.</p></details></div><div class="card sol"><div class="qid">T3.19</div><p>Proč se riziko investice měří směrodatnou odchylkou výnosů?</p><details><summary>Vzorové řešení</summary><p>Riziko = nejistota výnosu; směrodatná odchylka měří, jak moc výnosy kolísají kolem průměru.</p></details></div><div class="card sol"><div class="qid">T3.20</div><p>K čemu slouží variační koeficient? Uveďte dvě situace, ve kterých je jeho použití sporné.</p><details><summary>Vzorové řešení</summary><p>Srovnává variabilitu při různých jednotkách nebo úrovních. Sporný: když proměnná nemá přirozenou nulu (teplota ve °C) a když je průměr blízko nuly nebo záporný (výnosy).</p></details></div><div class="card sol"><div class="qid">T3.21</div><p>Proměnná nabývá jen kladných hodnot. Co se stane s jejím průměrem, směrodatnou odchylkou a variačním koeficientem, když: a) ke všem hodnotám přičteme stejnou kladnou konstantu, b) všechny hodnoty vynásobíme stejnou kladnou konstantou?</p><details><summary>Vzorové řešení</summary><p>a) Průměr vzroste o konstantu, s se nezmění, V klesne. b) Průměr i s se vynásobí, V se nezmění.</p></details></div><div class="card sol"><div class="qid">T3.22</div><p>Popište části krabičkového grafu. Jak se určí konce vousů a které hodnoty se vykreslí jako odlehlé?</p><details><summary>Vzorové řešení</summary><p>Krabice od Q₁ do Q₃, čára = medián, vousy k nejvzdálenějším hodnotám uvnitř ⟨Q₁ − 1,5·IQR; Q₃ + 1,5·IQR⟩, hodnoty mimo se kreslí samostatně jako odlehlé.</p></details></div><div class="card sol"><div class="qid">T3.23</div><p>Rozhodněte, zda je tvrzení pravdivé, a zdůvodněte: „Dva soubory se stejným krabičkovým grafem mají stejné rozdělení.“</p><details><summary>Vzorové řešení</summary><p><strong>Nepravda.</strong> Boxplot ukazuje jen pět čísel; tvar mezi kvartily (třeba dva vrcholy) se může lišit.</p></details></div><div class="card sol"><div class="qid">T3.24</div><p>Co znamená, že je rozdělení zešikmené doprava? Kde má delší chvost a jaká je vzájemná poloha průměru a mediánu?</p><details><summary>Vzorové řešení</summary><p>Delší chvost směrem k <strong>vysokým</strong> hodnotám; průměr je zpravidla vyšší než medián.</p></details></div><div class="card sol"><div class="qid">T3.25</div><p>Je odlehlá hodnota vždy chyba v datech? Jak s ní naložit a kterou míru polohy a variability v její přítomnosti zvolit?</p><details><summary>Vzorové řešení</summary><p>Ne. Nejdřív ověřit, jestli nejde o chybu (opravit nebo vyřadit); skutečnou hodnotu ponechat a použít <strong>medián</strong> a <strong>IQR</strong>.</p></details></div><div class="card sol"><div class="qid">P3.11</div><h3>Dva útočníci</h3><p>Dva útočníci odehráli každý 30 zápasů. Graf ukazuje, v kolika zápasech dali kolik gólů.</p>
+<figure><img src="img/obr-p3-11-utocnici.png" alt="Dva sloupcové grafy počtu zápasů podle počtu vstřelených gólů pro útočníka A a B"></figure>
+
+<p><strong>Obrázek P3.11</strong> Rozdělení počtu gólů v zápase u dvou útočníků (30 zápasů každý). </p>
+<ul>
+<li>
+<p><strong>a)</strong> Ověřte, že oba dali celkem 15 gólů, a určete průměr gólů na zápas.</p>
+</li>
+<li>
+<p><strong>b)</strong> Spočítejte rozptyl a směrodatnou odchylku útočníka A.</p>
+</li>
+<li>
+<p><strong>c)</strong> U útočníka B je součet čtverců \(\sum n_j x_j^2 = 41\). Spočítejte jeho rozptyl a směrodatnou odchylku výpočetním tvarem \(s_x^2 = \overline{x^2} - \bar{x}^2\).</p>
+</li>
+<li>
+<p><strong>d)</strong> Spočítejte variační koeficienty obou útočníků.</p>
+</li>
+<li>
+<p><strong>e)</strong> Kterého útočníka koupí tým, který bojuje o titul, a kterého poslední tým tabulky? Odpovězte jednou větou pro trenéra a opřete ji o rozdíl ve variabilitě.</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> A: 15·1 = 15. B: 1·1 + 1·2 + 4·3 = 15. Průměr <strong>0,5</strong> u obou.</p>
+<p><strong>b)</strong> A: všechny odchylky ±0,5, s² = <strong>0,25</strong>, s = <strong>0,5</strong>.</p>
+<p><strong>c)</strong> B: s² = 41 : 30 − 0,5² = <strong>1,117</strong>, s ≈ <strong>1,057</strong>.</p>
+<p><strong>d)</strong> V(A) = <strong>100 %</strong>, V(B) ≈ <strong>211 %</strong>.</p>
+<p><strong>e)</strong> O titul: „Berte A, je spolehlivý a skóruje v každém druhém zápase.“ Poslední tým: „Berte B, je nevyrovnaný, ale umí dát tři góly a vyhrát zápas, který byste jinak ztratili.“</p></details></div><div class="card sol"><div class="qid">P3.12</div><h3>Výnos a riziko</h3><p>Denní výnosnosti tří investic v letech 2019–2025 (1&nbsp;760 obchodních dnů, tedy 1&nbsp;759 výnosností):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Coca-Cola</th>
+<th style="text-align: right;">NVIDIA</th>
+<th style="text-align: right;">Bitcoin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Průměrná denní výnosnost</td>
+<td style="text-align: right;">0,043 %</td>
+<td style="text-align: right;">0,281 %</td>
+<td style="text-align: right;">0,255 %</td>
+</tr>
+<tr>
+<td style="text-align: left;">Směrodatná odchylka</td>
+<td style="text-align: right;">1,25 %</td>
+<td style="text-align: right;">3,25 %</td>
+<td style="text-align: right;">3,94 %</td>
+</tr>
+</tbody>
+</table></div>
+<p><small>Zdroj: finance.yahoo.com, denní uzavírací ceny upravené o štěpení akcií a dividendy; sešit k časovým řadám, list „KO_NVDA_BTC“.</small></p>
+<ul>
+<li>
+<p><strong>a)</strong> Která investice byla nejrizikovější a podle čeho to poznáte?</p>
+</li>
+<li>
+<p><strong>b)</strong> Spočítejte variační koeficient všech tří investic. Která ho má nejvyšší? Kolísá její výnosnost nejvíc? Co tedy variační koeficient v tomto případě vyjadřuje?</p>
+</li>
+<li>
+<p><strong>c)</strong> Porovnejte NVIDIA a Bitcoin z pohledu výnosu a rizika.</p>
+</li>
+<li>
+<p><strong>d)</strong> Která investice měla nejnižší riziko měřené směrodatnou odchylkou a která nejnižší riziko na jednotku výnosu? Co z tabulky nelze vyvodit?</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> <strong>Bitcoin</strong>, má největší směrodatnou odchylku (3,94 %).</p>
+<p><strong>b)</strong> KO 1,25 : 0,043 ≈ <strong>2 907 %</strong>; NVIDIA 3,25 : 0,281 ≈ <strong>1 157 %</strong>; BTC 3,94 : 0,255 ≈ <strong>1 545 %</strong>. Nejvyšší má Coca-Cola, i když kolísá nejméně. Tady V vyjadřuje <strong>riziko na jednotku výnosu</strong>.</p>
+<p><strong>c)</strong> NVIDIA měla vyšší průměrný výnos a nižší riziko než Bitcoin.</p>
+<p><strong>d)</strong> Nejnižší riziko: <strong>Coca-Cola</strong>; nejnižší na jednotku výnosu: <strong>NVIDIA</strong>. Nelze vyvodit budoucí výnosy.</p></details></div><div class="card sol"><div class="qid">P3.13</div><h3>Dvě akcie se stejným průměrem</h3><p>Akcie Klidná a.&nbsp;s. a Divoká a.&nbsp;s. měly za deset let stejný průměrný roční výnos 8 %. Směrodatná odchylka ročních výnosů byla 1,6 procentního bodu u Klidné a 29,7 p. b. u Divoké. Z investice 10&nbsp;000 Kč je po deseti letech 21&nbsp;567 Kč u Klidné a 15&nbsp;103 Kč u Divoké.</p>
+<ul>
+<li>
+<p><strong>a)</strong> Jak je možné, že při stejném průměrném výnosu skončily investice tak rozdílně?</p>
+</li>
+<li>
+<p><strong>b)</strong> O kolik procent ročně průměrně rostla hodnota každé z obou investic?</p>
+</li>
+<li>
+<p><strong>c)</strong> Která akcie byla rizikovější a kolikrát?</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> Aritmetický průměr neříká, jak rostla hodnota; velké kolísání snižuje geometrický průměr.</p>
+<p><strong>b)</strong> Klidná: ¹⁰√2,1567 ≈ 1,080 → <strong>8,0 %</strong>. Divoká: ¹⁰√1,5103 ≈ 1,042 → <strong>4,2 %</strong>.</p>
+<p><strong>c)</strong> Divoká, 29,7 : 1,6 ≈ <strong>18,6krát</strong> (podle směrodatné odchylky).</p></details></div><div class="card sol"><div class="qid">P3.14</div><h3>Variační koeficient u teploty</h3><p>Průměrná denní teplota v lednu má průměr 0,72 °C a směrodatnou odchylku 4,89 °C. V červenci je průměr 20,58 °C a směrodatná odchylka 3,51 °C.</p>
+<ul>
+<li>
+<p><strong>a)</strong> Spočítejte variační koeficient pro leden a pro červenec.</p>
+</li>
+<li>
+<p><strong>b)</strong> Znamená výsledek, že je lednové počasí čtyřicetkrát proměnlivější než červencové? Které číslo o proměnlivosti vypovídá poctivě?</p>
+</li>
+<li>
+<p><strong>c)</strong> Uveďte dva důvody, proč variační koeficient u teploty ve stupních Celsia nedává smysl.</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> Leden 4,89 : 0,72 ≈ <strong>679 %</strong>, červenec 3,51 : 20,58 ≈ <strong>17 %</strong>.</p>
+<p><strong>b)</strong> Ne. Poctivá je směrodatná odchylka (4,89 vs. 3,51 °C), leden je proměnlivější asi 1,4krát.</p>
+<p><strong>c)</strong> Nula stupňů Celsia není přirozená nula (převodem na K nebo °F vyjde úplně jiné číslo); průměr blízko nuly koeficient nafukuje.</p></details></div><div class="card sol"><div class="qid">P3.15</div><h3>Krabičkový graf mezd v Praze</h3><figure><img src="img/obr-3-3-krabickovy-graf.png" alt="Krabičkový graf hrubých měsíčních mezd v Praze s vyznačenými kvartily, vousy a odlehlými hodnotami"></figure>
+
+<p><strong>Obrázek P3.15</strong> Hrubé měsíční mzdy v Praze, \(n = 100\) (obrázek 3.3 ze studijního textu). Horní vous končí u mzdy 150&nbsp;783 Kč, nejvyšší mzda je 236&nbsp;342 Kč. </p>
+<ul>
+<li>
+<p><strong>a)</strong> Spočítejte mezikvartilové rozpětí a obě hranice pro odlehlé hodnoty.</p>
+</li>
+<li>
+<p><strong>b)</strong> Proč horní vous končí u 150&nbsp;783 Kč, a ne přesně na horní hranici?</p>
+</li>
+<li>
+<p><strong>c)</strong> Může být v tomto souboru odlehlá hodnota i dole? Zdůvodněte výpočtem.</p>
+</li>
+<li>
+<p><strong>d)</strong> Podle čeho z grafu poznáte, že je rozdělení zešikmené doprava? Bude průměr vyšší, nebo nižší než medián?</p>
+</li>
+<li>
+<p><strong>e)</strong> Mzdy v Praze mají průměr 61&nbsp;713 Kč a směrodatnou odchylku 41&nbsp;559 Kč. V Jihočeském kraji je směrodatná odchylka 20&nbsp;413 Kč a variační koeficient 46 %. Spočítejte variační koeficient pro Prahu. Jsou pražské mzdy proměnlivější než jihočeské jen absolutně, nebo i relativně?</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p>Z grafu: Q₁ = 31 092, Q₃ = 83 460.</p>
+<p><strong>a)</strong> IQR = <strong>52 368</strong>; meze 31 092 − 78 552 = <strong>−47 460</strong> a 83 460 + 78 552 = <strong>162 012</strong>.</p>
+<p><strong>b)</strong> Vous končí u nejvyšší <strong>skutečné</strong> hodnoty uvnitř meze.</p>
+<p><strong>c)</strong> Ne: dolní mez je záporná a mzdy záporné nejsou.</p>
+<p><strong>d)</strong> Delší horní vous, medián níž v krabici, odlehlé hodnoty jen nahoře. Průměr <strong>vyšší</strong> než medián.</p>
+<p><strong>e)</strong> 41 559 : 61 713 ≈ <strong>67 %</strong>; proti 46 % jsou pražské mzdy proměnlivější absolutně <strong>i relativně</strong>.</p></details></div><div class="card sol"><div class="qid">P3.16</div><h3>Tři fakulty, stejný krabičkový graf</h3><p>Doba dojíždění na výuku na třech fakultách, na každé 2&nbsp;484 studentů. Kvartily jsou u všech tří stejné: \(Q_1 = 35{,}6\), medián 45,0 a \(Q_3 = 54{,}4\) minuty.</p>
+<figure><img src="img/obr-p3-16-fakulty.png" alt="Tři shodné krabičkové grafy a pod nimi tři rozdílné histogramy doby dojíždění"></figure>
+
+<p><strong>Obrázek P3.16</strong> Doba dojíždění na třech fakultách: krabičkové grafy (nahoře) a histogramy (dole). </p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Fakulta A</th>
+<th style="text-align: right;">Fakulta B</th>
+<th style="text-align: right;">Fakulta C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Průměr (min)</td>
+<td style="text-align: right;">45,0</td>
+<td style="text-align: right;">45,0</td>
+<td style="text-align: right;">49,1</td>
+</tr>
+<tr>
+<td style="text-align: left;">Směrodatná odchylka (min)</td>
+<td style="text-align: right;">13,5</td>
+<td style="text-align: right;">17,4</td>
+<td style="text-align: right;">13,7</td>
+</tr>
+</tbody>
+</table></div>
+<p><small>Zdroj: Matejka a Fitzmaurice (2017), balík datasauRus, přepočteno na minuty; sešit cvičení 02, list „2c Stejný boxplot“.</small></p>
+<ul>
+<li>
+<p><strong>a)</strong> Co mají všechny tři fakulty společné a v čem se liší?</p>
+</li>
+<li>
+<p><strong>b)</strong> Na které fakultě tvoří studenti dvě oddělené skupiny? Která charakteristika z tabulky to zachytila?</p>
+</li>
+<li>
+<p><strong>c)</strong> U které fakulty je průměr vyšší než medián a čím to je?</p>
+</li>
+<li>
+<p><strong>d)</strong> Jaké poučení z toho plyne pro práci s krabičkovým grafem?</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> Stejné kvartily a boxplot; liší se tvarem, směrodatnou odchylkou a (C) průměrem.</p>
+<p><strong>b)</strong> <strong>Fakulta B</strong>; zachytila to vyšší směrodatná odchylka (17,4).</p>
+<p><strong>c)</strong> <strong>C</strong> (49,1 &gt; 45): víc studentů má dlouhé dojíždění, delší časy táhnou průměr nahoru.</p>
+<p><strong>d)</strong> Boxplot nestačí, doplnit histogramem.</p></details></div><div class="card sol"><div class="qid">P3.17</div><h3>Tři tvary rozdělení</h3><figure><img src="img/obr-p3-17-tri-rozdeleni.png" alt="Tři sloupcové grafy četností hodnot 1 až 5, označené A, B a C"></figure>
+
+<p><strong>Obrázek P3.17</strong> Tři rozdělení četností proměnné s hodnotami 1 až 5 (v každém 19 až 22 pozorování). </p>
+<ul>
+<li>
+<p><strong>a)</strong> U každého rozdělení určete, zda je souměrné, zešikmené doprava, nebo zešikmené doleva.</p>
+</li>
+<li>
+<p><strong>b)</strong> Bez počítání rozhodněte, zda je průměr vyšší, nižší, nebo stejný jako medián.</p>
+</li>
+<li>
+<p><strong>c)</strong> U rozdělení B úvahu ověřte: spočítejte průměr a určete medián.</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> A souměrné, B zešikmené <strong>doprava</strong>, C <strong>doleva</strong>.</p>
+<p><strong>b)</strong> A: průměr = medián, B: průměr vyšší, C: průměr nižší.</p>
+<p><strong>c)</strong> B: (8·1 + 5·2 + 3·3 + 2·4 + 1·5) : 19 = 40 : 19 ≈ <strong>2,11</strong>; medián je 10. hodnota = <strong>2</strong>.</p></details></div><h2>3.5 Rozklad rozptylu</h2><div class="card sol"><div class="qid">T3.26</div><p>Soubor je rozdělen do skupin. Co měří vnitroskupinový a co meziskupinový rozptyl?</p><details><summary>Vzorové řešení</summary><p><strong>Vnitroskupinový:</strong> variabilita uvnitř skupin (vážený průměr skupinových rozptylů). <strong>Meziskupinový:</strong> variabilita skupinových průměrů kolem celkového průměru.</p></details></div><div class="card sol"><div class="qid">T3.27</div><p>Co vyjadřuje poměr determinace \(P^2\)? Jak vypadají data, je-li blízko nuly, a jak, je-li blízko jedné?</p><details><summary>Vzorové řešení</summary><p>Podíl celkové variability vysvětlený příslušností ke skupině. Blízko 0: skupiny mají podobné průměry a silně se překrývají. Blízko 1: skupiny jsou od sebe daleko a uvnitř stejnorodé.</p></details></div><div class="card sol"><div class="qid">P3.18</div><h3>Rozklad rozptylu teplot</h3><figure><img src="img/obr-p3-18-teploty-mesice.png" alt="Dvanáct krabičkových grafů průměrné denní teploty podle měsíců"></figure>
+
+<p><strong>Obrázek P3.18</strong> Průměrná denní teplota v Praze-Klementinu podle měsíců, 1961–2020. </p>
+<p>Celkový rozptyl průměrné denní teploty je 65,31. Rozdělíme-li dny podle měsíce, vyjde vnitroskupinový rozptyl 15,55.</p>
+<ul>
+<li>
+<p><strong>a)</strong> Dopočítejte meziskupinový rozptyl a poměr determinace. Interpretujte ho.</p>
+</li>
+<li>
+<p><strong>b)</strong> Jak je velikost poměru determinace vidět na obrázku P3.18?</p>
+</li>
+</ul>
+<p>Teď stejné dny rozdělíme jinak, na dvě třicetiletá období. Obě jsou prakticky stejně dlouhá.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Období</th>
+<th style="text-align: right;">Průměr (°C)</th>
+<th style="text-align: right;">Směrodatná odchylka (°C)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1961–1990</td>
+<td style="text-align: right;">10,04</td>
+<td style="text-align: right;">8,00</td>
+</tr>
+<tr>
+<td style="text-align: left;">1991–2020</td>
+<td style="text-align: right;">11,37</td>
+<td style="text-align: right;">8,11</td>
+</tr>
+</tbody>
+</table></div>
+<p>Celkový průměr je 10,71 °C.</p>
+<ul>
+<li>
+<p><strong>c)</strong> Spočítejte vnitroskupinový rozptyl, meziskupinový rozptyl a poměr determinace.</p>
+</li>
+<li>
+<p><strong>d)</strong> Oteplení o 1,3 °C je věcně významné, a přesto vyšel poměr determinace pod jedním procentem. Vysvětlete, proč si to neodporuje.</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> Mezi = 65,31 − 15,55 = <strong>49,76</strong>, P² = 49,76 : 65,31 ≈ <strong>76,2 %</strong>. Měsíc vysvětluje tři čtvrtiny variability teploty.</p>
+<p><strong>b)</strong> Krabice měsíců leží hodně různě vysoko a jsou úzké vůči celkovému rozsahu.</p>
+<p><strong>c)</strong> Uvnitř (8,00² + 8,11²) : 2 ≈ <strong>64,89</strong>; mezi (0,665²) ≈ <strong>0,44</strong>; P² = 0,44 : 65,33 ≈ <strong>0,68 %</strong>.</p>
+<p><strong>d)</strong> P² srovnává rozdíl průměrů s obrovským kolísáním teplot během roku. Malý podíl neznamená, že posun 1,3 °C je nedůležitý.</p></details></div><div class="pager"><a href="u2.html">← Úlohy 2</a><a class="n" href="u4.html">Úlohy 4 →</a></div></main><nav><a href="index.html" class="">Domů</a><a href="teorie.html" class="">Teorie</a><a href="ulohy.html" class="on">Úlohy</a><a href="testy.html" class="">Testy</a><a href="vzorce.html" class="">Vzorce</a></nav></body></html>

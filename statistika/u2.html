@@ -1,0 +1,176 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Úlohy 2</title><link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="app.css"><script src="katex.min.js"></script><script src="auto-render.min.js"></script><script src="app.js"></script><link rel="manifest" href="manifest.webmanifest"></head><body><main><div class="card blue hero"><div class="lab">Úlohy ke kapitole 2</div><h1>Jak získat kvalitní data</h1><p style="margin-top:8px">Zadání je doslova z GitHubu. Nejdřív to zkus na papír, pak rozbal řešení.</p></div><h2>2.1 Zdroje dat</h2><div class="card sol"><div class="qid">T2.1</div><p>Čím se liší primární a sekundární data? U obou uveďte jednu výhodu a jednu nevýhodu.</p><details><summary>Vzorové řešení</summary><p><strong>Primární</strong> sbíráme sami: přesně na míru (výhoda), ale drahé a pomalé, snadno uděláme chybu. <strong>Sekundární</strong> nasbíral někdo jiný: levné a rychlé, ale sběr neovlivníme a cizí chyby těžko odhalíme.</p></details></div><div class="card sol"><div class="qid">T2.2</div><p>Co jsou administrativní a transakční data? Jakou informaci obvykle neobsahují a proč se proto doplňují výběrovými šetřeními?</p><details><summary>Vzorové řešení</summary><p><strong>Administrativní</strong> data vznikají z činnosti úřadů a firem (daně, pojištění), <strong>transakční</strong> z transakcí a aktivity (nákupy, návštěvy webu). Obvykle neobsahují <strong>subjektivní názory</strong> lidí, ty zjišťujeme výběrovými šetřeními.</p></details></div><h2>2.2 Výběrová šetření a metody výběru</h2><div class="card sol"><div class="qid">T2.3</div><p>Vysvětlete pojmy základní soubor, opora výběru a výběrový soubor. Co je chyba pokrytí?</p><details><summary>Vzorové řešení</summary><p><strong>Základní soubor</strong> = celá populace. <strong>Opora výběru</strong> = seznam jednotek, ze kterého vybíráme. <strong>Výběrový soubor</strong> = skutečně dotázaná část. <strong>Chyba pokrytí</strong> vzniká, když opora část populace nezahrnuje.</p></details></div><div class="card sol"><div class="qid">T2.4</div><p>Jaký je hlavní rozdíl mezi pravděpodobnostním a nepravděpodobnostním výběrem? Co umíme spočítat jen u prvního z nich?</p><details><summary>Vzorové řešení</summary><p>U pravděpodobnostního rozhoduje náhoda a každá jednotka má známou nenulovou pravděpodobnost výběru; u nepravděpodobnostního ne. Jen u pravděpodobnostního umíme spočítat <strong>výběrovou chybu</strong>.</p></details></div><div class="card sol"><div class="qid">T2.5</div><p>Pojmenujte typ pravděpodobnostního výběru:</p>
+<ul>
+<li>
+<p><strong>a)</strong> z úplného registru zákazníků e-shopu vylosujeme 500 lidí,</p>
+</li>
+<li>
+<p><strong>b)</strong> ze seznamu studentů vezmeme každého dvacátého od náhodně zvoleného začátku,</p>
+</li>
+<li>
+<p><strong>c)</strong> firmy rozdělíme podle kraje a v každém kraji losujeme zvlášť,</p>
+</li>
+<li>
+<p><strong>d)</strong> vylosujeme obce, v nich adresy a v každé domácnosti jednu osobu.</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p>a) prostý náhodný, b) systematický, c) stratifikovaný, d) vícestupňový (skupinový).</p></details></div><div class="card sol"><div class="qid">T2.6</div><p>Jak funguje kvótní výběr? Proč je v komerční praxi tak rozšířený a v čem je jeho hlavní slabina?</p><details><summary>Vzorové řešení</summary><p>Podle struktury populace v kvótních znacích (pohlaví, věk, vzdělání, kraj) dostane tazatel předpis, kolik jakých lidí dotázat; koho osloví, je na něm. Rozšířený je, protože je rychlý, levný a nepotřebuje oporu. Slabina: soubor se populaci podobá <strong>jen v kvótních znacích</strong>, jinde může být zkreslený a kvóty to neodstraní.</p></details></div><div class="card sol"><div class="qid">T2.7</div><p>Čím se liší anketa od průzkumu? Proč výsledek webové ankety s velkým počtem hlasů nevypovídá o celé populaci?</p><details><summary>Vzorové řešení</summary><p>V anketě se respondenti hlásí <strong>sami</strong> (samovýběr), průzkum je vybírá. Anketu vyplní jen ti, koho téma zajímá a kdo ji viděl; velký počet hlasů toto vychýlení neodstraní.</p></details></div><div class="card sol"><div class="qid">P2.1</div><h3>Tři výběry z jedné tabulky</h3><p>Tabulka obsahuje průměrnou denní teplotu v pražském Klementinu pro všech 21&nbsp;915 dnů z let 1961–2020, seřazených podle data. Průměr všech dnů je 10,71 °C. Tři studenti z ní udělali výběr:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Výběr</th>
+<th style="text-align: left;">Jak vznikl</th>
+<th style="text-align: right;">Počet dnů</th>
+<th style="text-align: right;">Průměrná teplota</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">A</td>
+<td style="text-align: left;">prvních 100 řádků tabulky</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">4,68 °C</td>
+</tr>
+<tr>
+<td style="text-align: center;">B</td>
+<td style="text-align: left;">první řádek a potom každý 365. řádek</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">1,36 °C</td>
+</tr>
+<tr>
+<td style="text-align: center;">C</td>
+<td style="text-align: left;">100 řádků vylosovaných generátorem náhodných čísel</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">10,31 °C</td>
+</tr>
+</tbody>
+</table></div>
+<p><small>Zdroj: ČHMÚ, stanice Praha-Klementinum; data ze samostatné práce.</small></p>
+<ul>
+<li>
+<p><strong>a)</strong> Proč výběr A dopadl tak špatně? Jak se takovému výběru říká?</p>
+</li>
+<li>
+<p><strong>b)</strong> Výběr B je systematický. Vysvětlete, proč selhal a jak se této vlastnosti seznamu říká.</p>
+</li>
+<li>
+<p><strong>c)</strong> Výběr C se od skutečné hodnoty také liší. Je to chyba postupu? Jak se tento rozdíl nazývá?</p>
+</li>
+<li>
+<p><strong>d)</strong> Jak byste výběr B upravili, aby zůstal systematický a přitom mu uspořádání tabulky nevadilo?</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> Prvních 100 řádků jsou dny od ledna do začátku dubna 1961, tedy zima. Je to <strong>příležitostný výběr</strong> (co je po ruce), soustavně vychýlený.</p>
+<p><strong>b)</strong> Krok 365 odpovídá roku, takže padá pořád na začátek ledna. Seznam je <strong>pravidelně (periodicky) uspořádaný</strong> se stejnou periodou jako krok.</p>
+<p><strong>c)</strong> Není to chyba postupu. Je to <strong>výběrová chyba</strong> (vzniká jen tím, že nejde o všechny dny).</p>
+<p><strong>d)</strong> Zvolit krok, který není násobkem roku (např. 219), nebo seznam před výběrem náhodně promíchat.</p></details></div><h2>2.3 Metody sběru dat</h2><div class="card sol"><div class="qid">T2.8</div><p>Co znamenají zkratky CAWI, CATI, CAPI a PAPI? U každé metody uveďte jednu výhodu a jednu nevýhodu.</p><details><summary>Vzorové řešení</summary><p><strong>CAWI</strong> online: levné a rychlé / jen lidé online. <strong>CATI</strong> telefon: zasáhne téměř všechny / nízká ochota. <strong>CAPI</strong> osobně s tabletem: tazatel vysvětlí, i lidé bez internetu / drahé, efekt tazatele. <strong>PAPI</strong> osobně s papírem: podobné výhody / ruční přepis.</p></details></div><div class="card sol"><div class="qid">T2.9</div><p>Co je efekt tazatele? Kterou metodu sběru byste zvolili pro: a) citlivé otázky na příjem a alkohol, b) dlouhý dotazník pro seniory, z nichž část nemá internet, c) rychlé zjištění reakce na včerejší událost?</p><details><summary>Vzorové řešení</summary><p><strong>Efekt tazatele:</strong> přítomnost tazatele ovlivní odpovědi (lidé se snaží vypadat lépe). a) <strong>CAWI</strong> (anonymita), b) <strong>CAPI</strong> (nebo PAPI), c) <strong>CAWI</strong> nebo <strong>CATI</strong> (rychlost).</p></details></div><h2>2.4 Chyby výběrových šetření a velikost výběru</h2><div class="card sol"><div class="qid">T2.10</div><p>Čím se liší výběrová chyba od nevýběrových chyb? Vyjmenujte čtyři nevýběrové chyby. Co se s oběma druhy chyb stane, když výběr zvětšíme?</p><details><summary>Vzorové řešení</summary><p><strong>Výběrová chyba</strong> vzniká jen tím, že se neptáme všech; s větším výběrem <strong>klesá</strong>. <strong>Nevýběrové:</strong> pokrytí, neodpovědi, měření, zpracování; s větším výběrem se <strong>nezmenšují</strong>.</p></details></div><div class="card sol"><div class="qid">T2.11</div><p>Rozhodněte, zda jsou tvrzení pravdivá, a zdůvodněte:</p>
+<ul>
+<li>
+<p><strong>a)</strong> „Průzkum v USA potřebuje mnohem víc respondentů než průzkum v Česku, protože USA mají mnohem víc obyvatel.“</p>
+</li>
+<li>
+<p><strong>b)</strong> „Čím víc respondentů, tím spolehlivější průzkum, ať už byli vybráni jakkoli.“</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> Nepravda. Výběrová chyba prakticky nezávisí na velikosti populace (je-li výběr vůči ní malý), jen na n.</p>
+<p><strong>b)</strong> Nepravda. Vychýlený výběr zůstane vychýlený i s miliony odpovědí.</p></details></div><div class="card sol"><div class="qid">T2.12</div><p>Proč je „statistická chyba ±3 procentní body“ uváděná u kvótního výběru jen orientační?</p><details><summary>Vzorové řešení</summary><p>Výběrovou chybu lze korektně spočítat jen u pravděpodobnostního výběru. U kvótního je hodnota vypůjčená z teorie náhodného výběru a skutečné vychýlení neznáme.</p></details></div><div class="card sol"><div class="qid">P2.2</div><h3>Literary Digest 1936</h3><p>Americký časopis Literary Digest rozeslal před prezidentskými volbami roku 1936 miliony dotazníků. Adresy vzal z telefonních seznamů a z registrů automobilů. Vrátily se více než dva miliony odpovědí a časopis podle nich předpověděl jasné vítězství republikánského kandidáta. Volby s velkým náskokem vyhrál demokrat Roosevelt. George Gallup tehdy odhadl výsledek správně se souborem několika desítek tisíc respondentů, který sestavil tak, aby složením odpovídal voličům.</p>
+<ul>
+<li>
+<p><strong>a)</strong> Co bylo oporou výběru? Jakou chybu její volba způsobila a proč zrovna v roce 1936?</p>
+</li>
+<li>
+<p><strong>b)</strong> Odpověděla jen část oslovených. Jak se tato chyba jmenuje a kdy výsledek zkresluje?</p>
+</li>
+<li>
+<p><strong>c)</strong> Proč nepomohly dva miliony odpovědí?</p>
+</li>
+<li>
+<p><strong>d)</strong> Jak se jmenuje typ výběru, který použil Gallup?</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> Telefonní seznamy a registr automobilů. <strong>Chyba pokrytí</strong>: v roce 1936, v době hospodářské krize, mělo telefon a auto hlavně bohatší obyvatelstvo, které častěji volilo republikány.</p>
+<p><strong>b)</strong> <strong>Chyba z neodpovědí</strong>; zkresluje, když se ti, kdo odpoví, liší od těch, kdo neodpoví.</p>
+<p><strong>c)</strong> Vychýlení se s počtem odpovědí nezmenšuje, jen rozptyl.</p>
+<p><strong>d)</strong> <strong>Kvótní výběr.</strong></p></details></div><div class="card sol"><div class="qid">P2.3</div><h3>Pět losování pro tři velikosti výběru</h3><p>Ze stejné tabulky jsme pětkrát vylosovali náhodný výběr o rozsahu 30, 100 a 1&nbsp;000 dnů a pokaždé spočítali průměrnou teplotu.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Rozsah výběru</th>
+<th style="text-align: right;">Losování 1</th>
+<th style="text-align: right;">Losování 2</th>
+<th style="text-align: right;">Losování 3</th>
+<th style="text-align: right;">Losování 4</th>
+<th style="text-align: right;">Losování 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">\(n = 30\)</td>
+<td style="text-align: right;">12,04</td>
+<td style="text-align: right;">11,48</td>
+<td style="text-align: right;">8,33</td>
+<td style="text-align: right;">10,86</td>
+<td style="text-align: right;">11,62</td>
+</tr>
+<tr>
+<td style="text-align: left;">\(n = 100\)</td>
+<td style="text-align: right;">10,31</td>
+<td style="text-align: right;">11,11</td>
+<td style="text-align: right;">9,40</td>
+<td style="text-align: right;">10,49</td>
+<td style="text-align: right;">9,94</td>
+</tr>
+<tr>
+<td style="text-align: left;">\(n = 1\,000\)</td>
+<td style="text-align: right;">10,72</td>
+<td style="text-align: right;">10,53</td>
+<td style="text-align: right;">10,90</td>
+<td style="text-align: right;">10,98</td>
+<td style="text-align: right;">10,67</td>
+</tr>
+</tbody>
+</table></div>
+<figure><img src="img/obr-p2-3-vybery.png" alt="Bodový graf průměrů z pěti náhodných výběrů pro tři rozsahy výběru"></figure>
+
+<p><strong>Obrázek P2.3</strong> Průměrná teplota v pěti náhodných výběrech pro každý rozsah. Svislá čára je průměr všech dnů. </p>
+<ul>
+<li>
+<p><strong>a)</strong> Pro každý rozsah spočítejte rozpětí pěti výsledků. Co se s ním děje, když výběr roste?</p>
+</li>
+<li>
+<p><strong>b)</strong> Výběr se zvětšil ze 100 na 1&nbsp;000 dnů, tedy desetkrát. Kolikrát by se podle pravidla \(1/\sqrt{n}\) měla zmenšit výběrová chyba? Odpovídá tomu tabulka aspoň zhruba?</p>
+</li>
+<li>
+<p><strong>c)</strong> Jsou výsledky vychýlené? Podle čeho to z grafu poznáte?</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> n = 30: 12,04 − 8,33 = <strong>3,71</strong>; n = 100: <strong>1,71</strong>; n = 1 000: <strong>0,45</strong>. Rozpětí s rostoucím výběrem klesá.</p>
+<p><strong>b)</strong> √10 ≈ 3,2krát. Tabulka: 1,71 : 0,45 ≈ 3,8, tedy zhruba ano.</p>
+<p><strong>c)</strong> Nejsou: body leží po obou stranách čáry průměru všech dnů, ne soustavně na jedné.</p></details></div><div class="card sol"><div class="qid">P2.4</div><h3>Kolik respondentů stačí</h3><p>U náhodného výběru je možná chyba nepřímo úměrná odmocnině z počtu respondentů. Výsledek se může od skutečnosti lišit zhruba až o ±10 procentních bodů při 100 respondentech, o ±3 p. b. při 1&nbsp;000 respondentech a o ±1,5 p. b. při 4&nbsp;000 respondentech.</p>
+<ul>
+<li>
+<p><strong>a)</strong> Kolik respondentů je potřeba, aby chyba klesla na ±5 p. b.?</p>
+</li>
+<li>
+<p><strong>b)</strong> Agentura chce chybu ±3 p. b. snížit na ±1 p. b. Kolikrát víc respondentů potřebuje?</p>
+</li>
+<li>
+<p><strong>c)</strong> V průzkumu s 1&nbsp;000 respondenty má strana A 27 % a strana B 25 %. Titulek hlásí: „Strana A vede.“ Posuďte ho.</p>
+</li>
+<li>
+<p><strong>d)</strong> Proč se velikost výběru v praxi pohybuje kolem tisíce, a ne kolem deseti tisíc?</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> (10 : 5)² · 100 = <strong>400</strong>.</p>
+<p><strong>b)</strong> Chyba 3krát menší → <strong>9krát</strong> víc, asi 9 000.</p>
+<p><strong>c)</strong> Rozdíl 2 p. b. je menší než možná chyba (±3 p. b. u každého podílu). Vedení strany A z toho <strong>neplyne</strong>.</p>
+<p><strong>d)</strong> Přesnost roste jen s odmocninou: od tisíce k deseti tisícům klesne chyba jen z ±3 na asi ±1 p. b., ale cena je desetinásobná a nevýběrové chyby zůstanou.</p></details></div><div class="card sol"><div class="qid">P2.5</div><h3>Čtyři terče</h3><p>Střed terče je skutečná hodnota v populaci, každý zásah je výsledek jednoho šetření provedeného stejným způsobem.</p>
+<figure><img src="img/obr-p2-5-terce.png" alt="Čtyři terče se zásahy, označené A až D"></figure>
+
+<p><strong>Obrázek P2.5</strong> Čtyři způsoby šetření znázorněné jako střelba do terče (schéma). </p>
+<ul>
+<li>
+<p><strong>a)</strong> U každého terče řekněte, zda jsou výsledky vychýlené a zda mají malý, nebo velký rozptyl.</p>
+</li>
+<li>
+<p><strong>b)</strong> Přiřaďte terče k šetřením: (1) náhodný výběr 4&nbsp;000 respondentů, (2) náhodný výběr 100 respondentů, (3) webová anketa se 100&nbsp;000 hlasy, (4) anketa mezi 50 lidmi, které tazatel potkal před jedním obchodním centrem.</p>
+</li>
+<li>
+<p><strong>c)</strong> Kterou z obou vad lze odstranit zvětšením výběru?</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> A: vychýlené, malý rozptyl. B: nevychýlené, velký rozptyl. C: nevychýlené, malý rozptyl. D: vychýlené, velký rozptyl.</p>
+<p><strong>b)</strong> (1) → <strong>C</strong>, (2) → <strong>B</strong>, (3) → <strong>A</strong> (obrovský počet, ale samovýběr), (4) → <strong>D</strong>.</p>
+<p><strong>c)</strong> Zvětšením výběru se odstraní (zmenší) jen <strong>rozptyl</strong>, ne vychýlení.</p></details></div><div class="pager"><a href="u1.html">← Úlohy 1</a><a class="n" href="u3.html">Úlohy 3 →</a></div></main><nav><a href="index.html" class="">Domů</a><a href="teorie.html" class="">Teorie</a><a href="ulohy.html" class="on">Úlohy</a><a href="testy.html" class="">Testy</a><a href="vzorce.html" class="">Vzorce</a></nav></body></html>

@@ -1,0 +1,231 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Úlohy 5</title><link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="app.css"><script src="katex.min.js"></script><script src="auto-render.min.js"></script><script src="app.js"></script><link rel="manifest" href="manifest.webmanifest"></head><body><main><div class="card blue hero"><div class="lab">Úlohy ke kapitole 5</div><h1>Časové řady</h1><p style="margin-top:8px">Zadání je doslova z GitHubu. Nejdřív to zkus na papír, pak rozbal řešení.</p></div><h2>Teoretické otázky</h2><div class="card sol"><div class="qid">T5.1</div><p>Čím se liší okamžiková a intervalová časová řada? Jak je od sebe poznáte? Zařaďte: denní uzavírací cena akcie, počet cestujících za měsíc, počet zaměstnanců k prvnímu dni měsíce, roční výdaje na vědu.</p><details><summary>Vzorové řešení</summary><p><strong>Okamžiková:</strong> hodnota k okamžiku (nelze sčítat). <strong>Intervalová:</strong> za období (lze sčítat). Cena akcie: okamžiková; cestující za měsíc: intervalová; zaměstnanci k 1. dni: okamžiková; roční výdaje: intervalová.</p></details></div><div class="card sol"><div class="qid">T5.2</div><p>Kterým průměrem se shrnuje intervalová a kterým okamžiková řada? Proč mají v chronologickém průměru krajní hodnoty poloviční váhu?</p><details><summary>Vzorové řešení</summary><p>Intervalová <strong>aritmetickým</strong>, okamžiková <strong>chronologickým</strong>. Krajní hodnoty mají poloviční váhu, protože patří jen k jednomu intervalu, vnitřní ke dvěma.</p></details></div><div class="card sol"><div class="qid">T5.3</div><p>Vysvětlete pojmy absolutní přírůstek, koeficient růstu a relativní přírůstek. Jak spolu souvisejí?</p><details><summary>Vzorové řešení</summary><p>Δ = yₜ − yₜ₋₁ (o kolik), k = yₜ : yₜ₋₁ (kolikrát), δ = k − 1 (o kolik procent).</p></details></div><div class="card sol"><div class="qid">T5.4</div><p>Proč se průměrný koeficient růstu počítá geometrickým průměrem? Kolik koeficientů růstu vznikne z řady o \(n\) hodnotách?</p><details><summary>Vzorové řešení</summary><p>Růsty se násobí. Z n hodnot je <strong>n − 1</strong> koeficientů.</p></details></div><div class="card sol"><div class="qid">T5.5</div><p>Vyjmenujte složky časové řady a u každé řekněte, co popisuje.</p><details><summary>Vzorové řešení</summary><p><strong>Trend</strong> (dlouhodobý směr), <strong>sezónní</strong> (pravidelné kolísání v roce), <strong>cyklická</strong> (víceleté vlny), <strong>náhodná</strong> (zbytek).</p></details></div><div class="card sol"><div class="qid">T5.6</div><p>Čím se liší aditivní a multiplikativní model? Jak je rozlišíte z grafu a jak číselně?</p><details><summary>Vzorové řešení</summary><p>Aditivní: složky se sčítají, výkyvy stálé v jednotkách (graf: stejně vysoké vlny, rozdíly léto−zima stejné). Multiplikativní: násobí se, výkyvy stálé v procentech (vlny se rozevírají, podíly stejné).</p></details></div><div class="card sol"><div class="qid">T5.7</div><p>K čemu slouží klouzavý průměr? Proč se u měsíční řady se sezónností volí délka 12?</p><details><summary>Vzorové řešení</summary><p>Vyhlazuje řadu a odhaduje trend. Délka 12 pokryje celý rok, takže se sezónnost vyruší.</p></details></div><div class="card sol"><div class="qid">T5.8</div><p>Proč se klouzavý průměr sudé délky centruje? Proč na začátku a na konci řady hodnoty klouzavého průměru chybějí?</p><details><summary>Vzorové řešení</summary><p>Průměr sudé délky by patřil mezi dvě období; centrování ho posadí na konkrétní období. Na krajích chybí sousedé pro celé okénko.</p></details></div><div class="card sol"><div class="qid">T5.9</div><p>Proč mezi dvěma řadami s rostoucím trendem vychází vysoký korelační koeficient, i když spolu věcně nesouvisejí?</p><details><summary>Vzorové řešení</summary><p>Obě řady sdílejí trend (rostou s časem): zdánlivá korelace.</p></details></div><div class="card sol"><div class="qid">T5.10</div><p>Proč průměr ani histogram cen akcie s rostoucím trendem nepopisují „typickou cenu“? S jakou veličinou se místo cen pracuje?</p><details><summary>Vzorové řešení</summary><p>Cena se systematicky mění v čase, takže průměr ani histogram nepopisují stabilní úroveň. Pracuje se s <strong>výnosnostmi</strong> (relativními přírůstky).</p></details></div><div class="card sol"><div class="qid">T5.11</div><p>Chcete do jednoho spojnicového grafu zakreslit tři řady s velmi rozdílnou úrovní. Jaký problém vznikne a jak ho lze řešit?</p><details><summary>Vzorové řešení</summary><p>Řada s nízkou úrovní vypadá jako rovná čára u nuly. Řešení: přepočet na společný základ (100), logaritmické měřítko, dvě osy nebo samostatné grafy.</p></details></div><h2>Příklady</h2><div class="card sol"><div class="qid">P5.1</div><h3>Průměrný počet zaměstnanců</h3><p>Firma měla k 1. lednu 120, k 1. únoru 126, k 1. březnu 130 a k 1. dubnu 124 zaměstnanců.</p>
+<ul>
+<li>
+<p><strong>a)</strong> Jde o řadu okamžikovou, nebo intervalovou?</p>
+</li>
+<li>
+<p><strong>b)</strong> Spočítejte průměrný počet zaměstnanců v prvním čtvrtletí. Měsíce považujte za stejně dlouhé.</p>
+</li>
+<li>
+<p><strong>c)</strong> Proč není správně průměr \((120 + 126 + 130 + 124)/4 = 125\)?</p>
+</li>
+<li>
+<p><strong>d)</strong> Jak by se počítal měsíční průměr, kdyby čísla znamenala počty nově přijatých zaměstnanců v lednu až dubnu?</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> Okamžiková.</p>
+<p><strong>b)</strong> (120/2 + 126 + 130 + 124/2) : 3 = 378 : 3 = <strong>126</strong>.</p>
+<p><strong>c)</strong> Prostý průměr dává krajním okamžikům stejnou váhu jako vnitřním.</p>
+<p><strong>d)</strong> Intervalová řada: aritmetický průměr 500 : 4 = <strong>125</strong>.</p></details></div><div class="card sol"><div class="qid">P5.2</div><h3>Roční průměry cestujících</h3><p>Průměrný měsíční počet cestujících v mezinárodní letecké dopravě v jednotlivých letech (tis.):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Rok</th>
+<th style="text-align: right;">1949</th>
+<th style="text-align: right;">1950</th>
+<th style="text-align: right;">1951</th>
+<th style="text-align: right;">1952</th>
+<th style="text-align: right;">1953</th>
+<th style="text-align: right;">1954</th>
+<th style="text-align: right;">1955</th>
+<th style="text-align: right;">1956</th>
+<th style="text-align: right;">1957</th>
+<th style="text-align: right;">1958</th>
+<th style="text-align: right;">1959</th>
+<th style="text-align: right;">1960</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Průměr</td>
+<td style="text-align: right;">126,7</td>
+<td style="text-align: right;">139,7</td>
+<td style="text-align: right;">170,2</td>
+<td style="text-align: right;">197,0</td>
+<td style="text-align: right;">225,0</td>
+<td style="text-align: right;">238,9</td>
+<td style="text-align: right;">284,0</td>
+<td style="text-align: right;">328,3</td>
+<td style="text-align: right;">368,4</td>
+<td style="text-align: right;">381,0</td>
+<td style="text-align: right;">428,3</td>
+<td style="text-align: right;">476,2</td>
+</tr>
+</tbody>
+</table></div>
+<p><small>Zdroj: datová sada AirPassengers; sešit k časovým řadám, list „cestujici_wideFormat“.</small></p>
+<ul>
+<li>
+<p><strong>a)</strong> Pro rok 1950 spočítejte absolutní přírůstek, koeficient růstu a relativní přírůstek.</p>
+</li>
+<li>
+<p><strong>b)</strong> Spočítejte průměrný absolutní přírůstek za celé období.</p>
+</li>
+<li>
+<p><strong>c)</strong> Spočítejte průměrný koeficient růstu. O kolik procent ročně počet cestujících průměrně rostl?</p>
+</li>
+<li>
+<p><strong>d)</strong> Spolužák v bodě c) odmocňoval dvanáctou odmocninou, protože „hodnot je dvanáct“. Kde udělal chybu?</p>
+</li>
+<li>
+<p><strong>e)</strong> První meziroční přírůstek je 13,0 tis. (10,3 %), poslední 47,9 tis. (11,2 %). Která z měr z bodů b) a c) popisuje vývoj řady lépe?</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> Δ = <strong>13,0 tis.</strong>, k = 139,7 : 126,7 ≈ <strong>1,103</strong>, δ ≈ <strong>10,3 %</strong>.</p>
+<p><strong>b)</strong> (476,2 − 126,7) : 11 ≈ <strong>31,8 tis.</strong></p>
+<p><strong>c)</strong> ¹¹√(476,2 : 126,7) ≈ <strong>1,128</strong>, tedy asi <strong>12,8 %</strong> ročně.</p>
+<p><strong>d)</strong> Koeficientů je jen <strong>11</strong>.</p>
+<p><strong>e)</strong> Průměrný <strong>koeficient</strong>: relativní přírůstky jsou podobné (10,3 a 11,2 %), absolutní ne.</p></details></div><div class="card sol"><div class="qid">P5.3</div><h3>Dvě řady se sezónností</h3><figure><img src="img/obr-p5-3-dve-rady.png" alt="Dva spojnicové grafy: měsíční počty cestujících 1949–1960 a měsíční průměrné teploty 2011–2020"></figure>
+
+<p><strong>Obrázek P5.3</strong> Měsíční počet cestujících v letech 1949–1960 (A) a průměrná měsíční teplota v Praze-Klementinu v letech 2011–2020 (B). </p>
+<ul>
+<li>
+<p><strong>a)</strong> Popište řadu A: jak se vyvíjí dlouhodobě, co se v ní pravidelně opakuje a jak se mění velikost výkyvů.</p>
+</li>
+<li>
+<p><strong>b)</strong> V roce 1949 letělo v červenci 148 tis. a v listopadu 104 tis. cestujících. V roce 1960 to bylo v červenci 622 tis. a v listopadu 390 tis. Pro oba roky spočítejte rozdíl a podíl červencové a listopadové hodnoty. Odpovídá řadě aditivní, nebo multiplikativní model?</p>
+</li>
+<li>
+<p><strong>c)</strong> Odpovídá řadě B aditivní, nebo multiplikativní model? Zdůvodněte podle grafu.</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> Rostoucí trend, každý rok vrchol v létě, výkyvy se zvětšují.</p>
+<p><strong>b)</strong> 1949: rozdíl 44, podíl 1,42. 1960: rozdíl 232, podíl 1,59. Rozdíl se změnil mnohem víc než podíl → <strong>multiplikativní</strong>.</p>
+<p><strong>c)</strong> <strong>Aditivní</strong>: výkyvy teploty jsou každý rok zhruba stejně velké.</p></details></div><div class="card sol"><div class="qid">P5.4</div><h3>Klouzavé průměry</h3><figure><img src="img/obr-p5-4-klouzave-prumery.png" alt="Původní řada cestujících a dva klouzavé průměry různé délky"></figure>
+
+<p><strong>Obrázek P5.4</strong> Měsíční počet cestujících a dva klouzavé průměry. </p>
+<p>Prvních třináct hodnot řady (leden 1949 až leden 1950): 112, 118, 132, 129, 121, 135, 148, 148, 136, 119, 104, 118, 115.</p>
+<ul>
+<li>
+<p><strong>a)</strong> Jeden z průměrů v grafu je tříčlenný a druhý dvanáctičlenný centrovaný. Který je který a podle čeho jste to poznali?</p>
+</li>
+<li>
+<p><strong>b)</strong> Spočítejte první hodnotu tříčlenného klouzavého průměru. Ke kterému měsíci patří?</p>
+</li>
+<li>
+<p><strong>c)</strong> Prostý průměr hodnot leden–prosinec 1949 je 126,67 a průměr hodnot únor 1949–leden 1950 je 126,92. Spočítejte první hodnotu dvanáctičlenného centrovaného průměru. Ke kterému měsíci patří?</p>
+</li>
+<li>
+<p><strong>d)</strong> Proč je pro odhad trendu této řady správná délka 12, a ne 3?</p>
+</li>
+<li>
+<p><strong>e)</strong> Kolik hodnot dvanáctičlenného centrovaného průměru chybí na každém konci řady a proč?</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> Průměr 1 kopíruje sezónu → <strong>tříčlenný</strong>; průměr 2 je hladký → <strong>dvanáctičlenný</strong>.</p>
+<p><strong>b)</strong> (112 + 118 + 132) : 3 ≈ <strong>120,7</strong>, únor 1949.</p>
+<p><strong>c)</strong> (126,67 + 126,92) : 2 ≈ <strong>126,8</strong>, červenec 1949.</p>
+<p><strong>d)</strong> 12 měsíců pokryje celou sezónu.</p>
+<p><strong>e)</strong> <strong>6</strong> na každém konci (chybí sousedé).</p></details></div><div class="card sol"><div class="qid">P5.5</div><h3>Dvě řady, které spolu rostou</h3><p>Roční výdaje USA na vědu, vesmír a techniku a roční počet sebevražd jedné sledované kategorie v USA v letech 1999–2009.</p>
+<figure><img src="img/obr-p5-5-zdanliva-korelace.png" alt="Dva spojnicové grafy vývoje obou řad a bodový graf jejich vztahu"></figure>
+
+<p><strong>Obrázek P5.5</strong> Vývoj obou řad v čase (A) a jejich bodový graf (B). </p>
+<p>Korelační koeficient obou řad je 0,992 (vlastní výpočet z dat). Korelace výdajů s letopočtem je 0,979 a korelace počtu sebevražd s letopočtem 0,990.</p>
+<p><small>Zdroj: tylervigen.com; sešit k časovým řadám, list „US_science_spending_suicides“.</small></p>
+<ul>
+<li>
+<p><strong>a)</strong> Plyne z hodnoty 0,992, že jedna veličina ovlivňuje druhou?</p>
+</li>
+<li>
+<p><strong>b)</strong> Co mají obě řady společného? Jak se tomuto jevu říká?</p>
+</li>
+<li>
+<p><strong>c)</strong> K čemu v tomto příkladu slouží korelace každé řady s letopočtem?</p>
+</li>
+<li>
+<p><strong>d)</strong> Korelace meziročních přírůstků obou řad je 0,76 při deseti pozorováních. Dokazuje to souvislost?</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> Ne.</p>
+<p><strong>b)</strong> Rostoucí trend: <strong>zdánlivá korelace</strong>.</p>
+<p><strong>c)</strong> Ukazuje, že obě řady prostě rostou s časem.</p>
+<p><strong>d)</strong> Nedokazuje: málo pozorování a korelace není příčinnost.</p></details></div><div class="card sol"><div class="qid">P5.6</div><h3>Teplota za 250 let</h3><figure><img src="img/obr-p5-6-klementinum-roky.png" alt="Roční průměrná teplota v Klementinu 1775–2021 a její jedenáctiletý klouzavý průměr"></figure>
+
+<p><strong>Obrázek P5.6</strong> Průměrná roční teplota v Praze-Klementinu, 1775–2021. </p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Desetiletí</th>
+<th style="text-align: right;">1961–1970</th>
+<th style="text-align: right;">1971–1980</th>
+<th style="text-align: right;">1981–1990</th>
+<th style="text-align: right;">1991–2000</th>
+<th style="text-align: right;">2001–2010</th>
+<th style="text-align: right;">2011–2020</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Průměrná teplota (°C)</td>
+<td style="text-align: right;">9,68</td>
+<td style="text-align: right;">10,05</td>
+<td style="text-align: right;">10,40</td>
+<td style="text-align: right;">10,84</td>
+<td style="text-align: right;">11,19</td>
+<td style="text-align: right;">12,07</td>
+</tr>
+<tr>
+<td style="text-align: left;">Počet tropických dnů</td>
+<td style="text-align: right;">91</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">89</td>
+<td style="text-align: right;">114</td>
+<td style="text-align: right;">163</td>
+<td style="text-align: right;">204</td>
+</tr>
+</tbody>
+</table></div>
+<p><small>Tropický den je den s maximální teplotou vzduchu 30 °C a vyšší.</small></p>
+<ul>
+<li>
+<p><strong>a)</strong> Co ukazuje klouzavý průměr, co z ročních hodnot není vidět? Proč nezačíná rokem 1775 a nekončí rokem 2021?</p>
+</li>
+<li>
+<p><strong>b)</strong> Spočítejte průměrný absolutní přírůstek teploty za desetiletí.</p>
+</li>
+<li>
+<p><strong>c)</strong> Spočítejte průměrný koeficient růstu počtu tropických dnů mezi desetiletími.</p>
+</li>
+<li>
+<p><strong>d)</strong> Proč u teploty ve stupních Celsia nemá smysl počítat koeficient růstu, a u počtu tropických dnů ano?</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> Dlouhodobý trend (oteplování). Na krajích chybí 5 hodnot, protože okénko 11 let potřebuje sousedy.</p>
+<p><strong>b)</strong> (12,07 − 9,68) : 5 ≈ <strong>0,48 °C</strong> za desetiletí.</p>
+<p><strong>c)</strong> ⁵√(204 : 91) ≈ <strong>1,175</strong>, tedy asi 17,5 % za desetiletí.</p>
+<p><strong>d)</strong> °C nemá přirozenou nulu; počet dnů ano.</p></details></div><div class="card sol"><div class="qid">P5.7</div><h3>Tři investice na společném základu</h3><p>Uzavírací ceny upravené o štěpení akcií a dividendy na začátku roku 2019 a na konci roku 2025 (USD):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Coca-Cola</th>
+<th style="text-align: right;">NVIDIA</th>
+<th style="text-align: right;">Bitcoin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">2. 1. 2019</td>
+<td style="text-align: right;">37,12</td>
+<td style="text-align: right;">3,37</td>
+<td style="text-align: right;">3&nbsp;943</td>
+</tr>
+<tr>
+<td style="text-align: left;">31. 12. 2025</td>
+<td style="text-align: right;">68,58</td>
+<td style="text-align: right;">186,06</td>
+<td style="text-align: right;">87&nbsp;509</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>
+<p><strong>a)</strong> Kolikrát každá cena za sledované období vzrostla?</p>
+</li>
+<li>
+<p><strong>b)</strong> Řady přepočítáme tak, aby všechny začínaly na hodnotě 100. Jakou hodnotu bude mít každá řada na konci?</p>
+</li>
+<li>
+<p><strong>c)</strong> Proč nejde vývoj tří investic porovnat podle absolutní změny ceny v dolarech?</p>
+</li>
+<li>
+<p><strong>d)</strong> Cena akcie NVIDIA měla za celé období průměr 49,84 USD a medián 21,16 USD. Proč ani jedno číslo nepopisuje „typickou cenu“?</p>
+</li>
+</ul><details><summary>Vzorové řešení</summary><p><strong>a)</strong> KO <strong>1,85krát</strong>, NVIDIA <strong>55krát</strong>, BTC <strong>22krát</strong>.</p>
+<p><strong>b)</strong> <strong>185</strong>, <strong>5 521</strong>, <strong>2 219</strong>.</p>
+<p><strong>c)</strong> Dolarové změny závisí na výchozí ceně.</p>
+<p><strong>d)</strong> Cena má silný trend; průměr ani medián nepopisují stálou úroveň.</p></details></div><div class="pager"><a href="u4.html">← Úlohy 4</a><a class="n" href="u6.html">Úlohy 6 →</a></div></main><nav><a href="index.html" class="">Domů</a><a href="teorie.html" class="">Teorie</a><a href="ulohy.html" class="on">Úlohy</a><a href="testy.html" class="">Testy</a><a href="vzorce.html" class="">Vzorce</a></nav></body></html>
