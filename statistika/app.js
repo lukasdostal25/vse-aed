@@ -52,4 +52,7 @@ function QUIZ(id,list,onpick){const el=document.getElementById(id);list.forEach(
  el.appendChild(d)});typo(el)}
 addEventListener('DOMContentLoaded',()=>{window.renderMathInElement&&renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});typo(document.body);document.fonts.ready.then(()=>document.querySelectorAll('.kf').forEach(k=>{const h=k.querySelector('.katex');if(!h)return;const a=k.clientWidth-24,w=h.getBoundingClientRect().width;if(w>a)h.style.fontSize=Math.max(.7,a/w*1.08)+'em'}));document.addEventListener('click',e=>{if(e.target.matches('figure img')){const z=document.createElement('div');z.className='zoom';z.innerHTML=`<img src="${e.target.src}" alt="">`;z.onclick=()=>z.remove();document.body.appendChild(z)}else if(e.target.closest('.zoom'))e.target.closest('.zoom').remove()})});
 
+document.addEventListener('click',e=>{const b=e.target.closest('.vzt button');if(!b)return;const w=b.closest('.vzw'),bs=[...b.parentNode.children],open=b.getAttribute('aria-expanded')!=='true';
+w.querySelectorAll('.vzp').forEach((p,i)=>{const on=open&&bs[i]===b;p.hidden=!on;bs[i].setAttribute('aria-expanded',on)})});
+
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
