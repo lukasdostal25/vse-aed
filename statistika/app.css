@@ -72,3 +72,18 @@ ul,ol{max-width:65ch}code{font-family:inherit}
 svg.vz{width:100%;height:auto;display:block}svg.vz text{fill:currentColor;font-size:14px}
 .vzk{display:flex;gap:14px;flex-wrap:wrap;font:600 13px 'Inter Tight'}.vzk i{display:inline-block;width:14px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle}
 .vzf{display:flex;flex-direction:column;align-items:stretch;text-align:center}.vzf div{background:var(--card);border-radius:14px;padding:10px 12px;font-size:14.5px}.vzf i{font-style:normal;color:var(--acc);font-weight:800;line-height:1.4}
+.why{margin-top:12px;border-top:2px solid var(--line);padding-top:10px}
+.whyl{font:800 12px 'Inter Tight';text-transform:uppercase;letter-spacing:.08em;color:var(--acc);margin:6px 0 4px}
+.wp{margin-top:8px}
+.defs p{margin-top:6px}
+.wg{margin:12px 0 0;background:var(--bg);border-radius:14px;padding:10px}
+.wg figcaption,.why .cap{font-size:13.5px;color:var(--text2);margin-top:6px}
+.wg svg.vz text{font-size:12px}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-weight:700;margin-bottom:4px}
+.lg i{display:inline-block;width:14px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.why .flow{display:flex;flex-direction:column;align-items:stretch;text-align:center;margin-top:10px}
+.why .flow div{background:var(--card);border-radius:12px;padding:9px 12px}
+.why .flow i{font-style:normal;color:var(--acc);font-weight:800}
+.why .tw{margin-top:10px}
+.why table{font-size:13.5px}
+.why .katex-display{overflow-x:auto;overflow-y:hidden;font-size:.95em;margin:10px 0}
